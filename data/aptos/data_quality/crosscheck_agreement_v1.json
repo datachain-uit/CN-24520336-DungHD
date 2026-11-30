@@ -1,0 +1,117 @@
+{
+  "overall": {
+    "n": 65,
+    "agreement": 0.9692307692307692,
+    "agreement_linked_vs_C": 1.0,
+    "kappa": 0.91875,
+    "kappa_ci95": [
+      0.803030303030303,
+      1.0
+    ],
+    "kappa_linked_vs_C": 1.0,
+    "confusion_first_rows_second_cols": {
+      "A": {
+        "A": 14,
+        "B": 2,
+        "C": 0
+      },
+      "B": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "C": {
+        "A": 0,
+        "B": 0,
+        "C": 49
+      }
+    }
+  },
+  "A": {
+    "n": 16,
+    "agreement": 0.875,
+    "agreement_linked_vs_C": 1.0,
+    "confusion_first_rows_second_cols": {
+      "A": {
+        "A": 14,
+        "B": 2,
+        "C": 0
+      },
+      "B": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "C": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      }
+    }
+  },
+  "C_khac_lop_hang_1_100": {
+    "n": 17,
+    "agreement": 1.0,
+    "agreement_linked_vs_C": 1.0,
+    "confusion_first_rows_second_cols": {
+      "A": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "B": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "C": {
+        "A": 0,
+        "B": 0,
+        "C": 17
+      }
+    }
+  },
+  "C_ngau_nhien_hang_101_1000": {
+    "n": 32,
+    "agreement": 1.0,
+    "agreement_linked_vs_C": 1.0,
+    "confusion_first_rows_second_cols": {
+      "A": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "B": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "C": {
+        "A": 0,
+        "B": 0,
+        "C": 32
+      }
+    }
+  },
+  "disagreements": [
+    {
+      "blind_id": "X13",
+      "pair_id": "e6c0818030373ba887f2a0eee1e9e467e126c8116c9650081a0be499d68dd25e",
+      "rank": 595,
+      "stratum": "A",
+      "first": "A",
+      "second": "B",
+      "confidence": "2"
+    },
+    {
+      "blind_id": "X39",
+      "pair_id": "d056c441581b6fa7d9e73aa197a274c60f1a0fdd7328ab69a2158284cb15fbf7",
+      "rank": 186,
+      "stratum": "A",
+      "first": "A",
+      "second": "B",
+      "confidence": "3"
+    }
+  ],
+  "new_A_or_B_from_C": []
+}

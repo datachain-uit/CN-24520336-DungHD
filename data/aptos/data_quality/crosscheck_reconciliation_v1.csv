@@ -1,0 +1,3 @@
+blind_id,pair_id,rank,first,second,final_classification,reason,decided_by,date
+X13,e6c0818030373ba887f2a0eee1e9e467e126c8116c9650081a0be499d68dd25e,595,A,B,B,"Cùng mắt: mạch máu trùng sau căn chỉnh xoay khoảng 2,6°; khung ảnh, khấc máy lệch so với võng mạc và ánh sáng ngoại vi khác, phù hợp hai lần chụp. Theo checklist A.3 bước 5 và QĐ34, chốt B; S0/splits.json/metric giữ nguyên.","GVHD - Review-2026-11-28, QĐ34",2026-11-28
+X39,d056c441581b6fa7d9e73aa197a274c60f1a0fdd7328ab69a2158284cb15fbf7,186,A,B,B,"Cùng mắt: mạch máu và xuất huyết trùng sau phóng 1,03 lần và xoay khoảng 2°; khung ảnh lệch và độ nét khác, phù hợp hai lần chụp. Theo checklist A.3 bước 5 và QĐ34, chốt B; S0/splits.json/metric giữ nguyên.","GVHD - Review-2026-11-28, QĐ34",2026-11-28
