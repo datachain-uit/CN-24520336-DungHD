@@ -20,12 +20,12 @@ from torch import nn
 @pytest.fixture(scope='module')
 def app():
     repo = Path(__file__).resolve().parent.parent
-    path = Path(os.environ.get('APTOS_NOTEBOOK', repo / 'notebooks/aptos/baselines/code-fixed.ipynb'))
+    path = Path(os.environ.get('APTOS_NOTEBOOK', repo / 'notebooks/aptos/baselines/aptos_mvp.ipynb'))
     assert path.is_file(), f'Notebook not found: {path} (set APTOS_NOTEBOOK)'
     nb = json.loads(path.read_text(encoding='utf-8-sig'))
     scope = {'__name__': 'aptos_amp_test'}
     # Real notebook functions; do not execute main, load_s0 or training on APTOS.
-    for i in (1, 2, 4, 5, 7):
+    for i in (2, 3, 5, 6, 8):
         cell = nb['cells'][i]['source']
         source = ''.join(cell) if isinstance(cell, list) else cell
         exec(compile(source, f'{path.name}:cell{i}', 'exec'), scope)

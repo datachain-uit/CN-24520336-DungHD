@@ -19,12 +19,12 @@ import torch.nn.functional as F
 @pytest.fixture(scope="module")
 def app():
     repo = Path(__file__).resolve().parent.parent
-    path = Path(os.environ.get("APTOS_NOTEBOOK", repo / "notebooks/aptos/baselines/code-fixed.ipynb"))
+    path = Path(os.environ.get("APTOS_NOTEBOOK", repo / "notebooks/aptos/baselines/aptos_mvp.ipynb"))
     assert path.is_file(), f"Missing notebook: {path} (set APTOS_NOTEBOOK)"
     nb = json.loads(path.read_text(encoding="utf-8-sig"))
     scope = {"__name__": "aptos_test", "__cells__": nb["cells"]}
     # Import notebook's OWN definitions without executing main() or loading APTOS.
-    for i in (1, 2, 3, 4, 5, 6, 11):
+    for i in range(2, 13):
         source = nb["cells"][i]["source"]
         if isinstance(source, list):
             source = "".join(source)
@@ -189,10 +189,11 @@ def test_boundary_and_batchnorm_selection(app):
 
 
 def test_s0_approval_gate_exists(app):
-    # Verify the FULL_TRAIN gate is present without loading APTOS data.
-    source = app["__cells__"][3]["source"]
+    # Verify the actual S0 approval gate without loading images.
+    source = app["__cells__"][4]["source"]
     if isinstance(source, list):
         source = "".join(source)
+
     assert "MODE == 'FULL_TRAIN'" in source
     for field in ("approved_frozen", "official", "advisor_approval_ref"):
         assert field in source
