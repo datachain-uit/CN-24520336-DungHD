@@ -1,0 +1,53 @@
+[{"stream_name":"stderr","time":6.74174259,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.741796081,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.741802606,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.741806511,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.315571335,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.315600974,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.315606489,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.315610895,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":1112.729605702,"data":"2026-12-02 09:07:16,091 GPU 0 → eval_CE_OVERSAMPLING_f3_s44\n"}
+,{"stream_name":"stdout","time":1112.73077323,"data":"2026-12-02 09:07:16,092 GPU 1 → eval_FOCAL_f3_s44\n"}
+,{"stream_name":"stdout","time":1437.656412198,"data":"2026-12-02 09:12:41,019 GPU 1 finished eval_FOCAL_f3_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":1438.154604816,"data":"2026-12-02 09:12:41,523 GPU 1 → eval_LOGIT_ADJUSTMENT_f3_s44\n"}
+,{"stream_name":"stdout","time":1656.923985134,"data":"2026-12-02 09:16:20,287 GPU 0 finished eval_CE_OVERSAMPLING_f3_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":1657.421688666,"data":"2026-12-02 09:16:20,790 GPU 0 → eval_NULS_f3_s44\n"}
+,{"stream_name":"stdout","time":2420.567045945,"data":"2026-12-02 09:29:03,928 GPU 1 finished eval_LOGIT_ADJUSTMENT_f3_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":2421.064180905,"data":"2026-12-02 09:29:04,430 GPU 1 → eval_SORD_f3_s44\n"}
+,{"stream_name":"stdout","time":3571.452983866,"data":"2026-12-02 09:48:14,814 GPU 0 finished eval_NULS_f3_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":3571.948280669,"data":"2026-12-02 09:48:15,316 GPU 0 → eval_CE_CS_f3_s44\n"}
+,{"stream_name":"stdout","time":3661.950535302,"data":"2026-12-02 09:49:45,312 GPU 1 finished eval_SORD_f3_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":3662.44784826,"data":"2026-12-02 09:49:45,814 GPU 1 → eval_CORAL_f3_s44\n"}
+,{"stream_name":"stdout","time":4986.345489511,"data":"2026-12-02 10:11:49,711 GPU 0 finished eval_CE_CS_f3_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":4986.845285335,"data":"2026-12-02 10:11:50,213 GPU 0 → eval_CDW_CE_f3_s44\n"}
+,{"stream_name":"stdout","time":5085.397468573,"data":"2026-12-02 10:13:28,761 GPU 1 finished eval_CORAL_f3_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":5085.895810306,"data":"2026-12-02 10:13:29,263 GPU 1 → eval_MEAN_VARIANCE_f3_s44\n"}
+,{"stream_name":"stdout","time":5995.345378674,"data":"2026-12-02 10:28:38,707 GPU 1 finished eval_MEAN_VARIANCE_f3_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":5995.843484545,"data":"2026-12-02 10:28:39,208 GPU 1 → eval_CE_OVERSAMPLING_f4_s44\n"}
+,{"stream_name":"stdout","time":6600.482916186,"data":"2026-12-02 10:38:43,844 GPU 0 finished eval_CDW_CE_f3_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":6600.986379801,"data":"2026-12-02 10:38:44,352 GPU 0 → eval_FOCAL_f4_s44\n"}
+,{"stream_name":"stdout","time":7055.806637197,"data":"2026-12-02 10:46:19,168 GPU 1 finished eval_CE_OVERSAMPLING_f4_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":7056.302826424,"data":"2026-12-02 10:46:19,671 GPU 1 → eval_LOGIT_ADJUSTMENT_f4_s44\n"}
+,{"stream_name":"stdout","time":7858.09585772,"data":"2026-12-02 10:59:41,460 GPU 1 finished eval_LOGIT_ADJUSTMENT_f4_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":7858.594064164,"data":"2026-12-02 10:59:41,962 GPU 1 → eval_NULS_f4_s44\n"}
+,{"stream_name":"stdout","time":8515.539331626,"data":"2026-12-02 11:10:38,901 GPU 0 finished eval_FOCAL_f4_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":8516.035814117,"data":"2026-12-02 11:10:39,404 GPU 0 → eval_SORD_f4_s44\n"}
+,{"stream_name":"stdout","time":9215.707026178,"data":"2026-12-02 11:22:19,057 GPU 1 finished eval_NULS_f4_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":9216.19718962,"data":"2026-12-02 11:22:19,562 GPU 1 → eval_CE_CS_f4_s44\n"}
+,{"stream_name":"stdout","time":9753.92886644,"data":"2026-12-02 11:31:17,291 GPU 0 finished eval_SORD_f4_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":9754.426768743,"data":"2026-12-02 11:31:17,794 GPU 0 → eval_CORAL_f4_s44\n"}
+,{"stream_name":"stdout","time":10410.343131426,"data":"2026-12-02 11:42:13,705 GPU 1 finished eval_CE_CS_f4_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":10410.840519365,"data":"2026-12-02 11:42:14,208 GPU 1 → eval_CDW_CE_f4_s44\n"}
+,{"stream_name":"stdout","time":10488.284641615,"data":"2026-12-02 11:43:31,647 GPU 0 finished eval_CORAL_f4_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":10488.783160934,"data":"2026-12-02 11:43:32,150 GPU 0 → eval_MEAN_VARIANCE_f4_s44\n"}
+,{"stream_name":"stdout","time":11459.549121297,"data":"2026-12-02 11:59:42,909 GPU 0 finished eval_MEAN_VARIANCE_f4_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":11558.738527969,"data":"2026-12-02 12:01:22,103 GPU 1 finished eval_CDW_CE_f4_s44 (exit 0)\n"}
+,{"stream_name":"stderr","time":11621.585147575,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":11621.585200494,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":11621.76772827,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":11621.76775492,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":11622.612503582,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":11622.699321132,"data":"[NbConvertApp] Writing 142964 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":11625.400825192,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11626.076370453,"data":"[NbConvertApp] Writing 402722 bytes to __results__.html\n"}
+]
