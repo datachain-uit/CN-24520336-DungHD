@@ -1,8 +1,8 @@
 # APTOS 2019 — Benchmark 19 phương pháp cho phân độ bệnh võng mạc đái tháo đường
 
-**Notebook MVP (GĐ1, đã có FULL_TRAIN seed 42):** [`aptos_mvp.ipynb`](./aptos_mvp.ipynb)
+**Notebook MVP (GĐ1, đã có FULL_TRAIN seed 42):** [`aptos_mvp.ipynb`](./FullTrainAptosGD1/OneSeed/aptos_mvp.ipynb)
 
-**Notebook 9 baseline GĐ2 (mới viết, chưa huấn luyện):** [`aptos_gd2_9baselines.ipynb`](./aptos_gd2_9baselines.ipynb)
+**Notebook 9 baseline GĐ2 (mới viết, chưa huấn luyện):** [`aptos_gd2_9baselines.ipynb`](./FullTrainAptosGD2/aptos_gd2_9baselines.ipynb)
 
 **Giao thức GĐ2:** [Kịch bản thực nghiệm APTOS 2019 — Chương 6](https://docs.google.com/document/d/10dDtXXlwZxqU4C-ggS37hYcyEYphIrCSmVReYypjBK8/edit)
 
@@ -179,8 +179,8 @@ Kết quả đã chọn gồm **50 method × fold**, tương ứng **50 `best.pt
 | **MVP — khóa lựa chọn** | Source tuning và `selection_lock.json` được khóa trước khi đánh giá Test | [Commit `b2875b9`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/b2875b9d59b3566c404d93c35b680c264fbb3719) |
 | **MVP — chạy FULL_TRAIN** | Phiên `code-fixed-4.ipynb`, giai đoạn `MVP_AFTER_LOCK` | [Kaggle scriptVersionId `372426098`](https://www.kaggle.com/code/xiayu05/code-fixed-4/output?scriptVersionId=372426098) |
 | **MVP — lưu output** | Commit tạo **sau** phiên chạy, có notebook và bản xuất kết quả; không đồng nhất với commit nguồn thực thi | [Commit `91711b9`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/91711b9636827152770a9862241249d43232fc1d) |
-| **MVP — notebook chuẩn hóa** | **`code-fixed-4.ipynb` → `aptos_mvp.ipynb`**; theo Review 28/11, bản trên Drive trùng từng byte với `code-fixed-4.ipynb` | [`aptos_mvp.ipynb`](./aptos_mvp.ipynb); commit chính thức của lần đồng bộ N37 cần xác nhận **sau khi push** |
-| **GĐ2 — bản viết ngày 28/11** | Notebook mới `aptos_gd2_9baselines.ipynb`, 9 baseline, thiết kế 5 fold × 3 seed; **chưa thực nghiệm** | [`aptos_gd2_9baselines.ipynb`](./aptos_gd2_9baselines.ipynb); commit chính thức cần xác nhận **sau khi push** |
+| **MVP — notebook chuẩn hóa** | **`code-fixed-4.ipynb` → `aptos_mvp.ipynb`**; theo Review 28/11, bản trên Drive trùng từng byte với `code-fixed-4.ipynb` | [`aptos_mvp.ipynb`](./FullTrainAptosGD1/OneSeed/aptos_mvp.ipynb); commit chính thức của lần đồng bộ N37 cần xác nhận **sau khi push** |
+| **GĐ2 — bản viết ngày 28/11** | Notebook mới `aptos_gd2_9baselines.ipynb`, 9 baseline, thiết kế 5 fold × 3 seed; **chưa thực nghiệm** | [`aptos_gd2_9baselines.ipynb`](./FullTrainAptosGD2/aptos_gd2_9baselines.ipynb); commit chính thức cần xác nhận **sau khi push** |
 | **MVP — seed 43/44 (kế hoạch N40)** | Chạy `SEED_EVAL` sau khi code và selection lock được kiểm thử; đủ 5 fold cho mỗi seed | Commit code, log MOCK, output `config.seed = 43/44`, OOF; **chỉ ghi SHA sau khi thực hiện** |
 | **GĐ2 — tuning/eval/3-seed (kế hoạch QĐ31/QĐ35)** | CPU_TEST → preflight → tuning fold 0 seed 42 → khóa lựa chọn → eval các fold/seed → tổng hợp 19 phương pháp | `cpu_tests.json`, `preflight.json`, `selection_lock_gd2.json`, OOF và phân tích; **chưa xem là đã có trước khi xuất hiện artifact** |
 
@@ -207,8 +207,8 @@ python -m pytest test/test_aptos_mvp.py test/test_aptos_mvp_disk_cache_fixed.py 
 Lưu log trên Windows PowerShell:
 
 ```powershell
-New-Item -ItemType Directory -Force notebooks/aptos/evidence | Out-Null
-python -m pytest test/test_aptos_mvp.py test/test_aptos_mvp_disk_cache_fixed.py test/test_amp_overflow.py -v --tb=short -p no:cacheprovider 2>&1 | Tee-Object -FilePath notebooks/aptos/evidence/aptos_mvp_pytest.log
+New-Item -ItemType Directory -Force notebooks/aptos/baselines/FullTrainAptosGD1/evidence | Out-Null
+python -m pytest test/test_aptos_mvp.py test/test_aptos_mvp_disk_cache_fixed.py test/test_amp_overflow.py -v --tb=short -p no:cacheprovider 2>&1 | Tee-Object -FilePath notebooks/aptos/baselines/FullTrainAptosGD1/evidence/aptos_mvp_pytest.log
 ```
 
 Các bài test CPU đọc các hàm của notebook, không chạy `main()` và không cần ảnh APTOS, pretrained weights hay GPU. Bài `test_amp_overflow_cuda_t4x2` yêu cầu hai GPU CUDA và sử dụng DataParallel; nó có thể **SKIPPED** trên máy Windows và không phải bằng chứng kiểm thử GPU cho backend single-T4 của MVP. Chỉ báo cáo PASS khi đã chạy đúng bài test và kiểm tra log thực tế; không suy diễn kết quả GPU từ log CPU.
@@ -216,7 +216,7 @@ Các bài test CPU đọc các hàm của notebook, không chạy `main()` và k
 
 ## 8. Giai đoạn 2 — 9 baseline còn lại (QĐ31, QĐ35)
 
-**Notebook:** [`aptos_gd2_9baselines.ipynb`](./aptos_gd2_9baselines.ipynb)
+**Notebook:** [`aptos_gd2_9baselines.ipynb`](./FullTrainAptosGD2/aptos_gd2_9baselines.ipynb)
 
 **Giao thức được GVHD duyệt:** [Kịch bản thực nghiệm APTOS 2019, Chương 6](https://docs.google.com/document/d/10dDtXXlwZxqU4C-ggS37hYcyEYphIrCSmVReYypjBK8/edit)
 
@@ -325,7 +325,7 @@ Theo Phụ lục A.5, trường hợp **A → B không làm thay đổi S0, `spl
 | [`near_duplicate_crosscheck_v1.csv`](../../../data/aptos/data_quality/near_duplicate_crosscheck_v1.csv) | Phiếu đánh giá độc lập; **phải giữ đúng bản gốc** (đối chiếu SHA-256, không đổi định dạng `review_date`) |
 | [`crosscheck_agreement_v1.json`](../../../data/aptos/data_quality/crosscheck_agreement_v1.json) | Kết quả phân tích mức đồng thuận |
 | [`crosscheck_reconciliation_v1.csv`](../../../data/aptos/data_quality/crosscheck_reconciliation_v1.csv) | **Cần tạo và commit**: biên bản chốt X13/X39 là B, gồm `blind_id, pair_id, rank, first, second, final_classification, reason, decided_by, date` |
-| [`analyze_crosscheck.py`](../../../analyze_crosscheck.py) | Script tính độ đồng thuận từ phiếu đánh giá |
+| [`analyze_crosscheck.py`](../../../scripts/analysis/analyze_crosscheck.py) | Script tính độ đồng thuận từ phiếu đánh giá |
 
 **Không sửa `near_duplicate_review_v1.csv` đã khóa**; N43 yêu cầu commit hồ sơ và cập nhật các dòng QĐ30–QĐ35, N35–N43 trong `Reviewer-Comments.xlsx`. Trạng thái N37/N43 chỉ được ghi **Done** sau khi push thành công và kiểm tra link Evidence có thể mở được.
 

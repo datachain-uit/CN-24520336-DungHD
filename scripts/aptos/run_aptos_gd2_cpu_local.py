@@ -87,7 +87,7 @@ def extract(notebook):
 
 def main():
     p = argparse.ArgumentParser(description='APTOS GD2 CPU_TEST, native Windows/Linux')
-    p.add_argument('--notebook', default='notebooks/aptos/baselines/aptos_gd2_9baselines.ipynb')
+    p.add_argument('--notebook', default='notebooks/aptos/baselines/FullTrainAptosGD2/aptos_gd2_9baselines.ipynb')
     p.add_argument('--data-root', default=None, help='Directory with train.csv and train_images/*.png')
     p.add_argument('--s0-root', default='data/aptos', help='Directory with splits/, reproducibility/, data_quality/')
     p.add_argument('--output-root', default=str(Path(tempfile.gettempdir()) / 'aptos_gd2_cpu_local'))

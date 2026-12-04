@@ -19,7 +19,7 @@ import torch.nn.functional as F
 @pytest.fixture(scope="module")
 def app():
     repo = Path(__file__).resolve().parent.parent
-    path = Path(os.environ.get("APTOS_NOTEBOOK", repo / "notebooks/aptos/baselines/aptos_mvp.ipynb"))
+    path = Path(os.environ.get("APTOS_NOTEBOOK", repo / "notebooks/aptos/baselines/FullTrainAptosGD1/OneSeed/aptos_mvp.ipynb"))
     assert path.is_file(), f"Missing notebook: {path} (set APTOS_NOTEBOOK)"
     nb = json.loads(path.read_text(encoding="utf-8-sig"))
     scope = {"__name__": "aptos_test", "__cells__": nb["cells"]}

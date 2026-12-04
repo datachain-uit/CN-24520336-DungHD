@@ -1,7 +1,7 @@
 """Áp dụng cập nhật QĐ24 lên chính CSV hiện có trong repository; không viết lại toàn bộ CSV."""
 from pathlib import Path
 import hashlib, json, sys
-BASE=Path(__file__).resolve().parent / 'data' / 'aptos'
+BASE=Path(__file__).resolve().parents[2] / 'data' / 'aptos'
 review=BASE/'data_quality'/'near_duplicate_review_v1.csv'
 hashes=BASE/'reproducibility'/'file_hashes.json'
 assert review.exists() and hashes.exists(), 'Hãy chạy script tại thư mục gốc repository sau khi giải nén ZIP.'
