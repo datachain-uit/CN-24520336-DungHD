@@ -1,0 +1,1100 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "approved frozen S0",
+      "passed": true
+    },
+    {
+      "check": "S0 checksum S0/data_quality/excluded_images.csv",
+      "passed": true
+    },
+    {
+      "check": "S0 checksum S0/data_quality/image_manifest.csv",
+      "passed": true
+    },
+    {
+      "check": "S0 checksum S0/reproducibility/s0_version_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "S0 checksum S0/reproducibility/sensitivity_preregistration.json",
+      "passed": true
+    },
+    {
+      "check": "S0 checksum S0/splits/acquisition_groups.csv",
+      "passed": true
+    },
+    {
+      "check": "S0 checksum S0/splits/clusters.csv",
+      "passed": true
+    },
+    {
+      "check": "S0 checksum S0/splits/sensitivity_test_masks_preregistered.csv",
+      "passed": true
+    },
+    {
+      "check": "S0 checksum S0/splits/splits.json",
+      "passed": true
+    },
+    {
+      "check": "canonical split SHA256",
+      "passed": true
+    },
+    {
+      "check": "inventory, exclusions and grade counts",
+      "passed": true
+    },
+    {
+      "check": "five canonical folds",
+      "passed": true
+    },
+    {
+      "check": "fold 0 partition coverage",
+      "passed": true
+    },
+    {
+      "check": "fold 0 no s0_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 0 no identity_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 0 no exact_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 0 no pixel_sha256 crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 0 disjoint test",
+      "passed": true
+    },
+    {
+      "check": "fold 0 masks",
+      "passed": true
+    },
+    {
+      "check": "fold 1 partition coverage",
+      "passed": true
+    },
+    {
+      "check": "fold 1 no s0_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 1 no identity_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 1 no exact_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 1 no pixel_sha256 crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 1 disjoint test",
+      "passed": true
+    },
+    {
+      "check": "fold 1 masks",
+      "passed": true
+    },
+    {
+      "check": "fold 2 partition coverage",
+      "passed": true
+    },
+    {
+      "check": "fold 2 no s0_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 2 no identity_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 2 no exact_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 2 no pixel_sha256 crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 2 disjoint test",
+      "passed": true
+    },
+    {
+      "check": "fold 2 masks",
+      "passed": true
+    },
+    {
+      "check": "fold 3 partition coverage",
+      "passed": true
+    },
+    {
+      "check": "fold 3 no s0_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 3 no identity_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 3 no exact_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 3 no pixel_sha256 crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 3 disjoint test",
+      "passed": true
+    },
+    {
+      "check": "fold 3 masks",
+      "passed": true
+    },
+    {
+      "check": "fold 4 partition coverage",
+      "passed": true
+    },
+    {
+      "check": "fold 4 no s0_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 4 no identity_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 4 no exact_cluster_id crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 4 no pixel_sha256 crossing",
+      "passed": true
+    },
+    {
+      "check": "fold 4 disjoint test",
+      "passed": true
+    },
+    {
+      "check": "fold 4 masks",
+      "passed": true
+    },
+    {
+      "check": "complete test union",
+      "passed": true
+    },
+    {
+      "check": "preregistered mask content hash",
+      "passed": true
+    },
+    {
+      "check": "N40 completed real",
+      "passed": true
+    },
+    {
+      "check": "GD2 complete and locked",
+      "passed": true
+    },
+    {
+      "check": "GD2 selection lock internal hash",
+      "passed": true
+    },
+    {
+      "check": "GD2 S0 fingerprint",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed42 config",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed42 locks",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed43 config",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed43 locks",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed43 real complete manifest",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed44 config",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed44 locks",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed44 real complete manifest",
+      "passed": true
+    },
+    {
+      "check": "GD1 configurations same except seed",
+      "passed": true
+    },
+    {
+      "check": "A0/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A0/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A0/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A0/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A0/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A0/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A0/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A0/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A0/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A3/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A3/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A3/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A3/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A3/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A3/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A3/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A3/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A3/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A4/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A4/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A4/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A4/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A4/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A4/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A4/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A4/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A4/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A6/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A6/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A6/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A6/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A6/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A6/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A6/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A6/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A6/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A8/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A8/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A8/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A8/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A8/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A8/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A8/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A8/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A8/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A9/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A9/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A9/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A9/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A9/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A9/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A9/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A9/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A9/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A11/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A11/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A11/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A11/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A11/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A11/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A11/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A11/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A11/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A12/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A12/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A12/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A12/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A12/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A12/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A12/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "A12/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "A12/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "SLACE/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "SLACE/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "SLACE/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "SLACE/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "SLACE/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "SLACE/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "SLACE/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "SLACE/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "SLACE/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CORN/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CORN/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CORN/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CORN/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CORN/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CORN/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CORN/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CORN/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CORN/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CE_OVERSAMPLING/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CE_OVERSAMPLING/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CE_OVERSAMPLING/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CE_OVERSAMPLING/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CE_OVERSAMPLING/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CE_OVERSAMPLING/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CE_OVERSAMPLING/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CE_OVERSAMPLING/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CE_OVERSAMPLING/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "FOCAL/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "FOCAL/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "FOCAL/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "FOCAL/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "FOCAL/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "FOCAL/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "FOCAL/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "FOCAL/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "FOCAL/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "LOGIT_ADJUSTMENT/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "LOGIT_ADJUSTMENT/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "LOGIT_ADJUSTMENT/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "LOGIT_ADJUSTMENT/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "LOGIT_ADJUSTMENT/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "LOGIT_ADJUSTMENT/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "LOGIT_ADJUSTMENT/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "LOGIT_ADJUSTMENT/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "LOGIT_ADJUSTMENT/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "NULS/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "NULS/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "NULS/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "NULS/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "NULS/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "NULS/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "NULS/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "NULS/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "NULS/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "SORD/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "SORD/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "SORD/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "SORD/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "SORD/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "SORD/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "SORD/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "SORD/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "SORD/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CE_CS/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CE_CS/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CE_CS/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CE_CS/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CE_CS/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CE_CS/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CE_CS/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CE_CS/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CE_CS/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CORAL/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CORAL/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CORAL/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CORAL/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CORAL/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CORAL/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CORAL/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CORAL/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CORAL/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CDW_CE/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CDW_CE/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CDW_CE/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CDW_CE/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CDW_CE/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CDW_CE/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CDW_CE/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "CDW_CE/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "CDW_CE/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "MEAN_VARIANCE/42 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "MEAN_VARIANCE/42/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "MEAN_VARIANCE/42/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "MEAN_VARIANCE/43 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "MEAN_VARIANCE/43/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "MEAN_VARIANCE/43/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "MEAN_VARIANCE/44 aligned IDs labels",
+      "passed": true
+    },
+    {
+      "check": "MEAN_VARIANCE/44/raw valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "MEAN_VARIANCE/44/scaled valid probabilities predictions",
+      "passed": true
+    },
+    {
+      "check": "all 570 raw/scaled fold rows match",
+      "passed": true
+    },
+    {
+      "check": "recomputed fold n",
+      "passed": true
+    },
+    {
+      "check": "recomputed fold QWK",
+      "passed": true
+    },
+    {
+      "check": "recomputed fold Accuracy",
+      "passed": true
+    },
+    {
+      "check": "recomputed fold Macro_F1",
+      "passed": true
+    },
+    {
+      "check": "recomputed fold far_error",
+      "passed": true
+    },
+    {
+      "check": "recomputed fold Recall_3",
+      "passed": true
+    },
+    {
+      "check": "recomputed fold Recall_4",
+      "passed": true
+    },
+    {
+      "check": "recomputed fold NLL",
+      "passed": true
+    },
+    {
+      "check": "recomputed fold ECE15",
+      "passed": true
+    },
+    {
+      "check": "recomputed fold RPS",
+      "passed": true
+    },
+    {
+      "check": "recomputed fold Brier",
+      "passed": true
+    },
+    {
+      "check": "GD2 all OOF subset rows matched",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric n",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric QWK",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric Accuracy",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric Balanced_Accuracy",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric Macro_F1",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric Weighted_F1",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric Macro_Precision",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric Macro_Recall",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric MAE",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric RMSE",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric far_error",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric Recall_3",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric Recall_4",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric NLL",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric ECE15",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric RPS",
+      "passed": true
+    },
+    {
+      "check": "GD2 subset metric Brier",
+      "passed": true
+    }
+  ],
+  "checks_count": 263,
+  "oof_count": 57,
+  "raw_fold_count": 285,
+  "fold_probability_metric_max_abs_difference": {
+    "n": 0.0,
+    "QWK": 2.220446049250313e-16,
+    "Accuracy": 0.0,
+    "Macro_F1": 2.220446049250313e-16,
+    "far_error": 9.367506770274758e-17,
+    "Recall_3": 8.326672684688674e-17,
+    "Recall_4": 8.326672684688674e-17,
+    "NLL": 2.220446049250313e-16,
+    "ECE15": 9.71445146547012e-17,
+    "RPS": 9.71445146547012e-17,
+    "Brier": 8.326672684688674e-17
+  },
+  "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+  "subset_counts": {
+    "all": 3583,
+    "P": 1607,
+    "M": 1976,
+    "unique_pixel_test_keep": 3488,
+    "phash4_filtered_test_keep": 3177,
+    "exclude_fold0_validation": 3225,
+    "acquisition_1050x1050": 969,
+    "acquisition_1504x1000": 70,
+    "acquisition_1844x1226": 61,
+    "acquisition_2048x1536": 351,
+    "acquisition_2416x1736": 612,
+    "acquisition_2588x1958": 530,
+    "acquisition_2896x1944": 29,
+    "acquisition_3216x2136": 396,
+    "acquisition_3388x2588": 141,
+    "acquisition_4288x2848": 52,
+    "acquisition_640x480": 42,
+    "acquisition_819x614": 287,
+    "acquisition_Other": 43
+  },
+  "limitations": [
+    "No independent raw images or source train.csv provided; S0 inventory is the reference.",
+    "No checkpoint weights, training logs or individual fold NPZ in analysis ZIPs; training provenance is based on manifests/locks and exported metrics.",
+    "GD2 OOF seed attribution based on filenames and run manifests."
+  ]
+}

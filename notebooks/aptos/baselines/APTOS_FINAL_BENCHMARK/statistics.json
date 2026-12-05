@@ -1,0 +1,71 @@
+{
+  "status": "complete_19",
+  "methods": [
+    "A0",
+    "A3",
+    "A4",
+    "A6",
+    "A8",
+    "A9",
+    "A11",
+    "A12",
+    "SLACE",
+    "CORN",
+    "CE_OVERSAMPLING",
+    "FOCAL",
+    "LOGIT_ADJUSTMENT",
+    "NULS",
+    "SORD",
+    "CE_CS",
+    "CORAL",
+    "CDW_CE",
+    "MEAN_VARIANCE"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "reps": 2000,
+  "random_seed": 20261105,
+  "unit": "paired image across three seeds",
+  "references": [
+    "A0",
+    "SLACE"
+  ],
+  "subsets": [
+    "all",
+    "M",
+    "exclude_fold0_validation"
+  ],
+  "p_convention": "two-sided percentile tails with add-one correction",
+  "family_size": 18,
+  "comparison_rows": 324,
+  "rank": {
+    "cd": 7.22689803474801,
+    "n_blocks": 15,
+    "mean_ranks": {
+      "CORN": 7.0,
+      "CE_CS": 7.133333333333334,
+      "NULS": 7.133333333333334,
+      "SORD": 7.466666666666667,
+      "SLACE": 7.733333333333333,
+      "MEAN_VARIANCE": 7.8,
+      "CDW_CE": 8.2,
+      "A12": 8.333333333333334,
+      "A0": 9.333333333333334,
+      "A11": 9.866666666666667,
+      "A9": 10.066666666666666,
+      "FOCAL": 10.466666666666667,
+      "A8": 10.733333333333333,
+      "LOGIT_ADJUSTMENT": 11.0,
+      "A6": 11.333333333333334,
+      "A3": 11.866666666666667,
+      "CE_OVERSAMPLING": 12.866666666666667,
+      "A4": 13.0,
+      "CORAL": 18.666666666666668
+    },
+    "descriptive_only": true
+  },
+  "m1_cluster_sensitivity": "s0_cluster_id, paired resampling, seed42"
+}
