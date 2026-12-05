@@ -1,0 +1,39 @@
+{
+  "mode": "SEED_EVAL",
+  "status": "COMPLETED",
+  "mock_only": false,
+  "worker_sha256": "b93e1ef10fa670f1c029798a71968ee674571a6a80ba592bcee1a58f6af14490",
+  "code_commit": "c57cca768dff5b935bbb11f6544c2eb816c129dd",
+  "completed_eval_jobs": 100,
+  "expected_eval_jobs": 100,
+  "seeds": {
+    "43": {
+      "mode": "SEED_EVAL",
+      "seed": 43,
+      "status": "completed",
+      "mock_only": false,
+      "completed_eval_jobs": 50,
+      "expected_eval_jobs": 50,
+      "oof_count": 10,
+      "protocol_hash": "9d5cba0771dc4a11376951f443e3c9e7ef2f9481bb4083f089c7f8ea52090ec8",
+      "worker_sha256": "b93e1ef10fa670f1c029798a71968ee674571a6a80ba592bcee1a58f6af14490",
+      "selection_lock_sha256": "9d2605891bca14efb6586c73fd7ade2a7424b3742f4573b6a806ee0484ea75a3",
+      "bn_selection_sha256": "f67ec3e28311f1e804c16c3e94854f51b0d669473387dd8349ffa47b70ded039",
+      "code_commit": "c57cca768dff5b935bbb11f6544c2eb816c129dd"
+    },
+    "44": {
+      "mode": "SEED_EVAL",
+      "seed": 44,
+      "status": "completed",
+      "mock_only": false,
+      "completed_eval_jobs": 50,
+      "expected_eval_jobs": 50,
+      "oof_count": 10,
+      "protocol_hash": "7bf1ca4369f34357eba80d1e825ab171d432f6c6c46a4ec7793fa1f667843261",
+      "worker_sha256": "b93e1ef10fa670f1c029798a71968ee674571a6a80ba592bcee1a58f6af14490",
+      "selection_lock_sha256": "9d2605891bca14efb6586c73fd7ade2a7424b3742f4573b6a806ee0484ea75a3",
+      "bn_selection_sha256": "f67ec3e28311f1e804c16c3e94854f51b0d669473387dd8349ffa47b70ded039",
+      "code_commit": "c57cca768dff5b935bbb11f6544c2eb816c129dd"
+    }
+  }
+}
