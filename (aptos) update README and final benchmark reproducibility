@@ -1,0 +1,245 @@
+[1mdiff --git a/notebooks/aptos/baselines/README.md b/notebooks/aptos/baselines/README.md[m
+[1mindex f82d2a6..f24badd 100644[m
+[1m--- a/notebooks/aptos/baselines/README.md[m
+[1m+++ b/notebooks/aptos/baselines/README.md[m
+[36m@@ -1,41 +1,32 @@[m
+ # APTOS 2019 — Benchmark 19 phương pháp cho phân độ bệnh võng mạc đái tháo đường[m
+ [m
+[31m-**Notebook MVP (GĐ1, đã có FULL_TRAIN seed 42):** [`aptos_mvp.ipynb`](./FullTrainAptosGD1/OneSeed/aptos_mvp.ipynb)[m
+[32m+[m[32m**Trạng thái cập nhật 06/12/2026:** hoàn thành thực nghiệm và phân tích thống kê APTOS theo QĐ31. Đây là benchmark có kiểm soát, không tuyên bố phương pháp đề xuất vượt trội.[m
+ [m
+[31m-**Notebook 9 baseline GĐ2 (mới viết, chưa huấn luyện):** [`aptos_gd2_9baselines.ipynb`](./FullTrainAptosGD2/aptos_gd2_9baselines.ipynb)[m
+[31m-[m
+[31m-**Giao thức GĐ2:** [Kịch bản thực nghiệm APTOS 2019 — Chương 6](https://docs.google.com/document/d/10dDtXXlwZxqU4C-ggS37hYcyEYphIrCSmVReYypjBK8/edit)[m
+[31m-[m
+[31m-**Mã kiểm thử:** [`test_aptos_mvp.py`](../../../test/test_aptos_mvp.py), [`test_aptos_mvp_disk_cache_fixed.py`](../../../test/test_aptos_mvp_disk_cache_fixed.py), [`test_amp_overflow.py`](../../../test/test_amp_overflow.py)[m
+[31m-[m
+[31m-**Giao thức dữ liệu S0:** [`data/aptos/README.md`](../../../data/aptos/README.md)[m
+[31m-[m
+[31m-**Phiên thực nghiệm tham chiếu:** [Kaggle — code-fixed-4, scriptVersionId 372426098](https://www.kaggle.com/code/xiayu05/code-fixed-4/output?scriptVersionId=372426098)[m
+[31m-[m
+[31m-**Thư mục lưu trữ kết quả:** [Google Drive — FullTrain](https://drive.google.com/drive/folders/11UIZwlqMOsauhlT5Y0aJwQWa9m8g1ooI) (kiểm tra sự hiện diện và tính toàn vẹn của các artifact trước khi sử dụng).[m
+[31m-[m
+[31m-**Định hướng tài liệu:** README mô tả **cả quy trình đã thực hiện lẫn quy trình chính thức dự kiến sau khi hoàn tất N39–N42**. Các phần "theo thiết kế", "sẽ thực hiện" là hướng dẫn cho tương lai, **không phải bằng chứng rằng code đã hỗ trợ hoặc thí nghiệm đã hoàn thành**. Trạng thái ngày 28/11/2026 được giữ làm mốc kiểm toán; khi chạy xong, tra cứu artifact, log, commit và bảng kết quả thay vì sửa các hướng dẫn kỹ thuật ổn định bên dưới.[m
+[32m+[m[32m- GĐ1 seed 42: [`aptos_mvp.ipynb`](./FullTrainAptosGD1/OneSeed/aptos_mvp.ipynb) (trước đây là `code-fixed-4.ipynb`).[m
+[32m+[m[32m- GĐ1 seed 43/44 (N40): [`aptos_mvp_N40_seed_eval_t4x2.ipynb`](./FullTrainAptosGD1/TwoSeedRemained/aptos_mvp_N40_seed_eval_t4x2.ipynb); [manifest chạy thật](./FullTrainAptosGD1/TwoSeedRemained/N40_EVAL/aptos_mvp_n40/N40_manifest.json).[m
+[32m+[m[32m- GĐ2: [`aptos_gd2_9baselines.ipynb`](./FullTrainAptosGD2/aptos_gd2_9baselines.ipynb); [manifest](./FullTrainAptosGD2/GD2_EVAL/aptos_gd2/GD2_EVAL_manifest.json).[m
+[32m+[m[32m- Phân tích cuối (CPU): [`aptos_final_benchmark_analysis.ipynb`](./aptos_final_benchmark_analysis.ipynb); [output APTOS_FINAL_BENCHMARK](./APTOS_FINAL_BENCHMARK/).[m
+[32m+[m[32m- [Giao thức GĐ2 — Chương 6](https://docs.google.com/document/d/10dDtXXlwZxqU4C-ggS37hYcyEYphIrCSmVReYypjBK8/edit); [Báo cáo GĐ1](https://docs.google.com/document/d/1CmaMEctIKt4Ad3p2U_lu5PZi4le1hZkjS92mlHHGw2o/edit); [Báo cáo tổng hợp 19 phương pháp](https://docs.google.com/document/d/1BuZw5Z61IphZW7YoMm-N5DOQSZzqsBF2Z00XcdZh0-M/edit).[m
+[32m+[m[32m- [Reviewer-Comments](https://docs.google.com/spreadsheets/d/1hv6yBUNWxB7WYhE0Dw0jR1sFybieFtUN/edit); [giao thức S0](../../../data/aptos/README.md); [thư mục baselines trên Drive](https://drive.google.com/drive/folders/1opJYK1jUeUKADwqu8SjLzRHht6gWGdv2).[m
+ [m
+ ## 1. Tổng quan[m
+ [m
+[31m-Repository triển khai **benchmark có kiểm soát 19 phương pháp/hàm loss** cho bài toán phân độ bệnh võng mạc đái tháo đường (DR) thành **5 mức (0–4)** trên APTOS 2019. Giữ cố định backbone, tiền xử lý, phân hoạch S0 và giao thức đánh giá để tập trung so sánh cơ chế của các loss.[m
+[31m-[m
+[31m-| Giai đoạn | Phương pháp | Trạng thái được xác nhận đến 28/11/2026 |[m
+[31m-|---|---|---|[m
+[31m-| **GĐ1 — MVP** | 10 phương pháp: `A0`, `A3`, `A4`, `A6`, `A8`, `A9`, `A11`, `A12`, `SLACE`, `CORN` | Đã hoàn thành `FULL_TRAIN` **seed 42 × 5 fold**, có checkpoint, OOF và output để kiểm tra lại |[m
+[31m-| **GĐ2** | 9 baseline bổ sung (xem Mục 8) | Đã viết notebook và giao thức Chương 6; **chưa chạy `CPU_TEST` và chưa huấn luyện GPU** tại thời điểm đánh giá |[m
+[31m-[m
+[31m-**Đích thực nghiệm cuối cùng:** 10 phương pháp MVP + 9 baseline bổ sung = **19 phương pháp**, mỗi phương pháp có **3 seed (42, 43, 44)** và **5 fold**; kết quả được tổng hợp từ OOF, kiểm định ghép cặp và hiệu chỉnh đa kiểm định. README trình bày sẵn toàn bộ lộ trình để người chạy không cần thay đổi mô tả giao thức mỗi lần bổ sung một seed hay một đợt kết quả.[m
+[32m+[m[32mSo sánh 19 hàm loss/cơ chế xử lý mất cân bằng và quan hệ thứ tự trong phân độ DR 5 mức trên APTOS 2019. Giữ cố định dữ liệu S0-v1.0, ResNet50, quy trình lựa chọn checkpoint và đánh giá.[m
+ [m
+[31m-GĐ1 tạo **50 kết quả phương pháp × fold** trên **S0-v1.0**; mỗi ảnh hợp lệ xuất hiện trong Test đúng một lần khi ghép OOF. Việc chọn BatchNorm và tuning/khóa siêu tham số chỉ dùng **Train/Validation fold 0**; Test không tham gia lựa chọn. GĐ2 được thiết kế để hoàn thiện so sánh **19 phương pháp × 3 seed (42, 43, 44)**; đây là **mục tiêu**, không phải kết quả đã chạy xong.[m
+[32m+[m[32m| Giai đoạn | Phương pháp | Kết quả đánh giá fold | OOF | Trạng thái |[m
+[32m+[m[32m|---|---|---:|---:|---|[m
+[32m+[m[32m| GĐ1 seed 42 | A0, A3, A4, A6, A8, A9, A11, A12, SLACE, CORN | 50 | 10 | Hoàn thành |[m
+[32m+[m[32m| GĐ1 seed 43/44 | Cùng 10 phương pháp, dùng selection lock | 100 | 20 | COMPLETED, mock_only=false |[m
+[32m+[m[32m| GĐ2 | 9 baseline ở Mục 8 | 135 | 27 | COMPLETED |[m
+[32m+[m[32m| Tổng | 19 phương pháp × 3 seed × 5 fold | 285 | 57 | complete_19 |[m
+ [m
+[31m-**Notebook chính thức:** `aptos_mvp.ipynb` thay thế tên `code-fixed-4.ipynb` cho quy trình MVP; `aptos_gd2_9baselines.ipynb` là notebook mới, độc lập, **không chỉnh sửa hay ghi đè MVP**. Theo N37, chỉ giữ hai notebook này làm bản làm việc chính trong HEAD sau khi dọn các notebook cũ; lịch sử phiên bản cũ vẫn truy xuất qua Git.[m
+[32m+[m[32mMỗi OOF phủ 3.583 ảnh S0, mỗi ảnh xuất hiện đúng một lần trong test của một fold. Tuning chỉ sử dụng Train/Validation fold 0, seed 42; các seed mới không tuning lại. 285 là số kết quả đánh giá method × seed × fold, không phải số lượt tuning bổ sung. Phân tích cuối tái lập trên Kaggle CPU.[m
+ [m
+[31m-Các thiết lập `RESUME_ROOT`, `FULL_TRAIN_STAGE`, `SELECTION_LOCK_COMMIT` và `GIT_COMMIT` trong CONFIG của MVP phản ánh một phiên thực thi cụ thể; cần xem xét lại trước khi khởi chạy thực nghiệm mới.[m
+[32m+[m[32m**Phạm vi còn lại:** H5 Device Probe, cập nhật Chương 6 theo N41/QĐ35, hồ sơ N26/N43, R3/Y3/N14–N17, N36, contributions/claims/Hình 1 và M1; DDR chưa chạy. Không thay đổi dữ liệu S0, selection lock hoặc các kết quả đã khóa.[m
+ [m
+ ## 2. Môi trường và siêu tham số của MVP (seed 42)[m
+ [m
+[31m-Cấu hình dưới đây được lấy từ `FullTrain/config.txt` của phiên FULL_TRAIN đã hoàn thành, **không chỉ từ giá trị mặc định lúc khởi tạo CONFIG**.[m
+[32m+[m[32mCấu hình dưới đây được lấy từ `FullTrainAptosGD1/OneSeed/FullTrain/config.json` của phiên FULL_TRAIN đã hoàn thành, **không chỉ từ giá trị mặc định lúc khởi tạo CONFIG**.[m
+ [m
+ | Hạng mục | Giá trị |[m
+ |---|---|[m
+[36m@@ -99,18 +90,18 @@[m [mS0_ROOT/[m
+ | `MOCK_TRAIN` | Kiểm tra luồng dữ liệu và huấn luyện ngắn với ảnh thật trên fold 0 | Log và metric thử nghiệm; không thay thế kết quả chính thức |[m
+ | `SANITY_CHECK` | Overfit 32 ảnh Train bằng A0/A8 (tối đa 200 steps), thử shuffled labels bằng A0 (10 epoch) | `sanity_report.json`; không đánh giá Test |[m
+ | `FULL_TRAIN` | Chọn BatchNorm, tinh chỉnh/khóa lựa chọn, đánh giá 5 fold và tổng hợp OOF | Checkpoint, prediction, metric, CSV, log |[m
+[31m-| `SEED_EVAL` **(N40 — dự kiến bổ sung)** | Dùng siêu tham số đã khóa của MVP, chạy **seed 43 hoặc 44** trên đủ 5 fold, **không tuning lại** | Output riêng từng seed, `config.seed` tương ứng, checkpoint và OOF NPZ để GĐ2 import |[m
+[32m+[m[32m| `SEED_EVAL` **(N40 — đã triển khai ở notebook riêng)** | Dùng siêu tham số đã khóa của MVP, chạy **seed 43 hoặc 44** trên đủ 5 fold, **không tuning lại** | Output riêng từng seed, `config.seed` tương ứng, checkpoint và OOF NPZ để GĐ2 import |[m
+ [m
+ `FULL_TRAIN` có hai giai đoạn:[m
+ [m
+ 1. **`TUNING_ONLY`:** chỉ sử dụng Train/Validation fold 0; tạo `bn_selection.json` và `selection_lock.json`, sau đó dừng để khóa và lưu dấu vết lựa chọn trước Test.[m
+ 2. **`MVP_AFTER_LOCK`:** xác minh selection lock đã được commit trước khi đánh giá Test; khôi phục output tuning phù hợp qua `RESUME_ROOT`, tái sử dụng checkpoint đã chọn ở fold 0, chạy các fold còn lại và tổng hợp OOF.[m
+ [m
+[31m-### Quy trình dự kiến cho seed 43 và 44 — `SEED_EVAL` (N40)[m
+[32m+[m[32m### Quy trình seed 43 và 44 — `SEED_EVAL` (N40)[m
+ [m
+[31m-Đây là **giao thức cần triển khai vào `aptos_mvp.ipynb`**, không phải lời khẳng định notebook hiện đã có `SEED_EVAL`:[m
+[32m+[m[32mĐã triển khai trong [`aptos_mvp_N40_seed_eval_t4x2.ipynb`](./FullTrainAptosGD1/TwoSeedRemained/aptos_mvp_N40_seed_eval_t4x2.ipynb), độc lập với MVP seed 42. MOCK PASS; manifest chạy thật xác nhận 100/100 lượt. Quy trình tái lập:[m
+ [m
+[31m-1. Chọn `MODE = "SEED_EVAL"`, `seed = 43` hoặc `44` và **thư mục output riêng** cho từng seed. Giữ nguyên nguồn APTOS, S0, tiền xử lý, backbone và điều kiện huấn luyện đã khóa.[m
+[32m+[m[32m1. Sử dụng notebook N40 và CONFIG SEED_EVAL cho seed 43/44, **thư mục output riêng** cho từng seed. Giữ nguyên nguồn APTOS, S0, tiền xử lý, backbone và điều kiện huấn luyện đã khóa.[m
+ 2. Đọc `selection_lock.json` của MVP từ commit đã khóa (`b2875b9`), đối chiếu SHA-256 của file và sử dụng đúng lựa chọn siêu tham số/BatchNorm; **không tìm lại siêu tham số trên seed mới**.[m
+ 3. Huấn luyện **đủ 5 fold, bao gồm fold 0**, cho 10 phương pháp MVP. Khác với seed 42 đã chọn checkpoint fold 0 trong lúc tuning, seed 43/44 cần huấn luyện lại fold 0 từ đầu với seed tương ứng.[m
+ 4. Dùng Validation từng fold để chọn checkpoint và hiệu chỉnh temperature theo giao thức đã khóa; chỉ đánh giá Test sau khi đáp ứng các điều kiện truy vết/selection lock; không thay đổi quy tắc chọn mô hình.[m
+[36m@@ -174,27 +165,22 @@[m [mKết quả đã chọn gồm **50 method × fold**, tương ứng **50 `best.pt[m
+ [m
+ ## 6. Truy vết phiên chạy và lưu trữ kết quả[m
+ [m
+[31m-| Mốc / phiên bản | Ý nghĩa | Commit hoặc minh chứng |[m
+[31m-|---|---|---|[m
+[31m-| **MVP — khóa lựa chọn** | Source tuning và `selection_lock.json` được khóa trước khi đánh giá Test | [Commit `b2875b9`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/b2875b9d59b3566c404d93c35b680c264fbb3719) |[m
+[31m-| **MVP — chạy FULL_TRAIN** | Phiên `code-fixed-4.ipynb`, giai đoạn `MVP_AFTER_LOCK` | [Kaggle scriptVersionId `372426098`](https://www.kaggle.com/code/xiayu05/code-fixed-4/output?scriptVersionId=372426098) |[m
+[31m-| **MVP — lưu output** | Commit tạo **sau** phiên chạy, có notebook và bản xuất kết quả; không đồng nhất với commit nguồn thực thi | [Commit `91711b9`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/91711b9636827152770a9862241249d43232fc1d) |[m
+[31m-| **MVP — notebook chuẩn hóa** | **`code-fixed-4.ipynb` → `aptos_mvp.ipynb`**; theo Review 28/11, bản trên Drive trùng từng byte với `code-fixed-4.ipynb` | [`aptos_mvp.ipynb`](./FullTrainAptosGD1/OneSeed/aptos_mvp.ipynb); commit chính thức của lần đồng bộ N37 cần xác nhận **sau khi push** |[m
+[31m-| **GĐ2 — bản viết ngày 28/11** | Notebook mới `aptos_gd2_9baselines.ipynb`, 9 baseline, thiết kế 5 fold × 3 seed; **chưa thực nghiệm** | [`aptos_gd2_9baselines.ipynb`](./FullTrainAptosGD2/aptos_gd2_9baselines.ipynb); commit chính thức cần xác nhận **sau khi push** |[m
+[31m-| **MVP — seed 43/44 (kế hoạch N40)** | Chạy `SEED_EVAL` sau khi code và selection lock được kiểm thử; đủ 5 fold cho mỗi seed | Commit code, log MOCK, output `config.seed = 43/44`, OOF; **chỉ ghi SHA sau khi thực hiện** |[m
+[31m-| **GĐ2 — tuning/eval/3-seed (kế hoạch QĐ31/QĐ35)** | CPU_TEST → preflight → tuning fold 0 seed 42 → khóa lựa chọn → eval các fold/seed → tổng hợp 19 phương pháp | `cpu_tests.json`, `preflight.json`, `selection_lock_gd2.json`, OOF và phân tích; **chưa xem là đã có trước khi xuất hiện artifact** |[m
+[31m-[m
+[31m-Các cell logic huấn luyện của phiên `code-fixed-4` tương ứng với nguồn tại thời điểm khóa lựa chọn; khác biệt chính nằm ở bốn giá trị cấu hình: `FULL_TRAIN_STAGE`, `SELECTION_LOCK_COMMIT`, `RESUME_ROOT`, `GIT_COMMIT`. Mã commit ghi trong `config.json` là **tham chiếu mã nguồn của phiên thực nghiệm**, không đồng nghĩa với commit lưu output sau khi chạy. Các notebook cũ vẫn có thể được tra cứu qua lịch sử Git.[m
+[31m-[m
+[31m-Để lưu trữ lâu dài, giữ nguyên các đường dẫn nội bộ trong `FULL_TRAIN/` và sao lưu **`checkpoints/`, `predictions/`, các file JSON, CSV, log** ra ngoài Kaggle. Nên tạo manifest SHA-256 và kiểm tra lại checksum sau khi tải lên môi trường lưu trữ. Các file `.txt` kết quả tổng hợp trên GitHub không thay thế cho checkpoint `.pt` hoặc dự đoán thô `.npz`.[m
+[31m-[m
+[32m+[m[32m| Mốc | Commit hoặc minh chứng |[m
+[32m+[m[32m|---|---|[m
+[32m+[m[32m| MVP khóa lựa chọn (trước Test) | [`b2875b9`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/b2875b9d59b3566c404d93c35b680c264fbb3719) |[m
+[32m+[m[32m| MVP seed 42 chạy FULL_TRAIN | [Kaggle code-fixed-4, scriptVersionId 372426098](https://www.kaggle.com/code/xiayu05/code-fixed-4/output?scriptVersionId=372426098) |[m
+[32m+[m[32m| MVP seed 42 lưu output | [`91711b9`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/91711b9636827152770a9862241249d43232fc1d); [FullTrain](./FullTrainAptosGD1/OneSeed/FullTrain/) |[m
+[32m+[m[32m| Đồng bộ tài liệu, hồ sơ N37/N43 | [`3c31bc1`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/3c31bc121604d65bc26a08cf3c5f87dd07be38eb) |[m
+[32m+[m[32m| GĐ2 code thực thi, N39/N41/N42/QĐ35 | [`0235697`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/0235697e6fa8c89afb799a2925bba28279eb1b7f) |[m
+[32m+[m[32m| GĐ2 khóa lựa chọn | [`8699958`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/8699958d943a517805d0afe78e26ae09e98734fa) |[m
+[32m+[m[32m| GĐ2 lưu output | [`20e2db5`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/20e2db5adcc1ef15343b7befb8ad6b7909d8b105) |[m
+[32m+[m[32m| Tái cơ cấu thư mục, code N40 và MOCK | [`c57cca7`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/c57cca768dff5b935bbb11f6544c2eb816c129dd) |[m
+[32m+[m[32m| N40 seed 43/44 lưu output chạy thật | [`3b66a5e`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/3b66a5ed2631cca0bed3a813a8532408ab484fbe) |[m
+[32m+[m[32m| Final benchmark — 15 file output | [`aebb9d5`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/aebb9d5a3a7e0c4ab82bd3ecdb7018de80572bd6) |[m
+ [m
+[31m-### Quy ước notebook trong HEAD (N37)[m
+[32m+[m[32mCommit nguồn thực thi và commit lưu output là hai mốc khác nhau. Không thay thế `CODE_COMMIT`/`SELECTION_LOCK_COMMIT` đã ghi trong manifest bằng commit README mới. Notebook seed 42 là bản chuẩn hóa của `code-fixed-4`; GĐ2 và N40 là notebook độc lập; phân tích cuối chỉ đọc OOF, không huấn luyện.[m
+ [m
+[31m-- **Giữ lại trong HEAD:** `aptos_mvp.ipynb` và `aptos_gd2_9baselines.ipynb`.[m
+[31m-- **Bỏ bốn notebook tiền nhiệm khỏi HEAD** sau khi đối chiếu đúng tên bằng `git ls-files 'notebooks/aptos/baselines/*.ipynb'`. Không xóa lịch sử Git; không coi thao tác này là thay đổi thuật toán hay kết quả đã chạy.[m
+[31m-- README phải trỏ tới **đường dẫn GitHub thực sự tồn tại sau khi push**. Cập nhật `Reviewer-Comments.xlsx` (N37) với các link Evidence đã mở kiểm tra; chỉ chuyển trạng thái **Done** khi hoàn thành.[m
+[31m-- Không gán SHA của commit `91711b9` hoặc `b2875b9` thành commit cho notebook GĐ2: notebook GĐ2 được viết sau các commit đó. Khi thực hiện commit đồng bộ, bổ sung SHA thực tế vào nhật ký/Reviewer-Comments.[m
+[32m+[m[32mLưu checkpoint seed 42, predictions NPZ, JSON, CSV và log ngoài Kaggle. Giữ checkpoint A0/A8/SLACE phục vụ H5. N40 có manifest, validation/test và OOF cho hai seed; không suy diễn rằng checkpoint N40 đã được lưu nếu chưa kiểm tra. Không xóa bản sao trên Drive.[m
+ [m
+ ## 7. Kiểm thử[m
+ [m
+[36m@@ -222,39 +208,41 @@[m [mCác bài test CPU đọc các hàm của notebook, không chạy `main()` và k[m
+ [m
+ **Căn cứ điều chỉnh:** [Review-2026-11-28 — QĐ33–QĐ35, N39–N42](https://docs.google.com/document/d/1QODY2XB_x6-G2HM53eNu9PsLx0CHoi-dIw24AeldPC8/edit)[m
+ [m
+[31m-| # | Baseline GĐ2 | Trạng thái trong báo cáo 28/11/2026 |[m
+[32m+[m[32m| # | Baseline GĐ2 | Đánh giá |[m
+ |---:|---|---|[m
+[31m-| 1 | CE + Oversampling | Đã viết code; chưa chạy |[m
+[31m-| 2 | Focal Loss | Đã viết code; chưa chạy |[m
+[31m-| 3 | Logit Adjustment | Đã viết code; chưa chạy |[m
+[31m-| 4 | NULS | Đã viết code; chưa chạy |[m
+[31m-| 5 | SORD | Đã viết code; chưa chạy |[m
+[31m-| 6 | CE-CS | Đã viết code; chưa chạy |[m
+[31m-| 7 | CORAL | **Cần sửa N41** trước kiểm thử |[m
+[31m-| 8 | CDW-CE / OLL | Đã viết code; chưa chạy |[m
+[31m-| 9 | Mean-Variance Loss | Đã viết code; chưa chạy |[m
+[32m+[m[32m| 1 | CE + Oversampling | 3 seed × 5 fold — hoàn thành |[m
+[32m+[m[32m| 2 | Focal Loss | 3 seed × 5 fold — hoàn thành |[m
+[32m+[m[32m| 3 | Logit Adjustment | 3 seed × 5 fold — hoàn thành |[m
+[32m+[m[32m| 4 | NULS | 3 seed × 5 fold — hoàn thành |[m
+[32m+[m[32m| 5 | SORD | 3 seed × 5 fold — hoàn thành |[m
+[32m+[m[32m| 6 | CE-CS | 3 seed × 5 fold — hoàn thành |[m
+[32m+[m[32m| 7 | CORAL | Code N41 đã sửa; 3 seed × 5 fold — hoàn thành |[m
+[32m+[m[32m| 8 | CDW-CE / OLL | 3 seed × 5 fold — hoàn thành |[m
+[32m+[m[32m| 9 | Mean-Variance Loss | 3 seed × 5 fold — hoàn thành |[m
+ [m
+ GĐ2 kế thừa S0 và giao thức huấn luyện/đánh giá của MVP, nhưng có pipeline riêng cho 9 baseline. Tuning chỉ thực hiện trên Validation fold 0, seed 42, sau đó khóa `selection_lock_gd2.json` trước khi chạy các fold còn lại. Phân tích cuối cùng yêu cầu OOF của **19 phương pháp × 3 seed**, trong đó seed 43/44 của 10 phương pháp MVP cần chế độ `SEED_EVAL` riêng (N40).[m
+ [m
+[31m-**Trạng thái tại thời điểm đánh giá 28/11/2026:** notebook đã được đọc và kiểm tra về logic, nhưng **chưa có output chạy thực tế và chưa có `cpu_tests.json`**; không dùng các nhận xét mã nguồn thay cho minh chứng test PASS.[m
+[32m+[m[32m**Trạng thái 06/12/2026:** CPU_TEST đạt 45 PASS, 0 FAIL, 0 SKIP; GPU preflight đạt speedup 1,98× (62,19 → 123,21 ảnh/giây). Tuning và eval COMPLETED; selection lock đã commit trước eval. Các file minh chứng được liên kết bên dưới.[m
+ [m
+ **Chốt trước khi thực nghiệm (QĐ35):** tinh chỉnh trên **fold 0, seed 42**, tối đa các trial trong lưới đã đăng ký của Chương 6, chỉ dùng validation để chọn. Với lưới đa chiều, nếu cần mở biên đúng quy tắc MVP: **SORD mở theo `s`**, **Mean-Variance mở theo `lambda1`** (×3 hoặc ÷3, tối đa một trial mở biên cho mỗi trường hợp được phép). **SLACE** là đối chứng mạnh nhất được chỉ định cố định cho họ so sánh thứ hai. Không bổ sung phương pháp mới ngoài 19 phương pháp khi chưa có quyết định thay đổi giao thức.[m
+ [m
+[31m-### Điều kiện bắt buộc trước tuning GĐ2[m
+[32m+[m[32m### Minh chứng điều kiện trước tuning GĐ2[m
+ [m
+[31m-- [ ] **N41:** đổi CORAL sang tổng BCE trên 4 ngưỡng theo bài gốc; xử lý tính xác suất ordinal mà không dừng cả run vì ngưỡng chéo; bổ sung kiểm thử đối chiếu.[m
+[31m-- [ ] **N42:** tách `training_code.sha256` (huấn luyện) khỏi hash toàn bộ code phân tích, tránh làm vô hiệu selection lock chỉ vì sửa code thống kê.[m
+[31m-- [ ] **QĐ35:** cập nhật `BOUNDARY_AXES = {"SORD": "s", "MEAN_VARIANCE": "lambda1"}` trong CONFIG và Chương 6.[m
+[31m-- [ ] **N39:** chạy `MODE = CPU_TEST` trên Kaggle có gắn **APTOS và S0 thật**; yêu cầu `cpu_tests.json` **0 FAIL, 0 SKIP**; lưu log và commit minh chứng.[m
+[31m-- [ ] Commit code/giao thức/test đã kiểm chứng; gán `CODE_COMMIT` bằng SHA đầy đủ 40 ký tự. Sau khi khóa, không sửa các phần huấn luyện đã được hash nếu không lập phiên tuning mới.[m
+[31m-- [ ] Chạy `GPU_PREFLIGHT`, lưu `preflight.json` đo một GPU và hai GPU; nếu tốc độ tăng dưới **1,3×** thì dùng một GPU.[m
+[31m-- [ ] Commit `selection_lock_gd2.json` trước run đầu tiên ở fold 1; ghi `SELECTION_LOCK_COMMIT` đúng commit đã khóa.[m
+[32m+[m[32m- [x] N41: CORAL tổng BCE, chiếu đơn điệu xác suất, golden test và log bias trong code.[m
+[32m+[m[32m- [x] N42: tách training hash khỏi code phân tích.[m
+[32m+[m[32m- [x] QĐ35: CONFIG khai báo `BOUNDARY_AXES = {"SORD": "s", "MEAN_VARIANCE": "lambda1"}`.[m
+[32m+[m[32m- [x] N39: [CPU_TEST 45/45 PASS](./FullTrainAptosGD2/evidence/cpu_tests.json), 0 FAIL, 0 SKIP.[m
+[32m+[m[32m- [x] CODE_COMMIT: `0235697e6fa8c89afb799a2925bba28279eb1b7f`.[m
+[32m+[m[32m- [x] [GPU preflight](./FullTrainAptosGD2/evidence/preflight.txt): speedup 1,9813×.[m
+[32m+[m[32m- [x] [Selection lock GĐ2](./FullTrainAptosGD2/evidence/selection_lock_gd2.json) commit `8699958d943a517805d0afe78e26ae09e98734fa` trước eval.[m
+[32m+[m[32m- [x] [Tuning manifest](./FullTrainAptosGD2/evidence/GD2_TUNING_manifest.json) và [eval manifest](./FullTrainAptosGD2/GD2_EVAL/aptos_gd2/GD2_EVAL_manifest.json): COMPLETED.[m
+[32m+[m[32m- [ ] Đồng bộ Chương 6.2.7 và 6.3 trên Docs với code đã chạy; không sửa giao thức huấn luyện đã khóa.[m
+ [m
+ **Kế hoạch tài nguyên (không phải kết quả đã chạy):** GĐ2 có thể dùng hai GPU T4 cho **hai tiến trình độc lập**, mỗi tiến trình dùng một GPU, batch 32; không mặc định sử dụng `DataParallel`. Ước lượng theo Review: khoảng **82 GPU-giờ T4** cho phần còn lại. Mốc M1 **06/12/2026**, M2 **03/01/2027** (QĐ33).[m
+ [m
+[31m-## 9. Quy trình thực nghiệm hoàn chỉnh cho tương lai (QĐ31, QĐ33–QĐ35)[m
+[32m+[m[32m## 9. Quy trình tái lập thực nghiệm (QĐ31, QĐ33–QĐ35)[m
+ [m
+[31m-Phần này là **quy trình mục tiêu end-to-end** cho người tiếp tục dự án, bao gồm những bước chưa triển khai hoặc chưa chạy ở mốc 28/11/2026. Không tự coi việc mô tả ở README là đã chạy thành công; đối chiếu mỗi giai đoạn với artifact và commit thực tế.[m
+[32m+[m[32mPhần này giữ nguyên giao thức end-to-end để tái lập. Kết quả APTOS đã hoàn thành; không chạy lại nếu chỉ cần phân tích OOF. Đối chiếu mỗi giai đoạn với artifact và commit ở Mục 6 và 8.[m
+ [m
+ | Giai đoạn | Công việc chuẩn | Điều kiện hoàn tất / minh chứng cần lưu |[m
+ |---|---|---|[m
+[36m@@ -289,6 +277,14 @@[m [mNếu chạy hai tiến trình độc lập trên T4×2 và đạt speedup kho[m
+ [m
+ ## 10. Tổng hợp 19 phương pháp × 3 seed và quy tắc báo cáo[m
+ [m
+[32m+[m[32m### Kết quả đã xác minh (06/12/2026)[m
+[32m+[m
+[32m+[m[32m- [Audit report](./APTOS_FINAL_BENCHMARK/audit_report.json): 263/263 PASS, 57 OOF, 285 lượt đánh giá raw (570 dòng raw/scaled); kiểm toán dự đoán và metadata, không kiểm tra độc lập ảnh gốc/trọng số checkpoint.[m
+[32m+[m[32m- [Statistics](./APTOS_FINAL_BENCHMARK/statistics.json): `complete_19`, bootstrap 2.000 lần, 324 so sánh, Holm theo family 18, A0/SLACE.[m
+[32m+[m[32m- [Bảng chính](./APTOS_FINAL_BENCHMARK/main_table.csv), [metric từng seed](./APTOS_FINAL_BENCHMARK/oof_seed_metrics.csv), [Mean ± SD](./APTOS_FINAL_BENCHMARK/oof_mean_sd.csv), [CI QWK](./APTOS_FINAL_BENCHMARK/oof_mean_qwk_ci.csv), [paired Holm](./APTOS_FINAL_BENCHMARK/paired_holm.csv), [M1 seed 42](./APTOS_FINAL_BENCHMARK/m1_seed42_paired_holm.csv), [confusion matrices](./APTOS_FINAL_BENCHMARK/confusion_matrices.json), [Critical Difference](./APTOS_FINAL_BENCHMARK/critical_difference.png).[m
+[32m+[m[32m- CORN QWK trung bình 0,9169 ± 0,0031; A12 Macro-F1 0,7129; SORD Far-error 2,47%. Không có phương pháp nào đạt tiêu chí vượt trội QWK so với A0 hoặc SLACE. SORD, NULS, CDW-CE giảm Far-error có ý nghĩa sau Holm so với cả hai đối chứng trên toàn S0. CD chỉ mô tả; không coi 15 fold × seed block là độc lập.[m
+[32m+[m[32m- [Báo cáo tổng hợp GĐ1 + GĐ2](https://docs.google.com/document/d/1BuZw5Z61IphZW7YoMm-N5DOQSZzqsBF2Z00XcdZh0-M/edit). Không đảo ngược QĐ30/QĐ5 từ kết quả ba seed. H5 và DDR chưa hoàn thành.[m
+[32m+[m
+ ### Quy cách dữ liệu và metric đầu vào[m
+ [m
+ - **19 phương pháp:** 10 phương pháp MVP và 9 baseline GĐ2; seed **42, 43, 44**, mỗi seed có **5 fold** trên cùng S0. Tổng hợp Test theo OOF, **3.583 ảnh/phương pháp/seed**, không tính trung bình metric của batch để thay thế metric toàn OOF.[m
+[36m@@ -324,24 +320,28 @@[m [mTheo Phụ lục A.5, trường hợp **A → B không làm thay đổi S0, `spl[m
+ | [`crosscheck_sample_v1.csv`](../../../data/aptos/data_quality/crosscheck_sample_v1.csv) | Danh sách 65 cặp được lấy mẫu mù |[m
+ | [`near_duplicate_crosscheck_v1.csv`](../../../data/aptos/data_quality/near_duplicate_crosscheck_v1.csv) | Phiếu đánh giá độc lập; **phải giữ đúng bản gốc** (đối chiếu SHA-256, không đổi định dạng `review_date`) |[m
+ | [`crosscheck_agreement_v1.json`](../../../data/aptos/data_quality/crosscheck_agreement_v1.json) | Kết quả phân tích mức đồng thuận |[m
+[31m-| [`crosscheck_reconciliation_v1.csv`](../../../data/aptos/data_quality/crosscheck_reconciliation_v1.csv) | **Cần tạo và commit**: biên bản chốt X13/X39 là B, gồm `blind_id, pair_id, rank, first, second, final_classification, reason, decided_by, date` |[m
+[32m+[m[32m| [`crosscheck_reconciliation_v1.csv`](../../../data/aptos/data_quality/crosscheck_reconciliation_v1.csv) | **Đã commit**: biên bản chốt X13/X39 là B, gồm `blind_id, pair_id, rank, first, second, final_classification, reason, decided_by, date` |[m
+ | [`analyze_crosscheck.py`](../../../scripts/analysis/analyze_crosscheck.py) | Script tính độ đồng thuận từ phiếu đánh giá |[m
+ [m
+ **Không sửa `near_duplicate_review_v1.csv` đã khóa**; N43 yêu cầu commit hồ sơ và cập nhật các dòng QĐ30–QĐ35, N35–N43 trong `Reviewer-Comments.xlsx`. Trạng thái N37/N43 chỉ được ghi **Done** sau khi push thành công và kiểm tra link Evidence có thể mở được.[m
+ [m
+[31m-## 12. Checklist đồng bộ N37 + N43 trước khi báo hoàn thành[m
+[32m+[m[32m## 12. Checklist đồng bộ N37 + N43[m
+ [m
+[31m-- [ ] Trên `main`/HEAD chỉ còn hai notebook làm việc chính: `aptos_mvp.ipynb` và `aptos_gd2_9baselines.ipynb`; notebook cũ vẫn tra được từ lịch sử Git.[m
+[31m-- [ ] README đã phản ánh đúng nguồn gốc phiên `code-fixed-4 → aptos_mvp`, commit mốc lịch sử, tình trạng GĐ2 chưa chạy và vị trí output FULL_TRAIN.[m
+[31m-- [ ] Có Chương 6 dưới dạng PDF hoặc Markdown trong commit và link tham chiếu tới bản Google Docs.[m
+[31m-- [ ] Có đầy đủ script, CSV, JSON của kiểm tra chéo; `near_duplicate_crosscheck_v1.csv` khớp mã băm bản đã gửi; có biên bản `crosscheck_reconciliation_v1.csv`.[m
+[31m-- [ ] Push thành công; mở kiểm tra toàn bộ các link GitHub trong README và `Reviewer-Comments.xlsx` trước khi đánh dấu **Done**.[m
+[32m+[m[32m- [x] Notebook MVP seed 42, N40 và GĐ2 có đường dẫn GitHub đã xác minh; lịch sử notebook cũ vẫn tra được qua Git.[m
+[32m+[m[32m- [x] Output N40 đã push: `3b66a5e`.[m
+[32m+[m[32m- [x] Output GĐ2 đã push: `20e2db5`.[m
+[32m+[m[32m- [x] Output Final Benchmark đã push: `aebb9d5`.[m
+[32m+[m[32m- [x] Biên bản reconciliation và kết quả agreement đã commit.[m
+[32m+[m[32m- [x] Bản notebook phân tích cuối trong repository (Kaggle đã chạy thành công).[m
+[32m+[m[32m- [ ] Kiểm tra bản gốc `near_duplicate_crosscheck_v1.csv` theo SHA-256 và đồng bộ hồ sơ S0 trên Drive; không sửa CSV đã khóa.[m
+[32m+[m[32m- [ ] Xác minh PDF/Markdown Chương 6 và đồng bộ nội dung Docs sau sửa N41/QĐ35.[m
+[32m+[m[32m- [ ] Sau khi push README này, kiểm tra link minh chứng và cập nhật Reviewer-Comments; không tự đánh dấu Done toàn bộ N37/N43 khi còn mục chưa xác minh.[m
+ [m
+[31m-> **Quy tắc phiên bản:** ghi rõ code đã **viết**, đã **kiểm thử**, hay đã **chạy GPU**; không đồng nhất ba trạng thái này. Kết quả GĐ1 và bằng chứng FULL_TRAIN seed 42 không tự động xác nhận tính đúng đắn hoặc hiệu quả của các baseline GĐ2.[m
+[32m+[m[32mCác mốc trạng thái ngày 28/11 là lịch sử. Đánh giá hiện tại căn cứ manifest/commit và báo cáo mới, không suy luận từ tên notebook.[m
+ [m
+ ## 13. Quy ước cập nhật kết quả trong tương lai[m
+ [m
+[31m-- README này bao phủ **quy trình hiện tại lẫn toàn bộ lộ trình đã phê duyệt**, bao gồm `SEED_EVAL` của MVP, 9 baseline GĐ2, `CPU_TEST`, preflight, tuning, khóa lựa chọn, OOF 19×3, kiểm định thống kê và báo cáo. Người tiếp tục dự án có thể dùng ngay mà không phải tự ghép các bước từ nhiều lần Review.[m
+[32m+[m[32m- README này bao phủ **quy trình hiện tại lẫn toàn bộ lộ trình đã phê duyệt**, bao gồm notebook `SEED_EVAL` riêng của MVP, 9 baseline GĐ2, `CPU_TEST`, preflight, tuning, khóa lựa chọn, OOF 19×3, kiểm định thống kê và báo cáo. Người tiếp tục dự án có thể dùng ngay mà không phải tự ghép các bước từ nhiều lần Review.[m
+ - **Không đánh dấu việc đã hoàn tất chỉ vì README đã mô tả.** Trạng thái thực tế được xác định bằng `git log`, notebook đã chạy, log, `cpu_tests.json`, `preflight.json`, selection lock, OOF, manifest và bản ghi `Reviewer-Comments.xlsx`.[m
+[31m-- Sau khi bổ sung code N40/N41/N42 hoặc chạy seed 43/44, ưu tiên **thêm minh chứng và commit thực thi**; không cần sửa lại phần hướng dẫn cố định bên trên, trừ khi giao thức thay đổi so với QĐ31–QĐ35.[m
+[32m+[m[32m- Khi có phiên thực nghiệm hoặc phân tích mới, ưu tiên **thêm minh chứng và commit thực thi**; không cần sửa lại phần hướng dẫn cố định bên trên, trừ khi giao thức thay đổi so với QĐ31–QĐ35.[m
+ - Các file checkpoint `.pt` và dự đoán `.npz` có thể lưu thêm trong repository nếu thỏa giới hạn GitHub và được quản lý dung lượng phù hợp (Git LFS khi cần); **không xóa bản sao lưu kết quả trên Drive**.[m
