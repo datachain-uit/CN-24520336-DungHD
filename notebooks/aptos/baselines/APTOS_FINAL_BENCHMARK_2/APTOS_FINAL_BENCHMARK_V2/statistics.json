@@ -1,0 +1,85 @@
+{
+  "status": "complete_19_v2",
+  "methods": [
+    "A0",
+    "A3",
+    "A4",
+    "A6",
+    "A8",
+    "A9",
+    "A11",
+    "A12",
+    "SLACE",
+    "CORN",
+    "CE_OVERSAMPLING",
+    "FOCAL",
+    "LOGIT_ADJUSTMENT",
+    "NULS",
+    "SORD",
+    "CE_CS",
+    "CORAL",
+    "CDW_CE",
+    "MEAN_VARIANCE"
+  ],
+  "coral_version": "v2",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "reps": 10000,
+  "random_seed": 20261105,
+  "random_generator": "numpy.default_rng; reset to same seed per subset/unit, shared within draw across methods and model seeds",
+  "unit": [
+    "image",
+    "s0_cluster_id"
+  ],
+  "references": [
+    "A0",
+    "SLACE"
+  ],
+  "subsets": [
+    "all",
+    "M",
+    "exclude_fold0_validation"
+  ],
+  "metrics": [
+    "QWK",
+    "Macro_F1",
+    "far_error"
+  ],
+  "p_convention": "two-sided percentile tails with add-one correction",
+  "family_size": 18,
+  "comparison_rows_per_unit": 324,
+  "robust_rows": 324,
+  "robust_rule": "both Holm p<0.05 and same direction across all three seeds; direction metric-specific",
+  "rank": {
+    "cd": 7.22689803474801,
+    "n_blocks": 15,
+    "mean_ranks": {
+      "CORN": 7.2,
+      "CE_CS": 7.466666666666667,
+      "NULS": 7.466666666666667,
+      "SORD": 7.8,
+      "SLACE": 8.133333333333333,
+      "MEAN_VARIANCE": 8.2,
+      "CDW_CE": 8.6,
+      "A12": 8.666666666666666,
+      "A0": 9.866666666666667,
+      "A11": 10.333333333333334,
+      "A9": 10.533333333333333,
+      "CORAL": 10.733333333333333,
+      "FOCAL": 11.0,
+      "A8": 11.333333333333334,
+      "LOGIT_ADJUSTMENT": 11.4,
+      "A6": 11.8,
+      "A3": 12.466666666666667,
+      "CE_OVERSAMPLING": 13.333333333333334,
+      "A4": 13.666666666666666
+    },
+    "descriptive_only": true
+  },
+  "m1_family_size": 8,
+  "ece": "descriptive raw/scaled; not in preregistered Holm families",
+  "model_seed_resampling": false
+}

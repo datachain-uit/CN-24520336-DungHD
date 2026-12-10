@@ -1,0 +1,6 @@
+method,axis,reported_value,flag,selected_hp_json,source,interpretation
+FOCAL,gamma,5,base_grid_boundary,"{""gamma"": 5}",Review-2026-12-06 N47,boundary limitation; no additional test-driven tuning
+SORD,s,0.5,base_grid_boundary,"{""q"": 2, ""s"": 0.5}",Review-2026-12-06 N47,boundary limitation; no additional test-driven tuning
+CDW_CE,alpha,1,base_grid_boundary,"{""alpha"": 1}",Review-2026-12-06 N47,boundary limitation; no additional test-driven tuning
+MEAN_VARIANCE,lambda1,1/30,selected_boundary_extension,"{""lambda1"": 0.03333333333333333, ""lambda2"": 0.025}",Review-2026-12-06 N47,boundary limitation; no additional test-driven tuning
+CORAL,bias_lr_mult,300,selected_boundary_extension_QD36,"{""bias_lr_mult"": 300}",QĐ36,boundary limitation; no additional test-driven tuning

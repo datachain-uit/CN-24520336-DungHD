@@ -1,0 +1,61 @@
+method,version,seed,source,path,sha256,n,primary
+A0,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed42/predictions/A0_oof.npz,889973bdae1faaf25edb4716ccf5d9ee3af889da15ff3b93272c8e246b20085a,3583,True
+A0,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed43/predictions/A0_oof.npz,36af0283dbaaa59c92f41b5946368e691401f33fbd6e2ce07e05e29c5b57eba7,3583,True
+A0,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed44/predictions/A0_oof.npz,2bd270faf229993406c098e20d773805427a76ef45a3299c208a2b89b25200af,3583,True
+A3,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed42/predictions/A3_oof.npz,92048f6cc840c8dd9e4e38c098dd16440800964365c1e507c867ed1eb9a39554,3583,True
+A3,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed43/predictions/A3_oof.npz,079b5e0792ab90edbe149ebccc18b396b9888981099cf8a79a3172c569163c7d,3583,True
+A3,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed44/predictions/A3_oof.npz,eb647bb4a1f3a84d0d7334e3ffbbc5edf92c0377f2dd6b3529e5897c1bcbc5b7,3583,True
+A4,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed42/predictions/A4_oof.npz,aba6f1d659fdb2edff820a6d29008dae57fe921f926634e0e15c8412b56360a5,3583,True
+A4,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed43/predictions/A4_oof.npz,145c65e6b8c1f6f878c1d1824d7007e668b9e7edabda1184befb87f5656fefe7,3583,True
+A4,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed44/predictions/A4_oof.npz,53a1e6ca9b4a7319681e262ddf4717a3977b57c6f548475ae5cf4bdd2fb3c512,3583,True
+A6,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed42/predictions/A6_oof.npz,684276d602fd3f53a4546a47e878f8daedf370645deef4969404ebd24cf0b863,3583,True
+A6,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed43/predictions/A6_oof.npz,ee29e1a48f4559c4bfac21e72506fa146693a62bcab53ed984a729d0c6863cc2,3583,True
+A6,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed44/predictions/A6_oof.npz,af7742e7677034a251dd07c50e2f34ca8fd971a9fce3bf5b223ac08233f9adde,3583,True
+A8,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed42/predictions/A8_oof.npz,676aee372029556f0aa67842ca94cd1befbe8141dc8afcd1c8a2474fa1c528ae,3583,True
+A8,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed43/predictions/A8_oof.npz,472ec679511fccc09e17b3426a95d96d8c56fc4be212de24a521bb6e704d9d2e,3583,True
+A8,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed44/predictions/A8_oof.npz,53140636a55c74bf7f2b05137b39cbd9494c153d81e05f41c822c543d081e750,3583,True
+A9,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed42/predictions/A9_oof.npz,761a49d2a83cc68c136ef06ed4c15a5753a79a6bb8ef05187e9fa39482811d89,3583,True
+A9,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed43/predictions/A9_oof.npz,0e8d79e8bc8b799006e2ce3655040e7cd3571b6eb45ce237c22dfa01e51c76ab,3583,True
+A9,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed44/predictions/A9_oof.npz,69e8d114325c7247d37d12a9b6f8b4a7633a8344ed1a62ad61eb08e1c8f34343,3583,True
+A11,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed42/predictions/A11_oof.npz,67d2c80f20fbf8485120219cb7953f71e2221e434874de526770d2f8dd36f467,3583,True
+A11,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed43/predictions/A11_oof.npz,b42ff59223b10b83c3e8458cfefff52e0e8a7f077aeef70601df522fab8428a0,3583,True
+A11,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed44/predictions/A11_oof.npz,c69c2e122efcd14524234b7ef250bcecf17f1cae57b1812909541cda46f43061,3583,True
+A12,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed42/predictions/A12_oof.npz,4034c161debd0f0328db9a6d59708536785975144a2a270ce49fbb5e4237cbf3,3583,True
+A12,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed43/predictions/A12_oof.npz,44b31c7e6c70b253aa073766a82617139be1334ec966a86a365f3da907e07a1b,3583,True
+A12,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed44/predictions/A12_oof.npz,f65e6e4858595ac3e44658577622a82c9610d5f403c746dd76ae60f27ed7fd4c,3583,True
+SLACE,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed42/predictions/SLACE_oof.npz,b2df08bc05304c918e31794e94fd6852136616e9e730bcfe55b465beea795970,3583,True
+SLACE,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed43/predictions/SLACE_oof.npz,d5acbff24c242a721c87671ab44829303e9541df817e8a8b7fb53b6ad0537836,3583,True
+SLACE,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed44/predictions/SLACE_oof.npz,c37023c0cd4d2705a7a72e3d9575ae7786e7037eb299bd534533fd1ae19b2bd4,3583,True
+CORN,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed42/predictions/CORN_oof.npz,029c1cdb89f71105812c4f0757ee56a808a43a65f819461b95eb84031fab142b,3583,True
+CORN,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed43/predictions/CORN_oof.npz,cff95cc6bc9e70ff8a941db8c499db50dd9366b6dfaea8d2a328961c9b4d5fb7,3583,True
+CORN,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1),seed44/predictions/CORN_oof.npz,aebbd7358f3419773439f5d9b380a9c85dea53df105e07ef20927e359025dbfb,3583,True
+CE_OVERSAMPLING,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/CE_OVERSAMPLING_s42.npz,82521ebf793807556232277db3fa3d69c3d4c0a300fb47354548ce7e0b5772cb,3583,True
+CE_OVERSAMPLING,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/CE_OVERSAMPLING_s43.npz,634f2842be1f618913b30df3fa8af5975b7d7fbb9c339394486d3186943ce291,3583,True
+CE_OVERSAMPLING,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/CE_OVERSAMPLING_s44.npz,022cb69cb3a99b3a06a0dcad0d0338587eaf1c718b271191f2f5ef4876ccefc0,3583,True
+FOCAL,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/FOCAL_s42.npz,a0db347800625f732762a852828bf5dc1b547371a0ff21df6d8b8b23b571f228,3583,True
+FOCAL,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/FOCAL_s43.npz,7c0d40a37511cfee7ca68165886195f491c3ef5fc1a635c9f6f24bd5b3434880,3583,True
+FOCAL,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/FOCAL_s44.npz,704d8905861a3ce36f75668c9e6737d3582cf7817163594007444e4457498737,3583,True
+LOGIT_ADJUSTMENT,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/LOGIT_ADJUSTMENT_s42.npz,dbd5aeb0bb69cdb8d823221b36bb3c51522de44949e77093ee75ef6261c6bfc0,3583,True
+LOGIT_ADJUSTMENT,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/LOGIT_ADJUSTMENT_s43.npz,5d2bb48358e4161f963933399a8a354bd22cb024e890673f874e54ebd827604d,3583,True
+LOGIT_ADJUSTMENT,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/LOGIT_ADJUSTMENT_s44.npz,99ca4d424db60389950bb2f3f05e1e89100a36f9fb9a056eb8bc240c1c1b8460,3583,True
+NULS,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/NULS_s42.npz,a0efd1390552a509162ddbfab20b461d1880d894445879bac90a649192e16643,3583,True
+NULS,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/NULS_s43.npz,94014323db4d6e670a87702290100b662f5432af254c2da330e28235f2fbb19d,3583,True
+NULS,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/NULS_s44.npz,c42351c843d25a2949b30b24de50a304af90fba36f794af565de98d5d2883ca3,3583,True
+SORD,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/SORD_s42.npz,1b1fded29079fb0c648823fbc73118cea7a0c8c9e8cc3bb72bff6fe3534a075e,3583,True
+SORD,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/SORD_s43.npz,dd15d46f14e62ca81087139df48c1c8e0d0406c1b85fa8fc8e71ef64ea50c93f,3583,True
+SORD,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/SORD_s44.npz,84e6a03a824a279e88f7dd001a5351c251df3a4638f963a7bd51bfd9e17bcc02,3583,True
+CE_CS,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/CE_CS_s42.npz,2c1a1449e79d31dcfb6dd0c19068f0e786554356a338f5fc9e4bd4acd03817ca,3583,True
+CE_CS,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/CE_CS_s43.npz,d83fd417ba4fd59fb0c24018b27cc67e10426088a30a6f9eafde8bf48f545c43,3583,True
+CE_CS,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/CE_CS_s44.npz,59310b10085b71c646e2fdd2488c49a9a20bd07e76d519bf1b3f3e5adc15db06,3583,True
+CORAL,v2,42,/kaggle/input/notebooks/xiayu05/aptos-coral-v2bb37576ba0/aptos_coral_v2,summary/oof/CORAL_s42.npz,20fab8164cfcb693c94cf9fee65aeb64785cb740cb8233b0bbc91f41e572ccc7,3583,True
+CORAL,v2,43,/kaggle/input/notebooks/xiayu05/aptos-coral-v2bb37576ba0/aptos_coral_v2,summary/oof/CORAL_s43.npz,f7427613c03d7df63aeb12d2f26957e1d67fc5f1fcfa332a13ab0661e208b725,3583,True
+CORAL,v2,44,/kaggle/input/notebooks/xiayu05/aptos-coral-v2bb37576ba0/aptos_coral_v2,summary/oof/CORAL_s44.npz,01a356453c0d69aaa8eef9b827fc8049ccf004cd61241287d006deb39b21ba86,3583,True
+CDW_CE,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/CDW_CE_s42.npz,e329ce5b3595f7add58142a2c312b265b2215088a8a37ecb852ac954a4ed4535,3583,True
+CDW_CE,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/CDW_CE_s43.npz,13e658914b6e87bee3ec905e68be4712a06510ad7d08b107411a14ba90350902,3583,True
+CDW_CE,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/CDW_CE_s44.npz,efb0051f8d22c4facdb58e31cd07467f41467c4c731470067e2d1a6fb9226f88,3583,True
+MEAN_VARIANCE,original,42,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/MEAN_VARIANCE_s42.npz,2b44872066e945636a10ba0b204ccd3600f0d4674519bb1cb5d539015b2cfef0,3583,True
+MEAN_VARIANCE,original,43,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/MEAN_VARIANCE_s43.npz,46558e4147b8b17b946afa5d91cff115afa74ad12a0e42ab648defa3e7cb504a,3583,True
+MEAN_VARIANCE,original,44,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/MEAN_VARIANCE_s44.npz,b6bef45c6b5a919a66c06a9d4ed53340cdd68f2127a1fb256b60a911924b6929,3583,True
+CORAL_v1,v1_history,42,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/CORAL_s42.npz,ea6e971324c13f85d66fdd7e416313bd708b605dc0d9351a38a5387952040e6a,3583,False
+CORAL_v1,v1_history,43,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/CORAL_s43.npz,97e1cd8d83b44b525eef94631d42f5108305f9485f99ef4490c4d19d2788adab,3583,False
+CORAL_v1,v1_history,44,/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1),GD2/summary/oof/CORAL_s44.npz,51bb737dd1f609ec53dfd772ffef826127dcd4c9c03b2554c3e44d47f6c6b831,3583,False

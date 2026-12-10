@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "passed": 16,
+  "failed": 0,
+  "tests": [
+    {
+      "test": "QWK sklearn parity",
+      "passed": true
+    },
+    {
+      "test": "Macro-F1 sklearn parity",
+      "passed": true
+    },
+    {
+      "test": "Far-error direct",
+      "passed": true
+    },
+    {
+      "test": "perfect metrics",
+      "passed": true
+    },
+    {
+      "test": "image sparse parity",
+      "passed": true
+    },
+    {
+      "test": "image reproducible batches",
+      "passed": true
+    },
+    {
+      "test": "cluster sparse parity",
+      "passed": true
+    },
+    {
+      "test": "cluster reproducible batches",
+      "passed": true
+    },
+    {
+      "test": "Holm known example",
+      "passed": true
+    },
+    {
+      "test": "p tails add-one",
+      "passed": true
+    },
+    {
+      "test": "direction both signs",
+      "passed": true
+    },
+    {
+      "test": "18 comparisons per family",
+      "passed": true
+    },
+    {
+      "test": "intersection rejects one-unit significance",
+      "passed": true
+    },
+    {
+      "test": "intersection accepts both units",
+      "passed": true
+    },
+    {
+      "test": "ZIP prefix reader",
+      "passed": true
+    },
+    {
+      "test": "folder reader",
+      "passed": true
+    }
+  ]
+}
