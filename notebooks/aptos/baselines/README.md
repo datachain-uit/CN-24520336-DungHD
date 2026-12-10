@@ -1,6 +1,6 @@
 # APTOS 2019 — Benchmark 19 phương pháp cho phân độ bệnh võng mạc đái tháo đường
 
-**Trạng thái cập nhật 06/12/2026:** hoàn thành thực nghiệm và phân tích thống kê APTOS theo QĐ31. Đây là benchmark có kiểm soát, không tuyên bố phương pháp đề xuất vượt trội.
+**Trạng thái cập nhật 10/12/2026:** CORAL v2 (QĐ36/N44) đã hoàn thành; các bảng thống kê 06/12 theo QĐ31 là bản lịch sử dùng CORAL v1, đang chờ tái phân tích N46/N47. Đây là benchmark có kiểm soát, không tuyên bố phương pháp đề xuất vượt trội.
 
 - GĐ1 seed 42: [`aptos_mvp.ipynb`](./FullTrainAptosGD1/OneSeed/aptos_mvp.ipynb) (trước đây là `code-fixed-4.ipynb`).
 - GĐ1 seed 43/44 (N40): [`aptos_mvp_N40_seed_eval_t4x2.ipynb`](./FullTrainAptosGD1/TwoSeedRemained/aptos_mvp_N40_seed_eval_t4x2.ipynb); [manifest chạy thật](./FullTrainAptosGD1/TwoSeedRemained/N40_EVAL/aptos_mvp_n40/N40_manifest.json).
@@ -22,7 +22,7 @@ So sánh 19 hàm loss/cơ chế xử lý mất cân bằng và quan hệ thứ t
 
 Mỗi OOF phủ 3.583 ảnh S0, mỗi ảnh xuất hiện đúng một lần trong test của một fold. Tuning chỉ sử dụng Train/Validation fold 0, seed 42; các seed mới không tuning lại. 285 là số kết quả đánh giá method × seed × fold, không phải số lượt tuning bổ sung. Phân tích cuối tái lập trên Kaggle CPU.
 
-**Phạm vi còn lại:** H5 Device Probe, cập nhật Chương 6 theo N41/QĐ35, hồ sơ N26/N43, R3/Y3/N14–N17, N36, contributions/claims/Hình 1 và M1; DDR chưa chạy. Không thay đổi dữ liệu S0, selection lock hoặc các kết quả đã khóa.
+**Phạm vi còn lại:** N46/N47 (tái phân tích với CORAL v2), H5 Device Probe, hồ sơ N26/N43, contributions/claims/Hình 1 và M1; DDR chưa chạy. Các mục tài liệu khác theo Reviewer-Comments hiện hành. Không thay đổi dữ liệu S0, selection lock hoặc các kết quả đã khóa.
 
 ## 2. Môi trường và siêu tham số của MVP (seed 42)
 
@@ -216,7 +216,7 @@ Các bài test CPU đọc các hàm của notebook, không chạy `main()` và k
 | 4 | NULS | 3 seed × 5 fold — hoàn thành |
 | 5 | SORD | 3 seed × 5 fold — hoàn thành |
 | 6 | CE-CS | 3 seed × 5 fold — hoàn thành |
-| 7 | CORAL | Code N41 đã sửa; 3 seed × 5 fold — hoàn thành |
+| 7 | CORAL | v1 lưu lịch sử; v2 QĐ36/N44 đã hoàn thành, xem Mục 14 |
 | 8 | CDW-CE / OLL | 3 seed × 5 fold — hoàn thành |
 | 9 | Mean-Variance Loss | 3 seed × 5 fold — hoàn thành |
 
@@ -236,7 +236,7 @@ GĐ2 kế thừa S0 và giao thức huấn luyện/đánh giá của MVP, nhưng
 - [x] [GPU preflight](./FullTrainAptosGD2/evidence/preflight.txt): speedup 1,9813×.
 - [x] [Selection lock GĐ2](./FullTrainAptosGD2/evidence/selection_lock_gd2.json) commit `8699958d943a517805d0afe78e26ae09e98734fa` trước eval.
 - [x] [Tuning manifest](./FullTrainAptosGD2/evidence/GD2_TUNING_manifest.json) và [eval manifest](./FullTrainAptosGD2/GD2_EVAL/aptos_gd2/GD2_EVAL_manifest.json): COMPLETED.
-- [ ] Đồng bộ Chương 6.2.7 và 6.3 trên Docs với code đã chạy; không sửa giao thức huấn luyện đã khóa.
+- [x] Đồng bộ Chương 6.2.7 và 6.3 trên Docs theo N41/QĐ35 và bổ sung QĐ36 (10/12); giữ giao thức/artefact v1 trong lịch sử.
 
 **Kế hoạch tài nguyên (không phải kết quả đã chạy):** GĐ2 có thể dùng hai GPU T4 cho **hai tiến trình độc lập**, mỗi tiến trình dùng một GPU, batch 32; không mặc định sử dụng `DataParallel`. Ước lượng theo Review: khoảng **82 GPU-giờ T4** cho phần còn lại. Mốc M1 **06/12/2026**, M2 **03/01/2027** (QĐ33).
 
@@ -276,6 +276,8 @@ Phần này giữ nguyên giao thức end-to-end để tái lập. Kết quả A
 Nếu chạy hai tiến trình độc lập trên T4×2 và đạt speedup khoảng 1,8–2,0×, thời gian thực tham khảo là **41–46 giờ**. Đây là **ước lượng kế hoạch**, không phải số giờ GPU thực đã dùng; cần ghi giờ thực tế vào `Log thay đổi` theo tuần.
 
 ## 10. Tổng hợp 19 phương pháp × 3 seed và quy tắc báo cáo
+
+**Lưu ý:** các số liệu và p-value ở mục này phản ánh bản 06/12 với CORAL v1. Không sử dụng như kết quả chính sau QĐ36; N46 yêu cầu B=10.000 và cluster bootstrap trên cả ba seed, N47 yêu cầu báo cáo trade-off.
 
 ### Kết quả đã xác minh (06/12/2026)
 
@@ -334,7 +336,7 @@ Theo Phụ lục A.5, trường hợp **A → B không làm thay đổi S0, `spl
 - [x] Biên bản reconciliation và kết quả agreement đã commit.
 - [x] Bản notebook phân tích cuối trong repository (Kaggle đã chạy thành công).
 - [ ] Kiểm tra bản gốc `near_duplicate_crosscheck_v1.csv` theo SHA-256 và đồng bộ hồ sơ S0 trên Drive; không sửa CSV đã khóa.
-- [ ] Xác minh PDF/Markdown Chương 6 và đồng bộ nội dung Docs sau sửa N41/QĐ35.
+- [ ] Nội dung Docs Chương 6 đã đồng bộ N41/QĐ35/QĐ36; còn xác minh/cập nhật PDF hoặc Markdown lưu trong repo nếu cần.
 - [ ] Sau khi push README này, kiểm tra link minh chứng và cập nhật Reviewer-Comments; không tự đánh dấu Done toàn bộ N37/N43 khi còn mục chưa xác minh.
 
 Các mốc trạng thái ngày 28/11 là lịch sử. Đánh giá hiện tại căn cứ manifest/commit và báo cáo mới, không suy luận từ tên notebook.
@@ -345,3 +347,34 @@ Các mốc trạng thái ngày 28/11 là lịch sử. Đánh giá hiện tại c
 - **Không đánh dấu việc đã hoàn tất chỉ vì README đã mô tả.** Trạng thái thực tế được xác định bằng `git log`, notebook đã chạy, log, `cpu_tests.json`, `preflight.json`, selection lock, OOF, manifest và bản ghi `Reviewer-Comments.xlsx`.
 - Khi có phiên thực nghiệm hoặc phân tích mới, ưu tiên **thêm minh chứng và commit thực thi**; không cần sửa lại phần hướng dẫn cố định bên trên, trừ khi giao thức thay đổi so với QĐ31–QĐ35.
 - Các file checkpoint `.pt` và dự đoán `.npz` có thể lưu thêm trong repository nếu thỏa giới hạn GitHub và được quản lý dung lượng phù hợp (Git LFS khi cần); **không xóa bản sao lưu kết quả trên Drive**.
+
+## 14. CORAL v2 — QĐ36/N44 (10/12/2026)
+
+**Hoàn thành thực nghiệm:** [notebook](./CoralV2/aptos_coral_v2.ipynb), [CPU_TEST 47/47](./CoralV2/evidence/cpu_tests.json), [output EVAL](./CoralV2/EVAL/aptos_coral_v2/), [manifest](./CoralV2/EVAL/aptos_coral_v2/CORAL_V2_EVAL_manifest.json), [selection lock](./CoralV2/EVAL/aptos_coral_v2/selection_lock_coral_v2.json), [tuning summary](./CoralV2/EVAL/aptos_coral_v2/tuning_summary.csv), [OOF mean/SD](./CoralV2/EVAL/aptos_coral_v2/summary/oof_mean_sd.csv).
+
+- Code trước tuning: [`1deab14d`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/1deab14d1d129e00e1209af5312b9065e1e22540); lock trước eval: [`0b33c3db`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/0b33c3dbe9e374f96429cbb1e134b9dab0604a05); lưu EVAL: [`da6394dd`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/da6394dd172dea80325db80ed8d0b9a41c69c41b).
+- Khởi tạo bias từng fold từ logit(P_train(y>j)), AdamW bias riêng lr=1e-4 × m, weight decay=0; backbone/score giữ nguyên. Loss tổng BCE K−1 ngưỡng, decoder raw đếm ngưỡng; chiếu xác suất đơn điệu phục vụ metric xác suất. S0 và 18 phương pháp không đổi.
+- Tuning chỉ Validation fold 0 seed 42: m=1,10,100, mở biên 300; m=300 được chọn theo smoothed QWK 0.934313 (Val QWK 0.937189, NLL 0.465619). Không mở thêm biên.
+
+### Tái lập
+
+1. Mở `CoralV2/aptos_coral_v2.ipynb`, gắn APTOS và S0-v1.0 như GĐ2. Chạy `CPU_TEST`, 47 PASS/0 FAIL/0 SKIP.
+2. Giữ nguyên code, điền `CODE_COMMIT` bằng SHA commit nguồn đã khóa, chạy `CORAL_V2_TUNING` trên T4×2. Commit selection lock trước EVAL; không sử dụng Test để chọn m.
+3. Chạy `CORAL_V2_EVAL`, điền `SELECTION_LOCK_COMMIT`, gắn output tuning vào `RESUME_ROOT` (thư mục chứa `coral_v2_workspace.txt`). 14 run mới + checkpoint fold0/seed42 = 15 eval, 3 OOF. Nếu phiên ngắt, resume từ output mới nhất, không đổi protocol/seed.
+4. Lưu `summary/oof/CORAL_s{42,43,44}.npz`, bảng metric, manifest, log và history của từng job. Kiểm tra cùng S0, đủ 3583 ảnh/OOF.
+
+| Metric (all S0, mean 3 seed) | CORAL v1 (lịch sử) | CORAL v2 |
+|---|---:|---:|
+| QWK | 0.8582 ± 0.0067 | 0.9124 ± 0.0014 |
+| Accuracy | 72.79% | 82.71% |
+| Macro-F1 | 0.5117 | 0.6495 |
+| Far-error | 7.27% | 3.22% |
+| ECE15 raw | 21.59% | 4.74% |
+| ECE15 scaled | 16.89% | 2.91% |
+| Recall grade 3 | 19.57% | 30.81% |
+| Recall grade 4 | 72.85% | 57.45% |
+
+Giữ CORAL v1 trong phụ lục (sai lệch cấu hình bias); dùng 3 OOF v2 thay đúng 3 OOF v1 trong bảng chính, vẫn 19 phương pháp và 57 OOF. Không chạy lại 18 phương pháp. N46 (B=10.000, paired/cluster bootstrap cả 3 seed, Holm), N47 và H5 chưa hoàn thành. Kết quả trên là mô tả, không chứng minh ưu thế thống kê hoặc tác động riêng của một thay đổi. Checkpoint .pt không có trong output GitHub đã tải; giữ bản Kaggle để tái lập. Không thay CODE_COMMIT hoặc lock commit bằng commit README.
+
+Tài liệu: [Chương 6](https://docs.google.com/document/d/10dDtXXlwZxqU4C-ggS37hYcyEYphIrCSmVReYypjBK8/edit), [Result.xlsx](https://docs.google.com/spreadsheets/d/1w9n7lBz1yfsBScXRZcWMFTwyDZr8QCSu/edit), [Reviewer-Comments](https://docs.google.com/spreadsheets/d/1hv6yBUNWxB7WYhE0Dw0jR1sFybieFtUN/edit), [phụ lục bản thảo](https://docs.google.com/document/d/1Kkz-_Se7Rf1MR7nFIympK8KwtUiW93qElix_tz-_tgA/edit?tab=t.2pama4nvsf79).
+
