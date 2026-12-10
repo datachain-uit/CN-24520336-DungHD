@@ -1,0 +1,47 @@
+[{"stream_name":"stderr","time":7.787635495,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.787705288,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.787713554,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.787720934,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.370222385,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.370262827,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.370268387,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.370272133,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":755.938907386,"data":"2026-12-09 18:45:18,112 GPU 0 → eval_CORAL_f0_s42\n"}
+,{"stream_name":"stdout","time":755.939899447,"data":"2026-12-09 18:45:18,113 GPU 1 → eval_CORAL_f1_s42\n"}
+,{"stream_name":"stdout","time":775.501202695,"data":"2026-12-09 18:45:37,679 GPU 0 finished eval_CORAL_f0_s42 (exit 0)\n"}
+,{"stream_name":"stdout","time":776.00506968,"data":"2026-12-09 18:45:38,182 GPU 0 → eval_CORAL_f2_s42\n"}
+,{"stream_name":"stdout","time":2382.032751402,"data":"2026-12-09 19:12:24,205 GPU 1 finished eval_CORAL_f1_s42 (exit 0)\n"}
+,{"stream_name":"stdout","time":2382.530183366,"data":"2026-12-09 19:12:24,709 GPU 1 → eval_CORAL_f3_s42\n"}
+,{"stream_name":"stdout","time":2518.301933236,"data":"2026-12-09 19:14:40,474 GPU 0 finished eval_CORAL_f2_s42 (exit 0)\n"}
+,{"stream_name":"stdout","time":2518.798094565,"data":"2026-12-09 19:14:40,976 GPU 0 → eval_CORAL_f4_s42\n"}
+,{"stream_name":"stdout","time":3302.433589139,"data":"2026-12-09 19:27:44,606 GPU 1 finished eval_CORAL_f3_s42 (exit 0)\n"}
+,{"stream_name":"stdout","time":3302.931934012,"data":"2026-12-09 19:27:45,109 GPU 1 → eval_CORAL_f0_s43\n"}
+,{"stream_name":"stdout","time":3356.732990845,"data":"2026-12-09 19:28:38,907 GPU 0 finished eval_CORAL_f4_s42 (exit 0)\n"}
+,{"stream_name":"stdout","time":3357.231746601,"data":"2026-12-09 19:28:39,409 GPU 0 → eval_CORAL_f1_s43\n"}
+,{"stream_name":"stdout","time":4309.545721851,"data":"2026-12-09 19:44:31,715 GPU 0 finished eval_CORAL_f1_s43 (exit 0)\n"}
+,{"stream_name":"stdout","time":4310.041048219,"data":"2026-12-09 19:44:32,217 GPU 0 → eval_CORAL_f2_s43\n"}
+,{"stream_name":"stdout","time":4452.855411192,"data":"2026-12-09 19:46:55,026 GPU 1 finished eval_CORAL_f0_s43 (exit 0)\n"}
+,{"stream_name":"stdout","time":4453.350004184,"data":"2026-12-09 19:46:55,528 GPU 1 → eval_CORAL_f3_s43\n"}
+,{"stream_name":"stdout","time":5612.842616183,"data":"2026-12-09 20:06:15,013 GPU 1 finished eval_CORAL_f3_s43 (exit 0)\n"}
+,{"stream_name":"stdout","time":5613.337563775,"data":"2026-12-09 20:06:15,514 GPU 1 → eval_CORAL_f4_s43\n"}
+,{"stream_name":"stdout","time":5927.208959387,"data":"2026-12-09 20:11:29,379 GPU 0 finished eval_CORAL_f2_s43 (exit 0)\n"}
+,{"stream_name":"stdout","time":5927.703992712,"data":"2026-12-09 20:11:29,881 GPU 0 → eval_CORAL_f0_s44\n"}
+,{"stream_name":"stdout","time":6932.231153193,"data":"2026-12-09 20:28:14,402 GPU 0 finished eval_CORAL_f0_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":6932.727250733,"data":"2026-12-09 20:28:14,905 GPU 0 → eval_CORAL_f1_s44\n"}
+,{"stream_name":"stdout","time":6997.609703117,"data":"2026-12-09 20:29:19,783 GPU 1 finished eval_CORAL_f4_s43 (exit 0)\n"}
+,{"stream_name":"stdout","time":6998.108364708,"data":"2026-12-09 20:29:20,285 GPU 1 → eval_CORAL_f2_s44\n"}
+,{"stream_name":"stdout","time":8290.950686308,"data":"2026-12-09 20:50:53,116 GPU 0 finished eval_CORAL_f1_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":8291.443909122,"data":"2026-12-09 20:50:53,621 GPU 0 → eval_CORAL_f3_s44\n"}
+,{"stream_name":"stdout","time":8428.780247762,"data":"2026-12-09 20:53:10,950 GPU 1 finished eval_CORAL_f2_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":8429.275874799,"data":"2026-12-09 20:53:11,452 GPU 1 → eval_CORAL_f4_s44\n"}
+,{"stream_name":"stdout","time":9259.343410846,"data":"2026-12-09 21:07:01,514 GPU 0 finished eval_CORAL_f3_s44 (exit 0)\n"}
+,{"stream_name":"stdout","time":9761.333488555,"data":"2026-12-09 21:15:23,506 GPU 1 finished eval_CORAL_f4_s44 (exit 0)\n"}
+,{"stream_name":"stderr","time":9769.055864911,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9769.055924554,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9769.240005859,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9769.240042413,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9770.183244684,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":9770.27217244,"data":"[NbConvertApp] Writing 211134 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":9772.871307624,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9773.413866549,"data":"[NbConvertApp] Writing 469761 bytes to __results__.html\n"}
+]
