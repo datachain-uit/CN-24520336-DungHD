@@ -1,0 +1,42 @@
+{
+  "status": "COMPLETED",
+  "mode": "FULL_ANALYSIS",
+  "analysis_commit": null,
+  "reference_commit": "2a605ed186d2d0ad554c9dcc10ce93fb76638ad2",
+  "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+  "inputs": [
+    "/kaggle/input/datasets/bondyyyyy/finalaptos/GD1_3SEEDS_REPORT(1)",
+    "/kaggle/input/datasets/bondyyyyy/finalaptos/APTOS_TASK1_INPUT (1)/S0"
+  ],
+  "B": 10000,
+  "bootstrap_seed": 20261105,
+  "n_images": 3583,
+  "n_clusters": 3484,
+  "oof_count": 30,
+  "eval_count": 150,
+  "comparisons_per_unit": 24,
+  "focus_rows": 15,
+  "audit_checks": 115,
+  "cpu_tests": 17,
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "elapsed_seconds": 14.496043523000026,
+  "output_sha256": {
+    "tradeoff_by_seed.csv": "cb357a09b9b6670a9a7d7a2a875ad61429586289c067f6c8fdb60572b80e3a4d",
+    "cpu_tests.json": "d677efb358102f1b53e65d7ad452a3a29ecdca2b294e1b42cb3a0ac13d7e5f7c",
+    "tradeoff_mean.csv": "7f2a1a9d078298773bbe6777d760387c1ae3ce69808ab461f4998097105ef63f",
+    "oof_metrics.csv": "216dae0dd52e353c12432024d8251e934272bb4ae023c15d8697a51dfb6dc589",
+    "fold_metrics.csv": "e8a930da7ae16529d39aff4f41610e1901046053c0c1a7b24d9b25de6418c58e",
+    "statistics.json": "a734c5c2ba4da4718ce80be79e4e359cef7cab89629636b21f82c120545fe5f6",
+    "oof_inventory.csv": "7888bc2b093c19be0098708fc6135e83135a775b862ae3251f560446f80ee055",
+    "robust_conclusions_all8.csv": "11273955d5539596a52e161bcdf9d338ad9754b26f1de312d04f6fa45a79c61c",
+    "m1_seed42_recomputed.csv": "eb2cd58ecea054d26530fd6d1ea5ec459a24d00cb8436457f1bca481dd50ed7c",
+    "paired_holm_image.csv": "6bda3326adf9b0b6b0fdf156fe587e3a46e4d4ceb90ea7a9ebf076570034a174",
+    "paired_holm_cluster.csv": "bf701bf3de6423b37991a41415f3cca09c58d8af7e0a7e1701ee56c2a167885f",
+    "focus_5pairs.csv": "ab09da836bca67e24f93b3db4e2a05ef6c70559f32ee02037c5d7d28719d87ab",
+    "audit_report.json": "db00cf2ae91d8634f9ef4db6d067310b60081a505bc43315b2bc0b51fc4a9e52",
+    "bootstrap_timing.csv": "f4833350ea92cab8478fb842deb188c358b538ce15b4b75dd7754fcd2c24bf32"
+  }
+}

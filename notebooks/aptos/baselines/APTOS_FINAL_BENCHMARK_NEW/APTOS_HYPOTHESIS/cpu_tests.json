@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "passed": 17,
+  "failed": 0,
+  "tests": [
+    {
+      "test": "QWK sklearn parity",
+      "passed": true
+    },
+    {
+      "test": "MacroF1 sklearn parity",
+      "passed": true
+    },
+    {
+      "test": "far error parity",
+      "passed": true
+    },
+    {
+      "test": "grade34 conditional",
+      "passed": true
+    },
+    {
+      "test": "image sparse parity",
+      "passed": true
+    },
+    {
+      "test": "image batch reproducibility",
+      "passed": true
+    },
+    {
+      "test": "cluster sparse parity",
+      "passed": true
+    },
+    {
+      "test": "cluster batch reproducibility",
+      "passed": true
+    },
+    {
+      "test": "Holm example",
+      "passed": true
+    },
+    {
+      "test": "p add-one",
+      "passed": true
+    },
+    {
+      "test": "both directions",
+      "passed": true
+    },
+    {
+      "test": "hash inventory full",
+      "passed": true
+    },
+    {
+      "test": "full family sizes",
+      "passed": true
+    },
+    {
+      "test": "both direction intersection",
+      "passed": true
+    },
+    {
+      "test": "one unit not enough",
+      "passed": true
+    },
+    {
+      "test": "folder discovery",
+      "passed": true
+    },
+    {
+      "test": "ZIP prefix",
+      "passed": true
+    }
+  ]
+}

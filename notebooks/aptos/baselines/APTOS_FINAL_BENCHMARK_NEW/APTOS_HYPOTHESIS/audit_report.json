@@ -1,0 +1,472 @@
+{
+  "status": "PASS",
+  "checks_count": 115,
+  "checks": [
+    {
+      "check": "S0 hash splits/splits.json",
+      "passed": true
+    },
+    {
+      "check": "S0 hash splits/clusters.csv",
+      "passed": true
+    },
+    {
+      "check": "S0 hash data_quality/excluded_images.csv",
+      "passed": true
+    },
+    {
+      "check": "S0 hash data_quality/image_manifest.csv",
+      "passed": true
+    },
+    {
+      "check": "S0 hash reproducibility/s0_version_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "approved frozen S0",
+      "passed": true
+    },
+    {
+      "check": "inventory",
+      "passed": true
+    },
+    {
+      "check": "exclusions",
+      "passed": true
+    },
+    {
+      "check": "canonical labels",
+      "passed": true
+    },
+    {
+      "check": "five canonical folds",
+      "passed": true
+    },
+    {
+      "check": "fold 0 partitions",
+      "passed": true
+    },
+    {
+      "check": "fold 0 s0_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 0 identity_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 0 exact_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 0 pixel_sha256 safe",
+      "passed": true
+    },
+    {
+      "check": "fold 0 disjoint test",
+      "passed": true
+    },
+    {
+      "check": "fold 1 partitions",
+      "passed": true
+    },
+    {
+      "check": "fold 1 s0_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 1 identity_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 1 exact_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 1 pixel_sha256 safe",
+      "passed": true
+    },
+    {
+      "check": "fold 1 disjoint test",
+      "passed": true
+    },
+    {
+      "check": "fold 2 partitions",
+      "passed": true
+    },
+    {
+      "check": "fold 2 s0_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 2 identity_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 2 exact_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 2 pixel_sha256 safe",
+      "passed": true
+    },
+    {
+      "check": "fold 2 disjoint test",
+      "passed": true
+    },
+    {
+      "check": "fold 3 partitions",
+      "passed": true
+    },
+    {
+      "check": "fold 3 s0_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 3 identity_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 3 exact_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 3 pixel_sha256 safe",
+      "passed": true
+    },
+    {
+      "check": "fold 3 disjoint test",
+      "passed": true
+    },
+    {
+      "check": "fold 4 partitions",
+      "passed": true
+    },
+    {
+      "check": "fold 4 s0_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 4 identity_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 4 exact_cluster_id safe",
+      "passed": true
+    },
+    {
+      "check": "fold 4 pixel_sha256 safe",
+      "passed": true
+    },
+    {
+      "check": "fold 4 disjoint test",
+      "passed": true
+    },
+    {
+      "check": "complete OOF test union",
+      "passed": true
+    },
+    {
+      "check": "3484 S0 clusters",
+      "passed": true
+    },
+    {
+      "check": "real N40 complete",
+      "passed": true
+    },
+    {
+      "check": "MVP selection lock",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed42 config",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed42 locks",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed43 config",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed43 locks",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed43 manifest",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed44 config",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed44 locks",
+      "passed": true
+    },
+    {
+      "check": "GD1 seed44 manifest",
+      "passed": true
+    },
+    {
+      "check": "same config except seed",
+      "passed": true
+    },
+    {
+      "check": "A0/42 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A0/42 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A0/43 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A0/43 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A0/44 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A0/44 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A3/42 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A3/42 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A3/43 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A3/43 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A3/44 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A3/44 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A4/42 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A4/42 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A4/43 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A4/43 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A4/44 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A4/44 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A6/42 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A6/42 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A6/43 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A6/43 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A6/44 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A6/44 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A8/42 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A8/42 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A8/43 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A8/43 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A8/44 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A8/44 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A9/42 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A9/42 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A9/43 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A9/43 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A9/44 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A9/44 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A11/42 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A11/42 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A11/43 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A11/43 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A11/44 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A11/44 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A12/42 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A12/42 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A12/43 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A12/43 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "A12/44 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "A12/44 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "SLACE/42 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "SLACE/42 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "SLACE/43 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "SLACE/43 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "SLACE/44 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "SLACE/44 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "CORN/42 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "CORN/42 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "CORN/43 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "CORN/43 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "CORN/44 OOF SHA256",
+      "passed": true
+    },
+    {
+      "check": "CORN/44 IDs, labels, probabilities",
+      "passed": true
+    },
+    {
+      "check": "30 OOF / 150 eval",
+      "passed": true
+    },
+    {
+      "check": "all raw point metric parity",
+      "passed": true
+    }
+  ],
+  "n_images": 3583,
+  "n_clusters": 3484,
+  "oof_count": 30,
+  "eval_count": 150,
+  "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+  "reference_commit": "2a605ed186d2d0ad554c9dcc10ce93fb76638ad2"
+}

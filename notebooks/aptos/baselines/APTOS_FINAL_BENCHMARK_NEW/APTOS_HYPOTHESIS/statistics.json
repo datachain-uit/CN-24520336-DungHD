@@ -1,0 +1,85 @@
+{
+  "status": "complete_supplementary_3seeds",
+  "pairs": [
+    [
+      "A4",
+      "A3"
+    ],
+    [
+      "A6",
+      "A0"
+    ],
+    [
+      "A8",
+      "A4"
+    ],
+    [
+      "A8",
+      "A9"
+    ],
+    [
+      "A8",
+      "A11"
+    ],
+    [
+      "A8",
+      "SLACE"
+    ],
+    [
+      "A8",
+      "CORN"
+    ],
+    [
+      "A12",
+      "A8"
+    ]
+  ],
+  "focus_pairs": [
+    [
+      "A4",
+      "A3"
+    ],
+    [
+      "A8",
+      "A4"
+    ],
+    [
+      "A8",
+      "A9"
+    ],
+    [
+      "A8",
+      "A11"
+    ],
+    [
+      "A12",
+      "A8"
+    ]
+  ],
+  "family_size": 8,
+  "metric": [
+    "QWK",
+    "Macro_F1",
+    "far_error"
+  ],
+  "subset": "all",
+  "B": 10000,
+  "bootstrap_seed": 20261105,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "resample_model_seed": false,
+  "p_convention": "two-sided percentile tails add-one",
+  "ci": "percentile 95%, not simultaneous",
+  "rule": "both p-Holm < 0.05 and same strict direction across 3 seeds",
+  "scope": "post hoc extension of registered M1 pairs, not N46 family 18",
+  "limitations": [
+    "Grade34 far-error, NLL, ECE descriptive only.",
+    "No equivalence claim from non-significant result.",
+    "S0 clusters not verified patient IDs.",
+    "No checkpoint/actual source image re-audit.",
+    "No DDR or rank uncertainty test."
+  ]
+}
