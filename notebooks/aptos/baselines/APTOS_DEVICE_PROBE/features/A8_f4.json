@@ -1,0 +1,18 @@
+{
+  "identity": {
+    "key": "A8_f4",
+    "checkpoint_sha256": "d16a7993171d2fa3ff45e11ffd812c49d5eb05511575bef54bf6a1d31afed4d1",
+    "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+    "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+    "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+    "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+    "feature_dim": 2048,
+    "amp": true,
+    "device_type": "cuda",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130"
+  },
+  "sha256": "e0c0f3f2b46895af527c1c9e891d31538a93a174ede20b5eac50f128ad233f4c",
+  "seconds": 14.992256650999934,
+  "n": 3583
+}

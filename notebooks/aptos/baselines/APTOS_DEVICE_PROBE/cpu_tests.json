@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "test": "balanced_accuracy_present_classes_includes_unseen",
+      "status": "PASS"
+    },
+    {
+      "test": "absent_group_not_in_denominator",
+      "status": "PASS"
+    },
+    {
+      "test": "GAP_matches_MVP",
+      "status": "PASS"
+    },
+    {
+      "test": "real_PNG_deterministic_preprocess",
+      "status": "PASS"
+    },
+    {
+      "test": "selection_independent_of_test_features_and_tie_smallest_C",
+      "status": "PASS"
+    },
+    {
+      "test": "unseen_test_group_retained_zero_recall",
+      "status": "PASS"
+    },
+    {
+      "test": "strict_checkpoint_load_frozen_2048_features",
+      "status": "PASS"
+    },
+    {
+      "test": "feature_hash_resume_and_corruption",
+      "status": "PASS"
+    },
+    {
+      "test": "15_unique_pinned_checkpoint_ids",
+      "status": "PASS"
+    },
+    {
+      "test": "exclusion_multiple_reasons_preserves_unique_ids",
+      "status": "PASS"
+    },
+    {
+      "test": "exclusion_rejects_conflicting_grade_missing_and_unknown_ids",
+      "status": "PASS"
+    },
+    {
+      "test": "five_probe_output_streams_no_silent_truncation",
+      "status": "PASS"
+    }
+  ],
+  "passed": 12
+}

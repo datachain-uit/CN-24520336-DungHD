@@ -1,0 +1,448 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "S0 checksum splits/splits.json",
+      "passed": true
+    },
+    {
+      "check": "S0 checksum splits/clusters.csv",
+      "passed": true
+    },
+    {
+      "check": "S0 checksum splits/acquisition_groups.csv",
+      "passed": true
+    },
+    {
+      "check": "S0 checksum data_quality/image_manifest.csv",
+      "passed": true
+    },
+    {
+      "check": "S0 checksum data_quality/excluded_images.csv",
+      "passed": true
+    },
+    {
+      "check": "S0 checksum reproducibility/s0_version_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "S0 approved frozen",
+      "passed": true
+    },
+    {
+      "check": "Exact S0 identity",
+      "passed": true
+    },
+    {
+      "check": "unique image_manifest.csv",
+      "passed": true
+    },
+    {
+      "check": "unique clusters.csv",
+      "passed": true
+    },
+    {
+      "check": "unique acquisition_groups.csv",
+      "passed": true
+    },
+    {
+      "check": "unique train.csv",
+      "passed": true
+    },
+    {
+      "check": "Source and S0 ID inventories match",
+      "passed": true
+    },
+    {
+      "check": "Source labels match S0",
+      "passed": true
+    },
+    {
+      "check": "Exclusion log schema",
+      "passed": true
+    },
+    {
+      "check": "Exclusion IDs valid",
+      "passed": true
+    },
+    {
+      "check": "Exclusion IDs exist in image manifest",
+      "passed": true
+    },
+    {
+      "check": "Every exclusion evidence row matches source grade",
+      "passed": true
+    },
+    {
+      "check": "Exclusion inventory",
+      "passed": true
+    },
+    {
+      "check": "Expected 79 unique excluded images",
+      "passed": true
+    },
+    {
+      "check": "Eligible IDs and grades",
+      "passed": true
+    },
+    {
+      "check": "All eligible PNG paths exist",
+      "passed": true
+    },
+    {
+      "check": "Five canonical folds",
+      "passed": true
+    },
+    {
+      "check": "Fold 0 exact partitions",
+      "passed": true
+    },
+    {
+      "check": "Fold 0 group-safe s0_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 0 group-safe identity_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 0 group-safe exact_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 0 group-safe pixel_sha256",
+      "passed": true
+    },
+    {
+      "check": "Fold 0 disjoint Test",
+      "passed": true
+    },
+    {
+      "check": "Fold 1 exact partitions",
+      "passed": true
+    },
+    {
+      "check": "Fold 1 group-safe s0_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 1 group-safe identity_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 1 group-safe exact_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 1 group-safe pixel_sha256",
+      "passed": true
+    },
+    {
+      "check": "Fold 1 disjoint Test",
+      "passed": true
+    },
+    {
+      "check": "Fold 2 exact partitions",
+      "passed": true
+    },
+    {
+      "check": "Fold 2 group-safe s0_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 2 group-safe identity_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 2 group-safe exact_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 2 group-safe pixel_sha256",
+      "passed": true
+    },
+    {
+      "check": "Fold 2 disjoint Test",
+      "passed": true
+    },
+    {
+      "check": "Fold 3 exact partitions",
+      "passed": true
+    },
+    {
+      "check": "Fold 3 group-safe s0_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 3 group-safe identity_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 3 group-safe exact_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 3 group-safe pixel_sha256",
+      "passed": true
+    },
+    {
+      "check": "Fold 3 disjoint Test",
+      "passed": true
+    },
+    {
+      "check": "Fold 4 exact partitions",
+      "passed": true
+    },
+    {
+      "check": "Fold 4 group-safe s0_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 4 group-safe identity_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 4 group-safe exact_cluster_id",
+      "passed": true
+    },
+    {
+      "check": "Fold 4 group-safe pixel_sha256",
+      "passed": true
+    },
+    {
+      "check": "Fold 4 disjoint Test",
+      "passed": true
+    },
+    {
+      "check": "OOF union exact",
+      "passed": true
+    },
+    {
+      "check": "Acquisition labels present",
+      "passed": true
+    },
+    {
+      "check": "Valid fixed group vocabulary",
+      "passed": true
+    },
+    {
+      "check": "MVP split and fingerprint",
+      "passed": true
+    },
+    {
+      "check": "MVP completed seed42",
+      "passed": true
+    },
+    {
+      "check": "MVP locked selection",
+      "passed": true
+    },
+    {
+      "check": "MVP deterministic preprocessing",
+      "passed": true
+    },
+    {
+      "check": "Groups match metric.json acquisition subgroups",
+      "passed": true
+    },
+    {
+      "check": "A0/0 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "A0 fold0 exact selected trial",
+      "passed": true
+    },
+    {
+      "check": "A0/0 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "A0/1 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "A0/1 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "A0/2 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "A0/2 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "A0/3 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "A0/3 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "A0/4 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "A0/4 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "A8/0 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "A8 fold0 exact selected trial",
+      "passed": true
+    },
+    {
+      "check": "A8/0 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "A8/1 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "A8/1 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "A8/2 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "A8/2 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "A8/3 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "A8/3 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "A8/4 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "A8/4 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "SLACE/0 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "SLACE fold0 exact selected trial",
+      "passed": true
+    },
+    {
+      "check": "SLACE/0 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "SLACE/1 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "SLACE/1 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "SLACE/2 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "SLACE/2 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "SLACE/3 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "SLACE/3 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "SLACE/4 locked run identity",
+      "passed": true
+    },
+    {
+      "check": "SLACE/4 pinned checkpoint SHA256",
+      "passed": true
+    },
+    {
+      "check": "15 distinct selected checkpoints",
+      "passed": true
+    },
+    {
+      "check": "16 feature matrices, 60 unique probes",
+      "passed": true
+    },
+    {
+      "check": "Exactly one validation C per probe",
+      "passed": true
+    },
+    {
+      "check": "Test predictions exact OOF scope coverage",
+      "passed": true
+    },
+    {
+      "check": "Random reference shared across extractors",
+      "passed": true
+    },
+    {
+      "check": "All 5 folds per extractor/reference and scope",
+      "passed": true
+    }
+  ],
+  "checks_count": 100,
+  "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+  "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+  "n_eligible": 3583,
+  "exclusion_log": {
+    "evidence_rows": 82,
+    "unique_excluded_images": 79,
+    "additional_evidence_rows": 3,
+    "ids_with_multiple_evidence_rows": 3
+  },
+  "n_checkpoints": 15,
+  "mvp_root": "/kaggle/input/notebooks/xiayu05/code-fixed-4/output/FULL_TRAIN",
+  "metadata_sha256": {
+    "config.json": "30844f5e7108b99da424dc1f9323689cb356bdcd79a3c28b30a81cacfd81985b",
+    "metric.json": "27b242726c9ae53d8f4d20f8080d1335981c413ba31b926e4a6f263378b364b7",
+    "selection_lock.json": "9d2605891bca14efb6586c73fd7ade2a7424b3742f4573b6a806ee0484ea75a3"
+  },
+  "group_classes": [
+    "1050x1050",
+    "1504x1000",
+    "1844x1226",
+    "2048x1536",
+    "2416x1736",
+    "2588x1958",
+    "3216x2136",
+    "3388x2588",
+    "4288x2848",
+    "819x614",
+    "Other"
+  ],
+  "group_counts": {
+    "3216x2136": 396,
+    "2416x1736": 612,
+    "1050x1050": 969,
+    "2048x1536": 351,
+    "3388x2588": 141,
+    "2588x1958": 530,
+    "819x614": 287,
+    "1504x1000": 70,
+    "1844x1226": 61,
+    "4288x2848": 52,
+    "Other": 114
+  }
+}

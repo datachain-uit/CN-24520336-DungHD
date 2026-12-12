@@ -1,0 +1,306 @@
+[
+  {
+    "key": "ImageNet",
+    "identity": {
+      "key": "ImageNet",
+      "checkpoint_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "9e29edc4bd455973ab62bc380f40a64e701265378f64432d087b8ae1a2610ace",
+    "seconds": 19.39593774800005,
+    "n": 3583
+  },
+  {
+    "key": "A0_f0",
+    "identity": {
+      "key": "A0_f0",
+      "checkpoint_sha256": "279e348cca0895ecf3752a6cb0c86aa68b97b6bb542599fd3c745eb3b81e4792",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "8fcb0d1544c332f89bbc7952ec8e240141fdff59604fac90aca7734976f606ae",
+    "seconds": 14.69165671299993,
+    "n": 3583
+  },
+  {
+    "key": "A0_f1",
+    "identity": {
+      "key": "A0_f1",
+      "checkpoint_sha256": "6eaef37c4d2d36799ce31720661f50f8a94f38a09eb6745af51f3aa4373639ac",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "73fc85ff44aeb4f07c22da1b3008567f0e3954d80bb7f3cea85d9c504527d5bc",
+    "seconds": 14.619782894000082,
+    "n": 3583
+  },
+  {
+    "key": "A0_f2",
+    "identity": {
+      "key": "A0_f2",
+      "checkpoint_sha256": "854e9037441bfd8174a10e04edac5bf6ecf41787940f8f9ede33830e555805e6",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "ea00976e23633caa26b58baf191624ef7317ff890c76d27d7b4546e8f5fec0e6",
+    "seconds": 14.682752085999937,
+    "n": 3583
+  },
+  {
+    "key": "A0_f3",
+    "identity": {
+      "key": "A0_f3",
+      "checkpoint_sha256": "3a14d5a07e881c5ae13a2b214868ca025654690c00593bb4f324d8f4779ea850",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "baf5c7498cb2904cb866301ecf014c0db20559357c74d8aefecbf6ab7a9dd6fc",
+    "seconds": 14.849063814000147,
+    "n": 3583
+  },
+  {
+    "key": "A0_f4",
+    "identity": {
+      "key": "A0_f4",
+      "checkpoint_sha256": "63a3eb34cf6decab0258894c19f801b7611c6f4b194842ba05dfbcd62fef0133",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "5cd17b5afcded1e6607ec177afce97c51d0aefe3de165f4801693540b71ef0ae",
+    "seconds": 14.784756771000275,
+    "n": 3583
+  },
+  {
+    "key": "A8_f0",
+    "identity": {
+      "key": "A8_f0",
+      "checkpoint_sha256": "0ce8b3e23df8249adf30037d5ad66172f8db5e13d640df1261822824ec84b417",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "beb7b0cdc0e48c96cd66cacc5d5d5a93f772724122682d5937e5e60f55b05c81",
+    "seconds": 14.799557820000246,
+    "n": 3583
+  },
+  {
+    "key": "A8_f1",
+    "identity": {
+      "key": "A8_f1",
+      "checkpoint_sha256": "cd14f9562cf417f0b2787b016c825d968ab64609cbd9b5ebc89e503fd011c600",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "5ee7d37cb3b1fc12c229b0c88f0337edcfb7d443296464818e94c47218ec9e07",
+    "seconds": 14.811286477999602,
+    "n": 3583
+  },
+  {
+    "key": "A8_f2",
+    "identity": {
+      "key": "A8_f2",
+      "checkpoint_sha256": "f00c16bff4fdcc5a6c86f18fc3db62cf1519e54242044d7601a7755f10a9c842",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "c2463231882a2b9c0c2eba4a50242427ab3c8559280808f9d03e73519fde4773",
+    "seconds": 14.785194013999899,
+    "n": 3583
+  },
+  {
+    "key": "A8_f3",
+    "identity": {
+      "key": "A8_f3",
+      "checkpoint_sha256": "3d7e49dfe43eafbfaa1bd694d5438a2918bbdee6ffedc9c4321e8ba66838522c",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "d29258d604bf5d2485645ef36bacc851d5cbdd9a53ae2760ee684a9454246d8f",
+    "seconds": 14.811771820000104,
+    "n": 3583
+  },
+  {
+    "key": "A8_f4",
+    "identity": {
+      "key": "A8_f4",
+      "checkpoint_sha256": "d16a7993171d2fa3ff45e11ffd812c49d5eb05511575bef54bf6a1d31afed4d1",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "e0c0f3f2b46895af527c1c9e891d31538a93a174ede20b5eac50f128ad233f4c",
+    "seconds": 14.992256650999934,
+    "n": 3583
+  },
+  {
+    "key": "SLACE_f0",
+    "identity": {
+      "key": "SLACE_f0",
+      "checkpoint_sha256": "2d5c75fbacf4be732bb8d8df2a06a3e031cdb0cca40825e4a26f5a01ca0f082b",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "ee2800d795983148306a4a67b9fab38d155d4367cbac18436627da94d258a17c",
+    "seconds": 14.945631997000419,
+    "n": 3583
+  },
+  {
+    "key": "SLACE_f1",
+    "identity": {
+      "key": "SLACE_f1",
+      "checkpoint_sha256": "f6449fcc52ad01e5cb6b5941b33ff1d8dc7011969ae99828c36616853968ccde",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "db362b1905a8a52cff455c909fd96e5b4e092d0a1f1e60499c5dc26907470259",
+    "seconds": 14.972179486999721,
+    "n": 3583
+  },
+  {
+    "key": "SLACE_f2",
+    "identity": {
+      "key": "SLACE_f2",
+      "checkpoint_sha256": "434c7e8c02e637d17961d562da90fad88fde9713c8a9ded7cc24a2288236755b",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "748cf07ea30b2b57a2ad4766ca7327fcb5fc9c5aea780c2e977fba5bcad2e136",
+    "seconds": 15.065589991999786,
+    "n": 3583
+  },
+  {
+    "key": "SLACE_f3",
+    "identity": {
+      "key": "SLACE_f3",
+      "checkpoint_sha256": "a9352b97f7b1c3cb38ffcc1efaf9c46b141711043d6d989082900e3f060232bc",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "990bbb62b9c27c5b741ffac4328b4de51985cdc7c0ac437670a6be1bdab8238d",
+    "seconds": 14.97966423600019,
+    "n": 3583
+  },
+  {
+    "key": "SLACE_f4",
+    "identity": {
+      "key": "SLACE_f4",
+      "checkpoint_sha256": "d40e8981d45159fb5b1815db97b3aa4ca8d7113206e5812b6c1cdcff50e427a2",
+      "split_sha256": "d53328d2a012c6b32d658b89494092b5deaf27b90258191362dc1695394e27ca",
+      "dataset_fingerprint": "b9b484560cbaaa981a4d7d621f4f0891d83f3c1fc8a2eadd440af22d9b3f0687",
+      "ids_hash": "585d61bbeae00e65427b397959293bc42dfb03e6a7aa43b42e861a4051fb11cb",
+      "preprocess": "MVP_RGB_crop8_pad384_bilinear_normalize_v1",
+      "feature_dim": 2048,
+      "amp": true,
+      "device_type": "cuda",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "sha256": "81d60891b282d30df5be4c1c88a68589faece0d35db4e5f3c095e58c5f82e329",
+    "seconds": 15.086664953000309,
+    "n": 3583
+  }
+]
