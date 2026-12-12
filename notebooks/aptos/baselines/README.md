@@ -1,8 +1,8 @@
 # APTOS 2019 — Benchmark 19 phương pháp cho phân độ bệnh võng mạc đái tháo đường
 
-**Notebook MVP (GĐ1, đã có FULL_TRAIN seed 42):** [`aptos_mvp.ipynb`](./aptos_mvp.ipynb)
+**Notebook MVP (GĐ1, đã có FULL_TRAIN seed 42):** [`aptos_mvp.ipynb`](./FullTrainAptosGD1/OneSeed/aptos_mvp.ipynb)
 
-**Notebook 9 baseline GĐ2 (mới viết, chưa huấn luyện):** [`aptos_gd2_9baselines.ipynb`](./aptos_gd2_9baselines.ipynb)
+**Notebook 9 baseline GĐ2 (mới viết, chưa huấn luyện):** [`aptos_gd2_9baselines.ipynb`](./FullTrainAptosGD2/aptos_gd2_9baselines.ipynb)
 
 **Giao thức GĐ2:** [Kịch bản thực nghiệm APTOS 2019 — Chương 6](https://docs.google.com/document/d/10dDtXXlwZxqU4C-ggS37hYcyEYphIrCSmVReYypjBK8/edit)
 
@@ -15,6 +15,33 @@
 **Thư mục lưu trữ kết quả:** [Google Drive — FullTrain](https://drive.google.com/drive/folders/11UIZwlqMOsauhlT5Y0aJwQWa9m8g1ooI) (kiểm tra sự hiện diện và tính toàn vẹn của các artifact trước khi sử dụng).
 
 **Định hướng tài liệu:** README mô tả **cả quy trình đã thực hiện lẫn quy trình chính thức dự kiến sau khi hoàn tất N39–N42**. Các phần "theo thiết kế", "sẽ thực hiện" là hướng dẫn cho tương lai, **không phải bằng chứng rằng code đã hỗ trợ hoặc thí nghiệm đã hoàn thành**. Trạng thái ngày 28/11/2026 được giữ làm mốc kiểm toán; khi chạy xong, tra cứu artifact, log, commit và bảng kết quả thay vì sửa các hướng dẫn kỹ thuật ổn định bên dưới.
+
+## Cập nhật kết quả 12/12/2026 — H5/N1 (QĐ10)
+
+Các trạng thái 28/11 trong tài liệu là mốc lịch sử. Benchmark 19 phương pháp × 3 seed đã có kết quả; CORAL v2 thay v1 trong bảng chính, N46/N47 đã thực hiện bootstrap ảnh/cụm B=10.000 và Holm. [Final Benchmark V2](./APTOS_FINAL_BENCHMARK_NEW/APTOS_FINAL_BENCHMARK_V2/analysis_manifest.json); [bản cũ](./APTOS_FINAL_BENCHMARK_OLD/).
+
+### Device probe (Review-2026-11-22 §6.4)
+
+Giữ S0-v1.0 (3.583 ảnh, 5 fold, seed 42). Dùng 15 best.pt A0/A8/SLACE và ResNet50 ImageNet V2 chưa fine-tune; freeze encoder, trích đặc trưng GAP 2.048 chiều, tiền xử lý deterministic không augmentation. Nhãn probe là nhóm kích thước ảnh gốc (proxy thu nhận, không phải ID camera). Gộp nhóm dưới 50 ảnh trên S0 vào Other; mapping cố định. Tách riêng All, Grade 0 và Grade 2. Fit StandardScaler trên Train, multinomial logistic L2/LBFGS, chọn C trên Validation BA từ {0.001, 0.01, 0.1, 1, 10, 100}, hòa chọn C nhỏ hơn, không refit; Test chỉ dùng đánh giá.
+
+| Encoder | All (%, mean ± SD) | Grade 0 | Grade 2 |
+|---|---:|---:|---:|
+| A0 | 79.93 ± 4.12 | 78.92 ± 2.73 | 72.05 ± 6.20 |
+| A8 | 80.75 ± 3.01 | 81.51 ± 6.35 | 73.21 ± 3.40 |
+| SLACE | 79.78 ± 3.58 | 81.30 ± 4.33 | 74.87 ± 4.06 |
+| ImageNet | 94.52 ± 1.73 | 78.87 ± 5.85 | 85.79 ± 5.81 |
+| Random expected | 9.09 | 14.29 | 10.00 |
+
+BA mean ± sample SD qua 5 fold. Random kỳ vọng 1/K, K=11/7/10. Manifest COMPLETED: 12 self-tests, 100 audit checks cuối phiên, 15 checkpoint hash, 16 feature matrices, 60 probe evaluations. Kaggle T4×2, AMP, batch 64, wall 3825 s, feature extraction 242.27 s. `code_commit=null`; commit lưu output không phải commit nguồn lúc chạy. Không train lại CNN. Output đã lưu ở commit `61cbaa8`.
+
+- [Commit output 61cbaa8](https://github.com/datachain-uit/CN-24520336-DungHD/commit/61cbaa8137e1db77bcde4a629e8c7c1c785493af)
+- [Manifest](./APTOS_DEVICE_PROBE/h5_manifest.json), [Summary](./APTOS_DEVICE_PROBE/probe_summary.csv), [Fold metrics](./APTOS_DEVICE_PROBE/probe_fold_metrics.csv), [Group mapping](./APTOS_DEVICE_PROBE/group_mapping.csv), [Audit](./APTOS_DEVICE_PROBE/s0_checkpoint_audit.json)
+- [Result – H5 Device Probe](https://docs.google.com/spreadsheets/d/1ONxVLJqxr9CAly14M0c-7hkaalUjHkYY2Op8odK0lgY/edit#gid=17122026)
+- [Reviewer-Comments – N1](https://docs.google.com/spreadsheets/d/1DUYTghOePEYhtfl55Q0HjypVE_Y1exT55aiOK7kqauw/edit#gid=1560904018)
+
+**Tái lập:** Chưa thấy notebook H5 trong cây commit 61cbaa8; cần lưu notebook đã chạy để tái lập toàn bộ. Gắn APTOS, S0, nguồn checkpoint MVP và ImageNet weights đúng hash trước khi chạy lại.
+
+**Diễn giải:** thông tin nhóm thu nhận giải mã được từ đặc trưng ngay khi cố định Grade; ImageNet cũng chứa thông tin đó. A8 chưa chứng minh giảm khả năng giải mã so với A0/SLACE. Probe không chứng minh mô hình dùng thông tin thu nhận để dự đoán Grade, không suy luận nhân quả hoặc xác định camera thực. H5 tổng thể cần tổng hợp P/M và độ bất định; DDR chưa chạy.
 
 ## 1. Tổng quan
 
@@ -179,8 +206,8 @@ Kết quả đã chọn gồm **50 method × fold**, tương ứng **50 `best.pt
 | **MVP — khóa lựa chọn** | Source tuning và `selection_lock.json` được khóa trước khi đánh giá Test | [Commit `b2875b9`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/b2875b9d59b3566c404d93c35b680c264fbb3719) |
 | **MVP — chạy FULL_TRAIN** | Phiên `code-fixed-4.ipynb`, giai đoạn `MVP_AFTER_LOCK` | [Kaggle scriptVersionId `372426098`](https://www.kaggle.com/code/xiayu05/code-fixed-4/output?scriptVersionId=372426098) |
 | **MVP — lưu output** | Commit tạo **sau** phiên chạy, có notebook và bản xuất kết quả; không đồng nhất với commit nguồn thực thi | [Commit `91711b9`](https://github.com/datachain-uit/CN-24520336-DungHD/commit/91711b9636827152770a9862241249d43232fc1d) |
-| **MVP — notebook chuẩn hóa** | **`code-fixed-4.ipynb` → `aptos_mvp.ipynb`**; theo Review 28/11, bản trên Drive trùng từng byte với `code-fixed-4.ipynb` | [`aptos_mvp.ipynb`](./aptos_mvp.ipynb); commit chính thức của lần đồng bộ N37 cần xác nhận **sau khi push** |
-| **GĐ2 — bản viết ngày 28/11** | Notebook mới `aptos_gd2_9baselines.ipynb`, 9 baseline, thiết kế 5 fold × 3 seed; **chưa thực nghiệm** | [`aptos_gd2_9baselines.ipynb`](./aptos_gd2_9baselines.ipynb); commit chính thức cần xác nhận **sau khi push** |
+| **MVP — notebook chuẩn hóa** | **`code-fixed-4.ipynb` → `aptos_mvp.ipynb`**; theo Review 28/11, bản trên Drive trùng từng byte với `code-fixed-4.ipynb` | [`aptos_mvp.ipynb`](./FullTrainAptosGD1/OneSeed/aptos_mvp.ipynb); commit chính thức của lần đồng bộ N37 cần xác nhận **sau khi push** |
+| **GĐ2 — bản viết ngày 28/11** | Notebook mới `aptos_gd2_9baselines.ipynb`, 9 baseline, thiết kế 5 fold × 3 seed; **chưa thực nghiệm** | [`aptos_gd2_9baselines.ipynb`](./FullTrainAptosGD2/aptos_gd2_9baselines.ipynb); commit chính thức cần xác nhận **sau khi push** |
 | **MVP — seed 43/44 (kế hoạch N40)** | Chạy `SEED_EVAL` sau khi code và selection lock được kiểm thử; đủ 5 fold cho mỗi seed | Commit code, log MOCK, output `config.seed = 43/44`, OOF; **chỉ ghi SHA sau khi thực hiện** |
 | **GĐ2 — tuning/eval/3-seed (kế hoạch QĐ31/QĐ35)** | CPU_TEST → preflight → tuning fold 0 seed 42 → khóa lựa chọn → eval các fold/seed → tổng hợp 19 phương pháp | `cpu_tests.json`, `preflight.json`, `selection_lock_gd2.json`, OOF và phân tích; **chưa xem là đã có trước khi xuất hiện artifact** |
 
@@ -217,7 +244,7 @@ Các bài test CPU đọc các hàm của notebook, không chạy `main()` và k
 
 ## 8. Giai đoạn 2 — 9 baseline còn lại (QĐ31, QĐ35)
 
-**Notebook:** [`aptos_gd2_9baselines.ipynb`](./aptos_gd2_9baselines.ipynb)
+**Notebook:** [`aptos_gd2_9baselines.ipynb`](./FullTrainAptosGD2/aptos_gd2_9baselines.ipynb)
 
 **Giao thức được GVHD duyệt:** [Kịch bản thực nghiệm APTOS 2019, Chương 6](https://docs.google.com/document/d/10dDtXXlwZxqU4C-ggS37hYcyEYphIrCSmVReYypjBK8/edit)
 
