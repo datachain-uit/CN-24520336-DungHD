@@ -1,0 +1,806 @@
+import argparse, contextlib, csv, fcntl, gc, hashlib, io, json, logging, math, os
+import re, platform, random, shutil, subprocess, sys, tempfile, time, traceback
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+import numpy as np
+import pandas as pd
+
+import torch
+import torchvision
+from PIL import Image, ImageOps, ImageEnhance
+from scipy.optimize import minimize_scalar
+from scipy.special import expit, softmax
+from torch import nn
+from torch.nn import functional as F
+from torch.utils.data import DataLoader, Dataset, Sampler
+from torchvision import models, transforms
+
+K = 5
+LOG = logging.getLogger("gd2")
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+PROTOCOL_REF = "DDR Chapter 7, QĐ38"
+GIT_COMMIT = None
+def require(condition, message):
+    if not condition: raise RuntimeError(message)
+
+def clean(obj):
+    if isinstance(obj, dict): return {str(k): clean(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple, np.ndarray)): return [clean(v) for v in obj]
+    if isinstance(obj, np.integer): return int(obj)
+    if isinstance(obj, np.bool_): return bool(obj)
+    if isinstance(obj, (float, np.floating)): return float(obj) if np.isfinite(obj) else None
+    if isinstance(obj, Path): return str(obj)
+    return obj
+
+def digest(obj):
+    return hashlib.sha256(json.dumps(clean(obj), sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+def sha_file(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(4 * 1024**2), b''): h.update(chunk)
+    return h.hexdigest()
+
+def read_json(path): return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+def atomic_json(path, value):
+    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + '.tmp')
+    temporary.write_text(json.dumps(clean(value), ensure_ascii=False, allow_nan=False), encoding='utf8')
+    os.replace(temporary, path)
+
+def atomic_torch(path, value):
+    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix('.pt.tmp')
+    torch.save(value, temporary); os.replace(temporary, path)
+
+def atomic_npz(path, **arrays):
+    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix('.npz.tmp')
+    with open(temporary, 'wb') as f: np.savez_compressed(f, **arrays)
+    os.replace(temporary, path)
+
+def seed_all(seed):
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+    if torch.cuda.is_available(): torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+    torch.use_deterministic_algorithms(True)
+
+def load_npz(path):
+    with np.load(path, allow_pickle=False) as data:
+        return {k: data[k] for k in data.files}
+
+import sys
+from PIL import ImageFile
+# SHA-256 đối chiếu với ba tệp gốc tại commit cb433687.
+LOCK_SHA = {'selection_lock.json': '9d2605891bca14efb6586c73fd7ade2a7424b3742f4573b6a806ee0484ea75a3',
+ 'selection_lock_gd2.json': '9349971e50820ea9bcf96d53739e142f8f30ab610d48a44abb7932a34849b72d',
+ 'selection_lock_coral_v2.json': '5c8a1d3675e83d1bc3fd327c9da83908a6f77d8aad1f25f7a5f0bfc3be060f50'}
+LABEL_SHA = {'train': '23864dfb1620892460006d1e528da355652b9c4a7cc8b4b7ac21f20f4e6edd7e',
+ 'valid': '8fa3d6096f324c077cd3ed4b78df8f8d904ae34c6b3a7e50fbd6d9d41ecc935f',
+ 'test': '195b400fe17bb2323f074904536eb9c9b3bdf77f867e1456c8f0caefabfdd328'}
+IMAGE_DIGEST='0065793180a27a351b9978829c641588485722241ba80820abca5d61a61cbb15'
+
+C=json.loads(Path(sys.argv[1]).read_text())
+OUT=Path(C['OUTPUT_ROOT']); OUT.mkdir(exist_ok=True,parents=True)
+G=Path(C['DTS'])/'DDR-dataset'/'DR_grading'
+CACHE=Path(C['CACHE'])
+WEIGHTS_PATH=C['WEIGHTS_PATH']
+RUN_SEED=42
+DEVICE=torch.device('cpu')
+torch.set_num_threads(2)
+MODE=C['MODE']
+CFG=dict(input_size=384,crop_threshold=8,normalization_mean=[.485,.456,.406],
+ normalization_std=[.229,.224,.225],batch_size=32,num_workers=C['NUM_WORKERS'],
+ epochs=50,patience=10,lr=.0001,weight_decay=.0001,scheduler_factor=.5,
+ scheduler_patience=3,amp=True,grad_clip_norm=5.,sqrt_beta=.999,sqrt_gamma=2.,a0_ce_backend='native')
+LOCK_DIR = Path(C['LOCK_DIR'])
+
+def load_selection_locks():
+    hp = {}
+    for name, expected in LOCK_SHA.items():
+        path = LOCK_DIR / name
+        if not path.is_file():
+            raise FileNotFoundError(f'Thiếu {path}. Kiểm tra Add Input và LOCK_DIR.')
+        raw = path.read_bytes()
+        require(hashlib.sha256(raw).hexdigest() == expected, f'Sai SHA-256 của {name}. Kiểm tra phiên bản tệp.')
+        lock=json.loads(raw)
+        require(lock['complete'] and lock['freeze_bn'] and not lock['test_used'],name)
+        for m,entry in lock['choices'].items():
+            hp[m]=entry['hp'] if 'hp' in entry else entry['job']['hp']
+    require(len(hp)==19 and hp['CORAL']=={'bias_lr_mult':300},'Locks')
+    return hp
+HP = load_selection_locks()
+METHODS=tuple(list(HP)[:10])
+EXPECTED = {'train': [3133, 315, 2238, 118, 456, 575],
+ 'valid': [1253, 126, 895, 47, 182, 230],
+ 'test': [1880, 189, 1344, 71, 275, 346]}
+SIGN=digest([sha_file(__file__),LABEL_SHA,HP,IMAGE_DIGEST])
+
+def preprocess(image):
+    rgb = np.asarray(image.convert('RGB'))
+    ys, xs = np.where(rgb.max(2) > CFG['crop_threshold'])
+    require(xs.size > 0, 'Empty crop')
+    patch = Image.fromarray(rgb[ys.min():ys.max()+1, xs.min():xs.max()+1])
+    square = ImageOps.pad(patch, (max(patch.size),)*2, color=(0,0,0))
+    return np.array(square.resize((384,384), Image.Resampling.BILINEAR))
+
+def cache_path(s0,iid):return CACHE/(iid+'.npy')
+def inventory():
+    rows=[];fold={}
+    for s,counts in EXPECTED.items():
+        f=G/(s+'.txt')
+        require(sha_file(f)==LABEL_SHA[s],str(f))
+        labels=[line.split() for line in f.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
+        files={p.name for p in (G/s).iterdir() if p.is_file()}
+        require(len(files)==len(labels) and {f for f,y in labels}==files,s+' IDs')
+        require(np.bincount([int(y) for f,y in labels],minlength=6).tolist()==counts,s+' counts')
+        part='validation' if s=='valid' else s
+        fold[part]=[s+'/'+f for f,y in labels if int(y)<5]
+        rows.extend((s+'/'+f,int(y)) for f,y in labels)
+    frame=pd.DataFrame(rows,columns=['id','grade']).set_index('id')
+    require(frame.index.is_unique and len(frame)==13673 and len({Path(i).name for i in frame.index})==13673,'Duplicate ID')
+    require(list(map(len,fold.values()))==[6260,2503,3759],'Grade 5')
+    return {'images':frame},fold
+
+def prepare(s0,fold):
+    for s in EXPECTED:(CACHE/s).mkdir(exist_ok=True,parents=True)
+    allowed=set(sum(fold.values(),[]))
+    def one(i):
+        path=G/i
+        h=sha_file(path)
+        if i in allowed:
+            dest=cache_path(s0,i)
+            with Image.open(path) as img: x=preprocess(img)
+            np.save(dest,x,allow_pickle=False)
+        return i+' '+h+chr(10)
+    check=hashlib.sha256()
+    with ThreadPoolExecutor(2) as pool:
+        for j,v in enumerate(pool.map(one,sorted(s0['images'].index)),1):
+            check.update(v.encode())
+            if j%500==0:print('Checked / cached',j,flush=True)
+    require(check.hexdigest()==IMAGE_DIGEST,'Input differs from audit 01')
+class RetinaDataset(Dataset):
+    def __init__(self, ids, s0, training=False):
+        self.ids = list(ids)
+        self.labels = s0['images'].loc[self.ids].grade.to_numpy(dtype=np.int64)
+        self.paths = [cache_path(s0,i) for i in self.ids]
+        self.seed, self.training = RUN_SEED, training
+        self.normalize = transforms.Normalize(CFG['normalization_mean'],CFG['normalization_std'])
+
+    def __len__(self):
+        return len(self.ids)
+
+    def __getitem__(self, item):
+        j, epoch = item
+        iid = self.ids[j]
+        image = Image.fromarray(np.load(self.paths[j], mmap_mode='r',allow_pickle=False))
+        if self.training:
+            token = hashlib.sha256(f'{self.seed}:{epoch}:{iid}'.encode()).hexdigest()[:16]
+            rnd = random.Random(int(token,16))
+            if rnd.random()<.5: image = ImageOps.mirror(image)
+            if rnd.random()<.5: image = ImageOps.flip(image)
+            image = image.rotate(rnd.uniform(-15,15),resample=Image.Resampling.BILINEAR)
+            image = ImageEnhance.Brightness(image).enhance(rnd.uniform(.9,1.1))
+            image = ImageEnhance.Contrast(image).enhance(rnd.uniform(.9,1.1))
+        return self.normalize(transforms.functional.to_tensor(image)), int(self.labels[j]), iid
+
+class Batches(Sampler):
+    def __init__(self, labels, training, oversample):
+        require(training or not oversample, 'Oversampling is Train-only')
+        self.n = len(labels)
+        self.epoch, self.seed, self.training = 0, RUN_SEED, training
+        self.weights = None
+        if oversample:
+            weight = 1 / np.bincount(labels,minlength=K)[labels]
+            self.weights = weight / weight.sum()
+
+    def __len__(self):
+        return math.ceil(self.n / CFG['batch_size'])
+
+    def __iter__(self):
+        rng = np.random.default_rng(self.seed + self.epoch)
+        if self.weights is not None:
+            order = rng.choice(self.n,self.n,replace=True,p=self.weights)
+        elif self.training:
+            order = rng.permutation(self.n)
+        else:
+            order = np.arange(self.n)
+        for i in range(0,self.n,CFG['batch_size']):
+            yield [(int(j),self.epoch) for j in order[i:i+CFG['batch_size']]]
+
+def loader(s0, fold, partition, method):
+    data = RetinaDataset(fold[partition],s0,partition=='train')
+    batches = Batches(data.labels,data.training,data.training and method=='CE_OVERSAMPLING')
+    n = min(CFG['num_workers'], os.cpu_count() or 1)
+    opts = dict(prefetch_factor=1,timeout=180,multiprocessing_context='fork') if n else {}
+    return DataLoader(data,batch_sampler=batches,num_workers=n,pin_memory=False,
+                      generator=torch.Generator().manual_seed(RUN_SEED),**opts)
+
+class GlobalAvgPool(nn.Module):
+    def forward(self, x): return x.mean(dim=(2, 3), keepdim=True)
+
+def pretrained_state():
+    # Chỉ đọc weights một lần vào RAM; không dò Input hay đổi sang weights ngẫu nhiên.
+    path = Path(WEIGHTS_PATH) if WEIGHTS_PATH else Path(torch.hub.get_dir()) / 'checkpoints/resnet50-11ad3fa6.pth'
+    if not path.is_file():
+        require(WEIGHTS_PATH is None, 'Thiếu WEIGHTS_PATH: ' + str(path))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            torch.hub.download_url_to_file(models.ResNet50_Weights.IMAGENET1K_V2.url,
+                str(path), hash_prefix='11ad3fa6', progress=False)
+        except Exception as exc:
+            path.unlink(missing_ok=True)
+            raise RuntimeError('Cần Internet Kaggle hoặc WEIGHTS_PATH tới ResNet50 ImageNet-1K V2.') from exc
+    require(sha_file(path).startswith('11ad3fa6'), 'Pretrained không đúng ResNet50 ImageNet-1K V2')
+    return torch.load(path, map_location='cpu', weights_only=True)
+
+def train_mode(model, frozen):
+    model.train()
+    if frozen:
+        for module in model.modules():
+            if isinstance(module, nn.modules.batchnorm._BatchNorm): module.eval()
+
+def coral_prior_bias(counts):
+    counts=np.asarray(counts,dtype=np.float64)
+    require(counts.shape==(K,) and np.isfinite(counts).all() and (counts>0).all(), 'CORAL requires all train classes')
+    tail=np.cumsum(counts[::-1])[::-1][1:]/counts.sum()
+    return torch.logit(torch.tensor(tail,dtype=torch.float64)).float()
+
+def coral_head_of(model):
+    return model.fc if hasattr(model,'fc') else model
+
+def initialize_coral(model,counts):
+    head=coral_head_of(model)
+    with torch.no_grad(): head.bias.copy_(coral_prior_bias(counts).to(head.bias))
+    return head.bias.detach().cpu().tolist()
+
+def optimizer_bundle(model,method=None,hp=None):
+    groups=model.parameters()
+    if method=='CORAL':
+        b=coral_head_of(model).bias
+        m=float(hp['bias_lr_mult'])
+        require(m in (1/3,1,10,100,300), 'Invalid CORAL bias LR multiplier')
+        groups=[{'params':[p for p in model.parameters() if p is not b]},
+                {'params':[b],'lr':CFG['lr']*m,'weight_decay':0.0}]
+    opt = torch.optim.AdamW(groups, lr=CFG['lr'], weight_decay=CFG['weight_decay'])
+    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, mode='max',
+        factor=CFG['scheduler_factor'], patience=CFG['scheduler_patience'])
+    return opt, scheduler, torch.amp.GradScaler('cuda', enabled=CFG['amp'] and DEVICE.type == 'cuda')
+
+class CoralHead(nn.Module):
+    def __init__(self, features):
+        super().__init__()
+        self.score = nn.Linear(features, 1, bias=False)
+        self.bias = nn.Parameter(torch.arange(3, -1, -1, dtype=torch.float32) / 4)
+
+    def forward(self, features):
+        return self.score(features) + self.bias
+
+def make_model(method, weights):
+    net = models.resnet50(weights=None)
+    net.load_state_dict(weights)
+    net.avgpool = GlobalAvgPool()
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(RUN_SEED + 137)
+        net.fc = CoralHead(net.fc.in_features) if method == 'CORAL' else nn.Linear(net.fc.in_features, K-1 if method=="CORN" else K)
+    return net.to(DEVICE)
+
+def class_weights(counts,beta=0.999,sqrt=True,dtype=torch.float32):
+    n=torch.as_tensor(counts,dtype=torch.float64)
+    require(bool((n>0).all()),'Train fold thiếu class; không tự làm mượt count')
+    require(0<=beta<1,'beta ngoài [0,1)')
+    a=torch.ones_like(n) if beta==0 else (1-beta)/(-torch.expm1(n*math.log(beta)))
+    w=a.sqrt() if sqrt else a
+    return (len(n)*w/w.sum()).to(dtype)
+
+def ordinal_parts(z,y):
+    logp=F.log_softmax(z,dim=1)
+    logq=torch.logcumsumexp(logp,1)[:,:-1]
+    logr=torch.logcumsumexp(logp.flip(1),1).flip(1)[:,1:]
+    t=y[:,None]<=torch.arange(z.shape[1]-1,device=z.device)[None,:]
+    o=-torch.where(t,logq,logr).mean(1)
+    # e = |CDF - t|, dùng xác suất phía sai tránh 1-exp(logq) bị cancellation.
+    e=torch.where(t,logr.exp(),logq.exp())
+    maximum=e.max(1,keepdim=True).values
+    scaled=e/maximum.clamp_min(torch.finfo(e.dtype).tiny)
+    neff=scaled.sum(1).square()/scaled.square().sum(1).clamp_min(torch.finfo(e.dtype).tiny)
+    neff=torch.where(maximum[:,0]==0,torch.ones_like(neff),neff).clamp(1,z.shape[1]-1)
+    d=(1+(neff-1)/(z.shape[1]-2))/2
+    emd=e.square().mean(1)
+    return logp,o,emd,d
+
+def focal_vector(logp,y,w,gamma):
+    lp=logp.gather(1,y[:,None]).squeeze(1)
+    return -w[y]*(-torch.expm1(lp)).pow(gamma)*lp
+def loss_A0(z,y,ctx):
+    if CFG['a0_ce_backend']=='native':return F.cross_entropy(z,y,reduction='none'),{}
+    require(CFG['a0_ce_backend']=='logsoftmax_gather','CE backend không hợp lệ')
+    return -F.log_softmax(z,1).gather(1,y[:,None]).squeeze(1),{}
+def loss_A3(z,y,ctx):return focal_vector(F.log_softmax(z,1),y,ctx.w,ctx.hp['gamma']),{}
+def loss_A4(z,y,ctx):
+    c=focal_vector(F.log_softmax(z,1),y,ctx.w,ctx.hp['gamma']);return c,{'C':c}
+def loss_A6(z,y,ctx):
+    lp,o,_,_=ordinal_parts(z,y);c=-lp.gather(1,y[:,None]).squeeze(1)
+    return c+ctx.hp['lambda']*o,{'C':c,'O':o}
+def loss_A8(z,y,ctx):
+    lp,o,_,_=ordinal_parts(z,y);c=focal_vector(lp,y,ctx.w,ctx.hp['gamma'])
+    return c+ctx.hp['lambda']*o,{'C':c,'O':o}
+def loss_A9(z,y,ctx):
+    lp,_,emd,_=ordinal_parts(z,y);c=focal_vector(lp,y,ctx.w,ctx.hp['gamma'])
+    return c+ctx.hp['lambda']*emd,{'C':c,'O':emd}
+def loss_A11(z,y,ctx):
+    o=ordinal_parts(z,y)[1];return o,{'O':o}
+def loss_A12(z,y,ctx):
+    lp,o,_,d=ordinal_parts(z,y);c=focal_vector(lp,y,ctx.w,ctx.hp['gamma'])
+    lam=(ctx.hp['alpha']*ctx.w[y]*d).detach()
+    return c+lam*o,{'C':c,'O':o,'lambda':lam,'D':d.detach()}
+
+def slace_tables(counts,alpha):
+    n=torch.as_tensor(counts,dtype=torch.float64);k=len(n)
+    require(bool((n>0).all()),'SLACE yêu cầu đủ K lớp ở train')
+    prox=torch.empty(k,k,dtype=torch.float64)
+    for predicted in range(k):
+        for target in range(k):
+            lo,hi=sorted([predicted,target]);mass=n[lo:hi+1].sum()-n[predicted]/2
+            prox[predicted,target]=-torch.log(mass/n.sum())
+    soft=F.softmax(alpha*prox.T,dim=1) # max(prox)-prox: hằng số triệt tiêu trong softmax
+    dominance=[]
+    for target in range(k):
+        order=prox[:,target].argsort().flip(0)
+        rank=torch.empty(k,dtype=torch.long);rank[order]=torch.arange(k)
+        dominance.append(rank[None,:]<=rank[:,None])
+    return soft,torch.stack(dominance)
+def loss_SLACE(z,y,ctx):
+    lp=F.log_softmax(z,1)
+    logmass=torch.logsumexp(lp[:,None,:].masked_fill(~ctx.dom[y],-torch.inf),dim=2)
+    v=-(ctx.soft[y]*logmass).sum(1)
+    return v,{}
+def corn_sums(z,y):
+    j=torch.arange(z.shape[1],device=z.device)
+    eligible=y[:,None]>=j;target=(y[:,None]>j).to(z.dtype)
+    values=F.binary_cross_entropy_with_logits(z,target,reduction='none')
+    return (values*eligible).sum(),eligible.sum()
+def loss_CORN(z,y,ctx):
+    num,den=corn_sums(z,y);return num/den,{}
+def corn_decode(z):
+    require(z.ndim==2 and z.shape[1]==K-1,'CORN cần conditional logits (N,K-1)')
+    return (torch.sigmoid(z).cumprod(dim=1)>.5).sum(dim=1)
+
+def decoded_predictions(p,method=None):
+    p=np.asarray(p)
+    # Sum the tail directly: avoids cancellation from 1-CDF near 0.5.
+    return (np.cumsum(p[:,::-1],axis=1)[:,::-1][:,1:]>.5).sum(1) if method=='CORN' else p.argmax(1)
+
+def probabilities(z,method):
+    if method!='CORN':return F.softmax(z,1)
+    survival=z.sigmoid().cumprod(1)
+    return torch.cat([1-survival[:,:1],survival[:,:-1]-survival[:,1:],survival[:,-1:]],1)
+LOSS_FUNCTIONS={m:globals()['loss_'+m] for m in METHODS}
+class LossContext(nn.Module):
+    def __init__(self,method,counts,hp):
+        super().__init__();self.method=method;self.hp=hp
+        self.register_buffer('w',class_weights(counts,hp.get('beta',CFG['sqrt_beta']),method!='A3'))
+        soft,dom=slace_tables(counts,hp.get('alpha',1.0))
+        self.register_buffer('soft',soft.float());self.register_buffer('dom',dom)
+    def forward(self,z,y):
+        # FP16 model -> FP32 loss; preserve float64 for numerical tests.
+        z=z.float() if z.dtype in (torch.float16,torch.bfloat16) else z
+        value,parts=LOSS_FUNCTIONS[self.method](z,y,self)
+        return value.mean(),{k:v.mean() for k,v in parts.items()}
+    def numerator_denominator(self,z,y):
+        z=z.float() if z.dtype in (torch.float16,torch.bfloat16) else z
+        if self.method=='CORN':
+            n,d=corn_sums(z,y);return n,d,{}
+        v,c=LOSS_FUNCTIONS[self.method](z,y,self)
+        return v.sum(),len(y),{k:x.sum() for k,x in c.items()}
+def grade_axis(z):
+    return torch.arange(K,device=z.device,dtype=z.dtype)
+
+def gaussian_target(distance,sigma):
+    return torch.exp(-distance.square() / (2*sigma**2)) / (sigma*math.sqrt(2*math.pi))
+
+def sord_target(distance,q,s):
+    return (-s*distance.pow(q)).softmax(1)
+
+def per_image(method,z,y,hp,prior):
+    # Promote AMP outputs to FP32; preserve float64 for gradcheck.
+    if z.dtype in (torch.float16,torch.bfloat16):
+        z = z.float()
+    if method=='CORAL':
+        levels = y[:,None] > torch.arange(K-1,device=z.device)
+        return F.binary_cross_entropy_with_logits(z,levels.to(z.dtype),reduction='none').sum(1)
+    if method=='LOGIT_ADJUSTMENT':
+        return F.cross_entropy(z + hp['tau'] * prior.to(z).log(),y,reduction='none')
+    logp = z.log_softmax(1)
+    ce = -logp.gather(1,y[:,None]).squeeze(1)
+    if method=='CE_OVERSAMPLING': return ce
+    if method=='FOCAL':
+        miss = -torch.expm1(-ce)
+        safe = torch.where(miss>0,miss,torch.ones_like(miss))
+        return torch.where(miss>0,safe.pow(hp['gamma'])*ce,ce*0)
+    p = logp.exp()
+    c = grade_axis(z)
+    distance = (c - y[:,None]).abs()
+    if method=='NULS': return -(gaussian_target(distance,hp['sigma'])*logp).sum(1)
+    if method=='SORD': return -(sord_target(distance,**hp)*logp).sum(1)
+    if method=='CE_CS': return ce + hp['lambda']*(p*(distance/(K-1)).square()).sum(1)
+    if method=='CDW_CE':
+        # log(1-p_c) = logsumexp(z excluding c) - logsumexp(z).
+        # Avoid log(0) and cancellation when AMP logits strongly saturate.
+        other = z[:,None,:].expand(-1,K,-1).masked_fill(torch.eye(K,device=z.device,dtype=torch.bool),-torch.inf)
+        neglog1mp = F.softplus(z-other.logsumexp(2))
+        return (distance.pow(hp['alpha'])*neglog1mp).sum(1)
+    if method=='MEAN_VARIANCE':
+        mean = (c*p).sum(1)
+        variance = ((c-mean[:,None]).square()*p).sum(1)
+        return ce + .5*hp['lambda1']*(mean-y).square() + hp['lambda2']*variance
+    raise ValueError(method)
+
+def train_prior(s0, fold):
+    labels = s0['images'].loc[fold['train']].grade
+    counts = np.bincount(labels,minlength=K)
+    require((counts>0).all(),'Missing training class')
+    return torch.tensor(counts/counts.sum(),dtype=torch.float32,device=DEVICE), counts.tolist()
+
+def metric_from_cm(cm):
+    cm=np.asarray(cm,dtype=float);n=cm.sum()
+    if n==0:return {'n':0,'QWK':None,'Macro_F1':None,'Accuracy':None,'MAE':None,'far_error':None}
+    true=cm.sum(1);pred=cm.sum(0);tp=cm.diagonal();idx=np.arange(K)
+    dist=np.abs(idx[:,None]-idx[None,:]);weights=dist**2
+    expected=np.outer(true,pred)/n;den=(weights*expected).sum()
+    precision=np.divide(tp,pred,out=np.zeros(K),where=pred>0)
+    recall=np.divide(tp,true,out=np.zeros(K),where=true>0)
+    f1=np.divide(2*precision*recall,precision+recall,out=np.zeros(K),where=precision+recall>0)
+    return {'n':int(n),'QWK':float(1-(weights*cm).sum()/den) if den>0 else None,
+        'Accuracy':float(tp.sum()/n),'Balanced_Accuracy':float(recall[true>0].mean()),
+        'Macro_F1':float(f1.mean()),'Weighted_F1':float((f1*true).sum()/n),
+        'Macro_Precision':float(precision.mean()),'Macro_Recall':float(recall.mean()),
+        'MAE':float((dist*cm).sum()/n),'RMSE':float(np.sqrt((weights*cm).sum()/n)),
+        'far_error':float(cm[dist>=2].sum()/n),'Recall_3':float(recall[3]) if true[3]>0 else None,
+        'Recall_4':float(recall[4]) if true[4]>0 else None,
+        'confusion_matrix':cm.astype(int).tolist(),
+        'confusion_matrix_row_normalized':np.divide(cm,true[:,None],out=np.zeros_like(cm),where=true[:,None]>0).tolist(),
+        'per_class':{str(i):{'precision':float(precision[i]),'recall':float(recall[i]),'f1':float(f1[i]),'support':int(true[i])} for i in range(K)}}
+def metrics(y,p,pred=None,method=None):
+    y=np.asarray(y,dtype=int);p=np.asarray(p,dtype=np.float64)
+    require(p.shape==(len(y),K) and np.isfinite(p).all(),'Probability shape/finite sai')
+    require((p>=-1e-8).all() and np.allclose(p.sum(1),1,atol=1e-5),'Probability không hợp lệ')
+    pred=decoded_predictions(p,method) if pred is None else np.asarray(pred,dtype=int)
+    require(pred.shape==(len(y),) and ((pred>=0)&(pred<K)).all(),'Prediction shape/range sai')
+    cm=np.bincount(y*K+pred,minlength=K*K).reshape(K,K)
+    result=metric_from_cm(cm)
+    if not len(y):return result
+    conf=p[np.arange(len(y)),pred];correct=pred==y;bin_id=np.minimum((conf*15).astype(int),14)
+    ece=0;bins=[]
+    for b in range(15):
+        ix=bin_id==b;count=int(ix.sum())
+        acc=float(correct[ix].mean()) if count else None;confidence=float(conf[ix].mean()) if count else None
+        if count:ece+=count/len(y)*abs(acc-confidence)
+        bins.append({'bin':b,'n':count,'accuracy':acc,'confidence':confidence})
+    target=y[:,None]<=np.arange(K-1)
+    result.update({'NLL':float(-np.log(p[np.arange(len(y)),y].clip(1e-15)).mean()),
+        'ECE15':float(ece),'RPS':float(((p.cumsum(1)[:,:-1]-target)**2).mean()),
+        'Brier':float(((p-np.eye(K)[y])**2).sum(1).mean()),'calibration_bins':bins})
+    return result
+def scaled_probs(p,t):
+    lp=np.log(np.asarray(p,dtype=float).clip(1e-15))/t;lp-=lp.max(1,keepdims=True)
+    exp=np.exp(lp);return exp/exp.sum(1,keepdims=True)
+def fit_temperature(y,p):
+    result=minimize_scalar(lambda logt:metrics(y,scaled_probs(p,np.exp(logt)))['NLL'],bounds=(-4,4),method='bounded')
+    require(result.success and np.isfinite(result.fun),'Temperature fit failed')
+    t=float(np.exp(result.x))
+    # T=1 thuộc miền tìm kiếm; không chấp nhận nghiệm tệ hơn gốc.
+    return t if result.fun<=metrics(y,p)['NLL'] else 1.0
+def train_epoch(model, criterion, opt, scaler, dl, frozen):
+    train_mode(model, frozen)
+    totals = torch.zeros(2, device=DEVICE); components = {}; samples = 0
+    overflow = streak = 0
+    for x, y, _ in dl:
+        x = x.to(DEVICE, non_blocking=True); y = y.to(DEVICE, non_blocking=True)
+        opt.zero_grad(set_to_none=True)
+        with torch.autocast(device_type=DEVICE.type, dtype=torch.float16, enabled=CFG['amp'] and DEVICE.type == 'cuda'):
+            z = model(x)
+        numerator, denominator, parts = criterion.numerator_denominator(z, y)
+        require(bool(torch.isfinite(numerator)), 'Loss NaN/Inf')
+        scaler.scale(numerator / denominator).backward()
+        scaler.unscale_(opt)
+        gradnorm = nn.utils.clip_grad_norm_(model.parameters(), CFG['grad_clip_norm'])
+        if bool(torch.isfinite(gradnorm)):
+            require(bool(gradnorm > 0), 'Gradient bằng 0')
+            streak = 0
+        else:
+            # GradScaler đã phát hiện Inf/NaN ở unscale_: bỏ qua optimizer.step và giảm scale.
+            require(scaler.is_enabled(), 'Gradient NaN/Inf khi AMP bị tắt')
+            overflow += 1; streak += 1
+            require(streak <= 20, 'Quá 20 AMP overflow liên tiếp: có thể đang phân kỳ')
+        scaler.step(opt); scaler.update()
+        totals[0] += numerator.detach(); totals[1] += denominator; samples += len(y)
+        for name, value in parts.items(): components[name] = components.get(name, 0) + value.detach()
+    num, den = totals.cpu().tolist()
+    return {'loss': num / den, 'components': {k: float(v / samples) for k, v in components.items()},
+        'samples': samples, 'steps': len(dl), 'amp_overflow_steps': overflow,
+        'effective_batch_size_nominal': CFG['batch_size'],
+        'last_batch_size': samples % CFG['batch_size'] or CFG['batch_size']}
+def decode(method, logits, temperature=1., raw_prob=None):
+    z = np.asarray(logits)
+    if method=='CORN':
+        zt=torch.from_numpy(z).float()
+        p=probabilities(zt,'CORN').numpy()
+        return (p if temperature==1 else scaled_probs(p,temperature)),corn_decode(zt).numpy()
+    if method=='CORAL':
+        surv = expit(z.astype(np.float64)/temperature)
+        pred = (surv>.5).sum(1)  # Preserve raw threshold prediction.
+        surv = np.minimum.accumulate(surv,axis=1)  # Only project probabilities.
+        p = np.column_stack((1-surv[:,0],surv[:,:-1]-surv[:,1:],surv[:,-1]))
+        return p,pred
+    if raw_prob is None:
+        raw_prob = torch.from_numpy(z).softmax(1).numpy()
+    p = raw_prob if temperature==1 else scaled_probs(raw_prob,temperature)
+    return p,z.argmax(1)
+
+def calibrate(method, val):
+    if method!='CORAL':
+        return fit_temperature(val['y'],val['p'])
+    def target(logt):
+        p,pred = decode(method,val['logits'],np.exp(logt))
+        return metrics(val['y'],p,pred)['NLL']
+    result = minimize_scalar(target,bounds=(-4,4),method='bounded')
+    require(result.success and np.isfinite(result.fun),'CORAL calibration failed')
+    return float(np.exp(result.x)) if result.fun<=target(0.) else 1.
+
+def checkpoint_decision(history,vm,best):
+    qwk = vm['QWK']
+    require(qwk is not None and np.isfinite(qwk) and np.isfinite(vm['NLL']),'Undefined validation metric')
+    score = float(np.mean([h['validation']['QWK'] for h in history[-2:]]+[qwk]))
+    key = (score,-vm['NLL'])
+    return key,key>best
+
+class Objective(nn.Module):
+    def __init__(self,m,counts):
+        super().__init__()
+        self.m=m
+        self.ctx=LossContext(m,counts,HP[m]) if m in METHODS else None
+        self.register_buffer('prior',torch.tensor(np.array(counts)/sum(counts),dtype=torch.float32))
+    def numerator_denominator(self,z,y):
+        if self.ctx is not None:return self.ctx.numerator_denominator(z,y)
+        return per_image(self.m,z,y,HP[self.m],self.prior).sum(),len(y),{}
+
+def cpu_tests(counts):
+    seed_all(42)
+    result={}
+    for m in HP:
+        y=torch.arange(5).repeat(3)
+        z=torch.randn(len(y),4 if m in ['CORN','CORAL'] else 5,requires_grad=True)
+        loss=Objective(m,counts)
+        n,d,_=loss.numerator_denominator(z,y)
+        (n/d).backward()
+        require(torch.isfinite(n) and torch.isfinite(z.grad).all() and z.grad.norm()>0,m)
+        logits=z.detach().numpy()
+        p,pred=decode(m,logits)
+        vm=metrics(y.numpy(),p,pred)
+        t=calibrate(m,dict(y=y.numpy(),p=p,logits=logits))
+        q,_=decode(m,logits,t)
+        require(metrics(y.numpy(),q,pred)['NLL']<=vm['NLL']+1e-6,m)
+        result[m]=dict(loss=float(n.detach()/d),T=t)
+    return result
+
+@torch.no_grad()
+def evaluate(model,dl,m):
+    model.eval()
+    ids=[];ys=[];zs=[]
+    for x,y,i in dl:
+        with torch.autocast('cuda',enabled=DEVICE.type=='cuda'):
+            z=model(x.to(DEVICE))
+        zs.append(z.float().cpu().numpy());ys.extend(y.tolist());ids.extend(i)
+    require(ids==dl.dataset.ids and np.array_equal(ys,dl.dataset.labels),'Prediction alignment')
+    logits=np.concatenate(zs)
+    p,pred=decode(m,logits)
+    return dict(ids=np.asarray(ids),y=np.asarray(ys),logits=logits,p=p,pred=pred)
+
+def run(m,seed,gpu,deadline,tag):
+    global DEVICE,RUN_SEED
+    RUN_SEED=seed
+    DEVICE=torch.device('cuda:0')
+    seed_all(seed)
+    s0,fold=inventory()
+    pre=MODE=='GPU_PREFLIGHT'
+    folder=OUT/('checks' if pre else 'runs')/tag
+    folder.mkdir(exist_ok=True,parents=True)
+    start=time.time()
+    prior,counts=train_prior(s0,fold)
+    model=make_model(m,pretrained_state())
+    if m=='CORAL':initialize_coral(model,counts)
+    objective=Objective(m,counts).to(DEVICE)
+    opt,sched,scaler=optimizer_bundle(model,m,HP[m])
+    tr=loader(s0,fold,'train',m); va=loader(s0,fold,'validation',m)
+    last=folder/'last.pt'
+    history=[]; best=(-math.inf,-math.inf); bad=0; best_state=None
+    if not pre and last.exists():
+        r=torch.load(last,map_location='cpu',weights_only=True)
+        require(r['signature']==SIGN and r['tag']==tag,'Resume mismatch')
+        model.load_state_dict(r['model']);opt.load_state_dict(r['optimizer'])
+        sched.load_state_dict(r['scheduler']);scaler.load_state_dict(r['scaler'])
+        history,best,bad,best_state,best_epoch=[r[k] for k in ['history','best','bad','best_state','best_epoch']]
+        torch.set_rng_state(r['cpu_rng']);torch.cuda.set_rng_state(r['cuda_rng'])
+        del r
+    meta=dict(tag=tag,method=m,seed=seed,signature=SIGN,hp=HP[m],commit=C['CODE_COMMIT'],gpu=gpu,device=torch.cuda.get_device_name(0))
+    for epoch in range(len(history),1 if pre else CFG['epochs']):
+        if bad>=CFG['patience']:break
+        if time.time()>deadline:return
+        t0=time.time();tr.batch_sampler.epoch=epoch
+        lr=opt.param_groups[0]['lr']
+        train= train_epoch(model,objective,opt,scaler,tr,True)
+        require(train['samples']==len(fold['train']) and train['amp_overflow_steps']<train['steps'],'Incomplete epoch')
+        v=evaluate(model,va,m)
+        vm=metrics(v['y'],v['p'],v['pred'])
+        key,improved=checkpoint_decision(history,vm,best)
+        if improved:
+            best=key;bad=0;best_epoch=epoch
+            best_state={k:z.detach().cpu().clone() for k,z in model.state_dict().items()}
+            if not pre:atomic_npz(folder/'validation.npz',**v)
+        else:bad+=1
+        sched.step(key[0])
+        history.append(dict(epoch=epoch,train=train,validation=vm,seconds=time.time()-t0,lr=lr,score=key[0],gpu=gpu))
+        print(tag,epoch+1,'loss',round(train['loss'],5),'valid QWK',round(vm['QWK'],5),'best',best_epoch+1,flush=True)
+        if not pre:
+            atomic_torch(last,dict(signature=SIGN,tag=tag,model=model.state_dict(),optimizer=opt.state_dict(),
+                scheduler=sched.state_dict(),scaler=scaler.state_dict(),history=clean(history),best=best,bad=bad,
+                best_state=best_state,best_epoch=best_epoch,cpu_rng=torch.get_rng_state(),cuda_rng=torch.cuda.get_rng_state()))
+            atomic_json(folder/'history.json',history)
+    meta.update(peak_memory=torch.cuda.max_memory_allocated(),started=start,finished=time.time(),epochs=len(history),best_epoch=best_epoch)
+    if pre:
+        atomic_json(folder/'check.json',dict(**meta,history=history))
+        return
+    model.load_state_dict(best_state)
+    v=load_npz(folder/'validation.npz')
+    require(v['ids'].tolist()==fold['validation'] and abs(metrics(v['y'],v['p'],v['pred'])['QWK']-history[best_epoch]['validation']['QWK'])<1e-10,'Invalid best validation')
+    t=calibrate(m,v)
+    atomic_torch(folder/'best.pt',dict(model=best_state,epoch=best_epoch,temperature=t,meta=meta))
+    test_path=folder/'test.npz'
+    if test_path.is_file():test=load_npz(test_path)
+    else:
+        test=evaluate(model,loader(s0,fold,'test',m),m)
+        test['p_scaled']=decode(m,test['logits'],t)[0]
+        atomic_npz(test_path,**test)
+    require(test['ids'].tolist()==fold['test'],'Test IDs')
+    meta.update(temperature=t,raw=metrics(test['y'],test['p'],test['pred']),
+        calibrated=metrics(test['y'],test['p_scaled'],test['pred']),finished=time.time(),
+        hashes={f:sha_file(folder/f) for f in ['history.json','best.pt','validation.npz','test.npz']})
+    atomic_json(folder/'done.json',meta)
+    last.unlink(missing_ok=True)
+
+def done(tag,verify=True):
+    d=OUT/'runs'/tag
+    if not (d/'done.json').exists():return False
+    r=read_json(d/'done.json')
+    require(r['signature']==SIGN and r['tag']==tag and r['raw']['n']==3759 and r['commit']==C['CODE_COMMIT'],tag+' metadata')
+    if verify:
+        for name,h in r['hashes'].items():require(sha_file(d/name)==h,tag+' '+name)
+    return True
+
+def schedule(tasks,slots,deadline):
+    pending=deque(tasks); active={}; errors=[]
+    while pending or active:
+        for gpu in range(slots):
+            if gpu in active and active[gpu].poll() is not None:
+                p=active.pop(gpu)
+                if p.returncode:errors.append((p.args[-1],p.returncode))
+            if time.time()>=deadline or errors:pending.clear()
+            if pending and gpu not in active:
+                m,seed,tag=pending.popleft()
+                print('GPU',gpu,'→',tag,flush=True)
+                active[gpu]=subprocess.Popen([sys.executable,'-u',__file__,sys.argv[1],m,str(seed),str(gpu),str(deadline),tag],
+                    env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(gpu),OMP_NUM_THREADS='1',MKL_NUM_THREADS='1'))
+        time.sleep(1)
+    require(not errors,str(errors))
+
+def main():
+    start=time.time()
+    require(MODE in ['CPU_TEST','GPU_PREFLIGHT','FULL_TRAIN'],'Invalid MODE')
+    if MODE!='CPU_TEST':
+        require(re.fullmatch('[0-9a-f]{40}',C['CODE_COMMIT'] or '') is not None,'Enter DDR notebook commit (40 hex)')
+    if C['RESUME_ROOT']:
+        src=Path(C['RESUME_ROOT'])
+        require(src.is_dir() and not any(OUT.iterdir()),'Use a fresh session and point RESUME_ROOT to ddr_19')
+        previous=read_json(src/'manifest.json')
+        require(previous['signature']==SIGN and previous['commit']==C['CODE_COMMIT'],'Incompatible previous session')
+        shutil.copytree(src,OUT,dirs_exist_ok=True)
+    if (OUT/'manifest.json').exists():
+        old=read_json(OUT/'manifest.json')
+        require(old['signature']==SIGN and old['commit']==C['CODE_COMMIT'],'Different code. Use fresh output.')
+        require(MODE=='FULL_TRAIN' or not (OUT/'runs').exists(),'Do not overwrite training evidence')
+    s0,fold=inventory()
+    plan=[(m,seed,f'{m}_s{seed}') for seed in (42,43,44) for m in HP]
+    info=dict(signature=SIGN,commit=C['CODE_COMMIT'],mode=MODE,status='checking',dataset=str(G),expected=EXPECTED,
+        split_counts={k:len(v) for k,v in fold.items()},label_sha=LABEL_SHA,inventory=IMAGE_DIGEST,
+        code_sha256=sha_file(__file__),aptos_commit='cb4336871aa8ed6e7af5e817a023f06b509c8894',
+        lock_hashes=LOCK_SHA,hp=HP,plan=plan,cfg=CFG,
+        environment=dict(python=sys.version,torch=str(torch.__version__),torchvision=str(torchvision.__version__),cuda=torch.version.cuda),
+        started=start,history=[])
+    if (OUT/'manifest.json').exists():info['history']=old['history']
+    def save(status):
+        info.update(status=status,updated=time.time())
+        atomic_json(OUT/'manifest.json',info)
+    save('checking')
+    for name, expected in LOCK_SHA.items():
+        shutil.copyfile(LOCK_DIR / name, OUT / name)
+        require(sha_file(OUT / name) == expected, name)
+        print('SHA-256 OK', name, flush=True)
+    shutil.copyfile(__file__,OUT/'worker_source.txt')
+    print('Official split',info['split_counts'],'| locked methods',list(HP),flush=True)
+    _,counts=train_prior(s0,fold)
+    tests=cpu_tests(counts)
+    if MODE=='CPU_TEST':
+        for part,ids in fold.items():
+            for y in range(5):
+                iid=next(i for i in ids if s0['images'].at[i,'grade']==y)
+                with Image.open(G/iid) as im:require(preprocess(im).shape==(384,384,3),iid)
+        for m in ['A0','CORN','CORAL']:
+            net=make_model(m,models.resnet50(weights=None).state_dict())
+            if m=='CORAL':initialize_coral(net,counts)
+            train_mode(net,True)
+            logits=net(torch.randn(2,3,384,384))
+            n,d,_=Objective(m,counts).numerator_denominator(logits,torch.tensor([0,4]))
+            (n/d).backward()
+            require(torch.isfinite(net.conv1.weight.grad).all(),'backbone')
+            del net,n,logits
+        atomic_json(OUT/'cpu_tests.json',dict(status='PASS',counts=EXPECTED,locks=info['lock_hashes'],losses=tests,
+          labels=LABEL_SHA,real_preprocess_samples=15,heads=['A0','CORN','CORAL'],input_scope='IDs + labels + samples'))
+        print('CPU_TEST PASS | 19 losses, 3 heads, 3 locks. Full image digest checked in GPU modes.')
+        save('CPU_TEST_PASS');return
+    require(torch.cuda.device_count()>=2,'Select T4 x2')
+    info['devices']=[torch.cuda.get_device_name(i) for i in range(2)]
+    if MODE=='FULL_TRAIN':
+        pre=read_json(OUT/'preflight.json')
+        require(pre['signature']==SIGN and pre['status']=='PASS' and pre['commit']==C['CODE_COMMIT'],'Attach preflight output')
+    else:
+        (OUT/'preflight.json').unlink(missing_ok=True)
+    pretrained_state()
+    prepare(s0,fold)
+    save('running')
+    deadline=start+C['SESSION_HOURS']*3600-60*C['STOP_MARGIN_MINUTES']
+    if MODE=='GPU_PREFLIGHT':
+        report=dict(signature=SIGN,commit=C['CODE_COMMIT'],devices=info['devices'],images_per_epoch=len(fold['train']))
+        for name,n in [('single',1),('dual',2)]:
+            jobs=[(m,42,name+'_'+m) for m in ['A8','CORAL']]
+            t=time.time()
+            schedule(jobs,n,deadline)
+            logs=[read_json(OUT/'checks'/j/'check.json') for _,_,j in jobs]
+            require(all(x['started']>=t and x['history'][0]['train']['samples']==6260 and x['history'][0]['validation']['n']==2503 for x in logs),name)
+            if n==2:require({x['gpu'] for x in logs}=={0,1} and max(x['started'] for x in logs)<min(x['finished'] for x in logs),'GPU overlap')
+            report[name]=dict(seconds=time.time()-t,jobs=logs)
+        report.update(status='PASS',speedup=report['single']['seconds']/report['dual']['seconds'])
+        atomic_json(OUT/'preflight.json',report)
+        print('GPU_PREFLIGHT PASS',report['speedup'])
+        status='PREFLIGHT_PASS'
+    else:
+        for seed in [42,43,44]:
+            group=[x for x in plan if x[1]==seed]
+            todo=[x for x in group if not done(x[2])]
+            print('Seed',seed,'pending',len(todo),flush=True)
+            schedule(todo,2,deadline)
+            if not all(done(tag,False) for _,_,tag in group):break
+        rows=[]
+        for m,seed,tag in plan:
+            if done(tag,False):
+                r=read_json(OUT/'runs'/tag/'done.json')
+                rows.append(dict(method=m,seed=seed,best_epoch=r['best_epoch']+1,T=r['temperature'],
+                    **{k:r['raw'][k] for k in ['QWK','Macro_F1','far_error','Accuracy','MAE','ECE15','NLL','Brier']},
+                    ECE15_scaled=r['calibrated']['ECE15'],NLL_scaled=r['calibrated']['NLL']))
+        if rows:
+            table=pd.DataFrame(rows)
+            table.to_csv(OUT/'run_metrics.csv',index=False)
+            table.drop(columns=['seed']).groupby('method').agg(['mean','std','count']).to_csv(OUT/'summary.csv')
+        info['completed']=len(rows)
+        status='COMPLETED' if len(rows)==57 else 'RESUME_REQUIRED'
+        print(status,len(rows),'/57',flush=True)
+    info['history'].append(dict(mode=MODE,start=start,end=time.time(),status=status))
+    save(status)
+
+if __name__=='__main__':
+    if len(sys.argv)==2:main()
+    else:run(sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),float(sys.argv[5]),sys.argv[6])
