@@ -350,19 +350,20 @@ Theo Phụ lục A.5, trường hợp **A → B không làm thay đổi S0, `spl
 | File hồ sơ | Vai trò |
 |---|---|
 | [`crosscheck_sample_v1.csv`](../../../data/aptos/data_quality/crosscheck_sample_v1.csv) | Danh sách 65 cặp được lấy mẫu mù |
-| [`near_duplicate_crosscheck_v1.csv`](../../../data/aptos/data_quality/near_duplicate_crosscheck_v1.csv) | Phiếu đánh giá độc lập; **phải giữ đúng bản gốc** (đối chiếu SHA-256, không đổi định dạng `review_date`) |
+| [`near_duplicate_crosscheck_v1.csv`](../../../data/aptos/data_quality/near_duplicate_crosscheck_v1.csv) | QĐ42 chấp nhận bản GitHub. Giữ nguyên tệp, xem [đối chiếu SHA-256](../../../data/aptos/data_quality/README.md). |
 | [`crosscheck_agreement_v1.json`](../../../data/aptos/data_quality/crosscheck_agreement_v1.json) | Kết quả phân tích mức đồng thuận |
-| [`crosscheck_reconciliation_v1.csv`](../../../data/aptos/data_quality/crosscheck_reconciliation_v1.csv) | **Cần tạo và commit**: biên bản chốt X13/X39 là B, gồm `blind_id, pair_id, rank, first, second, final_classification, reason, decided_by, date` |
+| [`crosscheck_reconciliation_v1.csv`](../../../data/aptos/data_quality/crosscheck_reconciliation_v1.csv) | Biên bản chốt X13/X39 là B, gồm `blind_id, pair_id, rank, first, second, final_classification, reason, decided_by, date` |
 | [`analyze_crosscheck.py`](../../../analyze_crosscheck.py) | Script tính độ đồng thuận từ phiếu đánh giá |
 
-**Không sửa `near_duplicate_review_v1.csv` đã khóa**; N43 yêu cầu commit hồ sơ và cập nhật các dòng QĐ30–QĐ35, N35–N43 trong `Reviewer-Comments.xlsx`. Trạng thái N37/N43 chỉ được ghi **Done** sau khi push thành công và kiểm tra link Evidence có thể mở được.
+Giữ nguyên nhật ký và CSV đã khóa. Theo QĐ42 (19/12/2026), 65/65 dòng khớp nội dung ngoài định dạng ngày và ký tự xuống dòng. Mức đồng thuận hai người đánh giá là 63/65 cặp. Xem [hồ sơ N43](../../../data/aptos/data_quality/README.md).
 
-## 12. Checklist đồng bộ N37 + N43 trước khi báo hoàn thành
+## 12. Checklist lịch sử N37 và cập nhật N43 theo QĐ42
 
 - [ ] Trên `main`/HEAD chỉ còn hai notebook làm việc chính: `aptos_mvp.ipynb` và `aptos_gd2_9baselines.ipynb`; notebook cũ vẫn tra được từ lịch sử Git.
 - [ ] README đã phản ánh đúng nguồn gốc phiên `code-fixed-4 → aptos_mvp`, commit mốc lịch sử, tình trạng GĐ2 chưa chạy và vị trí output FULL_TRAIN.
 - [ ] Có Chương 6 dưới dạng PDF hoặc Markdown trong commit và link tham chiếu tới bản Google Docs.
-- [ ] Có đầy đủ script, CSV, JSON của kiểm tra chéo; `near_duplicate_crosscheck_v1.csv` khớp mã băm bản đã gửi; có biên bản `crosscheck_reconciliation_v1.csv`.
+- [x] N43 — Cô chấp nhận CSV GitHub theo QĐ42. X13 và X39 đã thống nhất thành B theo QĐ34.
+- [ ] Sau khi push, kiểm tra liên kết README kiểm tra chéo và cập nhật bằng chứng trong Reviewer-Comments để đóng N43.
 - [ ] Push thành công; mở kiểm tra toàn bộ các link GitHub trong README và `Reviewer-Comments.xlsx` trước khi đánh dấu **Done**.
 
 > **Quy tắc phiên bản:** ghi rõ code đã **viết**, đã **kiểm thử**, hay đã **chạy GPU**; không đồng nhất ba trạng thái này. Kết quả GĐ1 và bằng chứng FULL_TRAIN seed 42 không tự động xác nhận tính đúng đắn hoặc hiệu quả của các baseline GĐ2.
