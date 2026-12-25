@@ -1,8 +1,23 @@
 # APTOS 2019 — Benchmark 19 phương pháp cho phân độ bệnh võng mạc đái tháo đường
 
+## N37 · Truy vết APTOS — 26/12/2026
+
+| Phạm vi | Mã hiện hành | Commit nguồn / khóa | Kết quả | Commit lưu kết quả ban đầu |
+|---|---|---|---|---|
+| MVP · 42 | [Notebook](./FullTrainAptosGD1/OneSeed/aptos_mvp.ipynb) | [b2875b9](https://github.com/datachain-uit/CN-24520336-DungHD/commit/b2875b9d59b3566c404d93c35b680c264fbb3719) khóa lựa chọn | [Summary](./FullTrainAptosGD1/OneSeed/FullTrain/summary.csv) | [91711b9](https://github.com/datachain-uit/CN-24520336-DungHD/commit/91711b9636827152770a9862241249d43232fc1d) |
+| N40 · 43–44 | [Notebook](./FullTrainAptosGD1/TwoSeedRemained/aptos_mvp_N40_seed_eval_t4x2.ipynb) | [c57cca7](https://github.com/datachain-uit/CN-24520336-DungHD/commit/c57cca768dff5b935bbb11f6544c2eb816c129dd) | [Manifest](./FullTrainAptosGD1/TwoSeedRemained/N40_EVAL/aptos_mvp_n40/N40_manifest.json) | [3b66a5e](https://github.com/datachain-uit/CN-24520336-DungHD/commit/3b66a5ed2631cca0bed3a813a8532408ab484fbe) |
+| GĐ2 · 9 baseline | [Notebook](./FullTrainAptosGD2/aptos_gd2_9baselines.ipynb) | [0235697](https://github.com/datachain-uit/CN-24520336-DungHD/commit/0235697e6fa8c89afb799a2925bba28279eb1b7f) / [8699958](https://github.com/datachain-uit/CN-24520336-DungHD/commit/8699958d943a517805d0afe78e26ae09e98734fa) | [Manifest](./FullTrainAptosGD2/GD2_EVAL/aptos_gd2/GD2_EVAL_manifest.json) | [20e2db5](https://github.com/datachain-uit/CN-24520336-DungHD/commit/20e2db5adcc1ef15343b7befb8ad6b7909d8b105) |
+| CORAL v2 | [Notebook](./CoralV2/aptos_coral_v2.ipynb) | [1deab14](https://github.com/datachain-uit/CN-24520336-DungHD/commit/1deab14d1d129e00e1209af5312b9065e1e22540) / [0b33c3d](https://github.com/datachain-uit/CN-24520336-DungHD/commit/0b33c3dbe9e374f96429cbb1e134b9dab0604a05) | [Manifest](./CoralV2/EVAL/aptos_coral_v2/CORAL_V2_EVAL_manifest.json) | [da6394d](https://github.com/datachain-uit/CN-24520336-DungHD/commit/da6394dd172dea80325db80ed8d0b9a41c69c41b) |
+| Final Benchmark V2 | [Notebook](./APTOS_FINAL_BENCHMARK_NEW/APTOS_FINAL_BENCHMARK_V2/Code/aptos_final_benchmark_v2.ipynb) | analysis_commit = null | [Manifest](./APTOS_FINAL_BENCHMARK_NEW/APTOS_FINAL_BENCHMARK_V2/analysis_manifest.json) | [8ab2040](https://github.com/datachain-uit/CN-24520336-DungHD/commit/8ab2040320b9e2ebbb18b09eac9d953942b9b3a9) |
+| H5 Device Probe | [Notebook](./APTOS_DEVICE_PROBE/aptos-h5-device-probe-2.ipynb) | Notebook lưu sau output [2a605ed](https://github.com/datachain-uit/CN-24520336-DungHD/commit/2a605ed186d2d0ad554c9dcc10ce93fb76638ad2) | [Manifest](./APTOS_DEVICE_PROBE/h5_manifest.json) | [61cbaa8](https://github.com/datachain-uit/CN-24520336-DungHD/commit/61cbaa8137e1db77bcde4a629e8c7c1c785493af) |
+
+Các liên kết tệp theo cấu trúc hiện hành. Các commit lưu kết quả có thể dùng đường dẫn cũ. MVP được lưu dưới tên code-fixed-4 sau khi chạy. Khóa lựa chọn không chứng minh SHA của notebook thực thi. N40, GĐ2 và CORAL v2 đều có code_commit trong manifest. GĐ2 hoãn phần thống kê để tổng hợp ở V2. CORAL v2 thay v1 trong bảng chính.
+
+V2 có original_analysis_blob nhưng thiếu analysis_commit. H5 ghi nguồn checkpoint MVP và mốc kiểm tra metadata, chưa xác minh SHA notebook trước run. Không dùng commit lưu kết quả thay SHA thực thi. Các trạng thái kế hoạch ngày 28/11 bên dưới chỉ mô tả lịch sử.
+
 **Notebook MVP (GĐ1, đã có FULL_TRAIN seed 42):** [`aptos_mvp.ipynb`](./FullTrainAptosGD1/OneSeed/aptos_mvp.ipynb)
 
-**Notebook 9 baseline GĐ2 (mới viết, chưa huấn luyện):** [`aptos_gd2_9baselines.ipynb`](./FullTrainAptosGD2/aptos_gd2_9baselines.ipynb)
+**Notebook 9 baseline GĐ2 (đã hoàn tất đánh giá):** [`aptos_gd2_9baselines.ipynb`](./FullTrainAptosGD2/aptos_gd2_9baselines.ipynb)
 
 **Giao thức GĐ2:** [Kịch bản thực nghiệm APTOS 2019 — Chương 6](https://docs.google.com/document/d/10dDtXXlwZxqU4C-ggS37hYcyEYphIrCSmVReYypjBK8/edit)
 
@@ -39,7 +54,7 @@ BA mean ± sample SD qua 5 fold. Random kỳ vọng 1/K, K=11/7/10. Manifest COM
 - [Result – H5 Device Probe](https://docs.google.com/spreadsheets/d/1ONxVLJqxr9CAly14M0c-7hkaalUjHkYY2Op8odK0lgY/edit#gid=17122026)
 - [Reviewer-Comments – N1](https://docs.google.com/spreadsheets/d/1DUYTghOePEYhtfl55Q0HjypVE_Y1exT55aiOK7kqauw/edit#gid=1560904018)
 
-**Tái lập:** Chưa thấy notebook H5 trong cây commit 61cbaa8; cần lưu notebook đã chạy để tái lập toàn bộ. Gắn APTOS, S0, nguồn checkpoint MVP và ImageNet weights đúng hash trước khi chạy lại.
+**Tái lập:** [Notebook H5](./APTOS_DEVICE_PROBE/aptos-h5-device-probe-2.ipynb) lưu tại 2a605ed sau output 61cbaa8. Gắn APTOS, S0, nguồn checkpoint MVP và ImageNet weights đúng hash trước khi chạy lại.
 
 **Diễn giải:** thông tin nhóm thu nhận giải mã được từ đặc trưng ngay khi cố định Grade; ImageNet cũng chứa thông tin đó. A8 chưa chứng minh giảm khả năng giải mã so với A0/SLACE. Probe không chứng minh mô hình dùng thông tin thu nhận để dự đoán Grade, không suy luận nhân quả hoặc xác định camera thực. H5 tổng thể cần tổng hợp P/M và độ bất định; DDR chưa chạy.
 
@@ -252,15 +267,15 @@ Các bài test CPU đọc các hàm của notebook, không chạy `main()` và k
 
 | # | Baseline GĐ2 | Trạng thái trong báo cáo 28/11/2026 |
 |---:|---|---|
-| 1 | CE + Oversampling | Đã viết code; chưa chạy |
-| 2 | Focal Loss | Đã viết code; chưa chạy |
-| 3 | Logit Adjustment | Đã viết code; chưa chạy |
-| 4 | NULS | Đã viết code; chưa chạy |
-| 5 | SORD | Đã viết code; chưa chạy |
-| 6 | CE-CS | Đã viết code; chưa chạy |
-| 7 | CORAL | **Cần sửa N41** trước kiểm thử |
-| 8 | CDW-CE / OLL | Đã viết code; chưa chạy |
-| 9 | Mean-Variance Loss | Đã viết code; chưa chạy |
+| 1 | CE + Oversampling | Đã đánh giá trong GĐ2 |
+| 2 | Focal Loss | Đã đánh giá trong GĐ2 |
+| 3 | Logit Adjustment | Đã đánh giá trong GĐ2 |
+| 4 | NULS | Đã đánh giá trong GĐ2 |
+| 5 | SORD | Đã đánh giá trong GĐ2 |
+| 6 | CE-CS | Đã đánh giá trong GĐ2 |
+| 7 | CORAL | Đã đánh giá, dùng CORAL v2 cho bảng chính |
+| 8 | CDW-CE / OLL | Đã đánh giá trong GĐ2 |
+| 9 | Mean-Variance Loss | Đã đánh giá trong GĐ2 |
 
 GĐ2 kế thừa S0 và giao thức huấn luyện/đánh giá của MVP, nhưng có pipeline riêng cho 9 baseline. Tuning chỉ thực hiện trên Validation fold 0, seed 42, sau đó khóa `selection_lock_gd2.json` trước khi chạy các fold còn lại. Phân tích cuối cùng yêu cầu OOF của **19 phương pháp × 3 seed**, trong đó seed 43/44 của 10 phương pháp MVP cần chế độ `SEED_EVAL` riêng (N40).
 
@@ -353,14 +368,14 @@ Theo Phụ lục A.5, trường hợp **A → B không làm thay đổi S0, `spl
 | [`near_duplicate_crosscheck_v1.csv`](../../../data/aptos/data_quality/near_duplicate_crosscheck_v1.csv) | QĐ42 chấp nhận bản GitHub. Giữ nguyên tệp, xem [đối chiếu SHA-256](../../../data/aptos/data_quality/README.md). |
 | [`crosscheck_agreement_v1.json`](../../../data/aptos/data_quality/crosscheck_agreement_v1.json) | Kết quả phân tích mức đồng thuận |
 | [`crosscheck_reconciliation_v1.csv`](../../../data/aptos/data_quality/crosscheck_reconciliation_v1.csv) | Biên bản chốt X13/X39 là B, gồm `blind_id, pair_id, rank, first, second, final_classification, reason, decided_by, date` |
-| [`analyze_crosscheck.py`](../../../analyze_crosscheck.py) | Script tính độ đồng thuận từ phiếu đánh giá |
+| `analyze_crosscheck.py` (chưa xác minh vị trí) | [Kết quả đồng thuận đã lưu](../../../data/aptos/data_quality/crosscheck_agreement_v1.json) |
 
 Giữ nguyên nhật ký và CSV đã khóa. Theo QĐ42 (19/12/2026), 65/65 dòng khớp nội dung ngoài định dạng ngày và ký tự xuống dòng. Mức đồng thuận hai người đánh giá là 63/65 cặp. Xem [hồ sơ N43](../../../data/aptos/data_quality/README.md).
 
 ## 12. Checklist lịch sử N37 và cập nhật N43 theo QĐ42
 
 - [ ] Trên `main`/HEAD chỉ còn hai notebook làm việc chính: `aptos_mvp.ipynb` và `aptos_gd2_9baselines.ipynb`; notebook cũ vẫn tra được từ lịch sử Git.
-- [ ] README đã phản ánh đúng nguồn gốc phiên `code-fixed-4 → aptos_mvp`, commit mốc lịch sử, tình trạng GĐ2 chưa chạy và vị trí output FULL_TRAIN.
+- [ ] README đã phản ánh đúng nguồn gốc phiên `code-fixed-4 → aptos_mvp`, commit mốc lịch sử, kết quả GĐ2 và vị trí output FULL_TRAIN.
 - [ ] Có Chương 6 dưới dạng PDF hoặc Markdown trong commit và link tham chiếu tới bản Google Docs.
 - [x] N43 — Cô chấp nhận CSV GitHub theo QĐ42. X13 và X39 đã thống nhất thành B theo QĐ34.
 - [ ] Sau khi push, kiểm tra liên kết README kiểm tra chéo và cập nhật bằng chứng trong Reviewer-Comments để đóng N43.
