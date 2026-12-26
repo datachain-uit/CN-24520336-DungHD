@@ -1,0 +1,5 @@
+scope,key,groups,images,pairs,cross_groups,conflict_groups
+all,file_sha,97,197,104,9,0
+all,pixel_sha,97,197,104,9,0
+grade04,file_sha,97,197,104,9,0
+grade04,pixel_sha,97,197,104,9,0

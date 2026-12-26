@@ -1,0 +1,4 @@
+split,files,unique_names_txt,grade04,sha256,hash_match,counts_match
+train,6835,6835,6260,23864dfb1620892460006d1e528da355652b9c4a7cc8b4b7ac21f20f4e6edd7e,True,False
+valid,2733,2733,2503,8fa3d6096f324c077cd3ed4b78df8f8d904ae34c6b3a7e50fbd6d9d41ecc935f,True,True
+test,4105,4105,3759,195b400fe17bb2323f074904536eb9c9b3bdf77f867e1456c8f0caefabfdd328,True,True

@@ -1,0 +1,24 @@
+{
+  "source_blob": "b47ddfe4606488553e7b6e7e4ef6f5bfddeb6737",
+  "input01": "df72dd7dd7be2b83d9fbb7dcd3f97a8e5432053c6fa6f71d72d18c2015674590",
+  "input_status": "CHECK_INPUT",
+  "config": {
+    "compare_size": 128,
+    "mask_threshold": 8,
+    "min_mask_fraction": 0.1
+  },
+  "images": 13673,
+  "all_pairs": 93468628,
+  "exact": 104,
+  "exact_cross": 9,
+  "screen": "min over 2x2 views; p<=10 OR d<=10 OR exact",
+  "screen_total": 8880667,
+  "priority": "nonexact, usable, p<=6 AND d<=6 AND SSIM>=.94 AND NCC>=.97 AND IoU>=.90",
+  "extra_limit": 5000,
+  "scored": 33386,
+  "unscored": 8847177,
+  "high": 69,
+  "high_cross04": 21,
+  "manual_review": "pending",
+  "split_changed": false
+}
