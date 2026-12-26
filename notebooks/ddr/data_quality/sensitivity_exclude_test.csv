@@ -1,1 +1,11 @@
 case,id_i,id_j,notes
+DDR-01,test/20170426134827493.jpg,train/007-0460-000.jpg,
+DDR-02,test/20170426134414814.jpg,train/007-0450-000.jpg,
+DDR-03,test/20170426133913159.jpg,train/007-0458-000.jpg,
+DDR-04,test/20170426133908898.jpg,train/007-0456-000.jpg,
+DDR-05,test/20170426134639089.jpg,train/007-0455-000.jpg,
+DDR-06,test/007-3242-100.jpg,train/007-2041-100.jpg,
+DDR-07,test/20170422195603994.jpg,train/007-1546-000.jpg,
+DDR-09,test/007-7238-400.jpg,train/007-6697-400.jpg,
+DDR-10,test/20170426134444480.jpg,train/007-0453-000.jpg,
+DDR-11,test/007-7499-601.jpg,train/007-4360-200.jpg,
