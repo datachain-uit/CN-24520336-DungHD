@@ -1,0 +1,21 @@
+﻿case,flagged,decision_round2,reason,decision_round1
+N6-002,True,poor,Quá nhiều mảng bị tối bất thường,limited
+N6-013,True,usable,,limited
+N6-016,True,usable,,limited
+N6-021,False,limited,Bị đen ở góc trên bên trái ảnh,poor
+N6-025,False,usable,,limited
+N6-029,False,usable,,poor
+N6-034,False,usable,,limited
+N6-035,False,usable,,limited
+N6-041,True,limited,Bị đen ở góc bên dưới giữa ảnh,poor
+N6-043,False,usable,,limited
+N6-045,True,limited,Ảnh có độ sáng bất thường nhưng nhìn rõ mạch máu,usable
+N6-052,True,poor,Khó nhìn mạch máu và bị mờ,limited
+N6-054,True,poor,Ảnh bị nhòe ở góc tâm ảnh,limited
+N6-064,False,usable,,limited
+N6-068,False,usable,,limited
+N6-070,False,usable,,limited
+N6-077,True,limited,Góc ở dưới giữa bị đen,poor
+N6-082,False,usable,,limited
+N6-083,True,limited,Ở trung tâm hơi đen bất thường nhưng nhìn rõ mạch,poor
+N6-084,True,usable,,poor

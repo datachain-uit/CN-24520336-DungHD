@@ -1,0 +1,33 @@
+{
+  "seed": 20261226,
+  "cuts": {
+    "dark": 49.153969892323495,
+    "bright": 116.7490256832838,
+    "low_contrast": 9.986674068147058,
+    "low_detail": 10.801674208029093
+  },
+  "metadata_sha256": "b4b44a4e79a59f1d7172ec17b70ce913ea5dc51ee285ccc7c76a38dd165f1a29",
+  "n": 3662,
+  "sample": 100,
+  "flagged_sample": 50,
+  "split_changed": false,
+  "manual_review": "100 decisions recorded",
+  "rounds": 2,
+  "reviewers": 1,
+  "changed_decisions": 20,
+  "round2_after_round1_summary": true,
+  "reasons_required": 30,
+  "reasons_present": 30,
+  "source_output": "N6_APTOS_v3.zip",
+  "source_sha256": "b343650bd034ce46e5f919d50f4d48c4edf308dd60bc11671fbadcda2c341d00",
+  "aggregation": "separate postprocessing of Kaggle output and reviewer forms",
+  "sha256": {
+    "quality.csv": "fe5e414451838cf467a1b28aed89a6638a2507ba28422026d63f5a5a0dcb5fe4",
+    "review_key.csv": "fb0fe315c1529907c572ebbc083e3d7784b5c3c6417c83c88437db563ee5d5e7",
+    "reviewed.csv": "ccbe599322950923fe2d59231d54ec9e3758071d597f88a5ff9ec5140c5a162f",
+    "review_form_round1.csv": "299ee4a6d0cf5e881119f4e0425853aa33d661e4c85e7b0710cdaa2f87d9fd46",
+    "review_form_round2.csv": "ce46eb9a9ba9909a7797a471655324cf4a503b30446b43279b236c3e5e44a800",
+    "changed_decisions.csv": "41c305df86bdd7df6ee87ac909cc5f1d9f3dffa71ab47bf0a9fdb377578e01e1"
+  },
+  "notes": "Round 1 had no reasons. Round 2 retains decisions and uses context-restored Vietnamese diacritics. Both forms omit empty spreadsheet columns. reviewed.csv joins review_key.csv to round 2 on case."
+}

@@ -1,0 +1,101 @@
+﻿case,decision,reason
+N6-001,usable,
+N6-002,poor,Quá nhiều mảng bị tối bất thường
+N6-003,usable,
+N6-004,usable,
+N6-005,limited,Bị đen 2 góc dưới ảnh
+N6-006,usable,
+N6-007,usable,
+N6-008,poor,Quá nhiều mảng bị tối bất thường
+N6-009,usable,
+N6-010,limited,Bị đen ở chính giữa bên trái ảnh
+N6-011,usable,
+N6-012,usable,
+N6-013,usable,
+N6-014,poor,Không nhìn rõ mạch máu
+N6-015,limited,Không nhìn rõ mạch máu ở bên trái bức ảnh
+N6-016,usable,
+N6-017,usable,
+N6-018,usable,
+N6-019,limited,Bị mảng đen ở dưới trung tâm ảnh
+N6-020,poor,Không nhìn rõ toàn bộ mạch máu
+N6-021,limited,Bị đen ở góc trên bên trái ảnh
+N6-022,usable,
+N6-023,usable,
+N6-024,usable,
+N6-025,usable,
+N6-026,usable,
+N6-027,usable,
+N6-028,usable,
+N6-029,usable,
+N6-030,usable,
+N6-031,poor,Ảnh bị tối bất thường
+N6-032,limited,Không nhìn rõ mạch máu ở góc giữa bên trái ảnh
+N6-033,usable,
+N6-034,usable,
+N6-035,usable,
+N6-036,limited,Nhìn rõ mạch nhưng ảnh có độ sáng bất thường
+N6-037,usable,
+N6-038,poor,Ảnh bị tối bất thường và không nhìn rõ mạch máu
+N6-039,poor,Ảnh bị tối bất thường và không nhìn rõ mạch máu
+N6-040,usable,
+N6-041,limited,Bị đen ở góc bên dưới giữa ảnh
+N6-042,usable,
+N6-043,usable,
+N6-044,poor,"Ảnh có độ sáng bất thường (hơi đen), nhìn không rõ mạch máu"
+N6-045,limited,Ảnh có độ sáng bất thường nhưng nhìn rõ mạch máu
+N6-046,usable,
+N6-047,usable,
+N6-048,limited,Ảnh có độ sáng bất thường nhưng nhìn rõ mạch máu
+N6-049,usable,
+N6-050,poor,Ảnh có độ tối bất thường và khó nhìn mạch máu
+N6-051,usable,
+N6-052,poor,Khó nhìn mạch máu và bị mờ
+N6-053,limited,Mảng tối bên trái ở góc bên trái ảnh
+N6-054,poor,Ảnh bị nhòe ở góc tâm ảnh
+N6-055,usable,
+N6-056,usable,
+N6-057,usable,
+N6-058,usable,
+N6-059,usable,
+N6-060,usable,
+N6-061,usable,
+N6-062,usable,
+N6-063,limited,Ảnh bị tối ở góc dưới bên trái ảnh
+N6-064,usable,
+N6-065,limited,Mạch máu hơi nhòe nhưng vẫn nhìn được
+N6-066,usable,
+N6-067,usable,
+N6-068,usable,
+N6-069,usable,
+N6-070,usable,
+N6-071,usable,
+N6-072,usable,
+N6-073,usable,
+N6-074,usable,
+N6-075,usable,
+N6-076,poor,Ảnh bị tối bất thường và mạch bị nhòe
+N6-077,limited,Góc ở dưới giữa bị đen
+N6-078,usable,
+N6-079,usable,
+N6-080,poor,Ảnh bị đen bất thường và mạch máu hơi nhòe
+N6-081,usable,
+N6-082,usable,
+N6-083,limited,Ở trung tâm hơi đen bất thường nhưng nhìn rõ mạch
+N6-084,usable,
+N6-085,usable,
+N6-086,usable,
+N6-087,usable,
+N6-088,usable,
+N6-089,limited,Góc bên dưới ở giữa bị đen bất thường và khó nhìn mạch ở vùng đó
+N6-090,usable,
+N6-091,usable,
+N6-092,usable,
+N6-093,usable,
+N6-094,usable,
+N6-095,usable,
+N6-096,usable,
+N6-097,usable,
+N6-098,usable,
+N6-099,poor,Ảnh có màu đen bất thường và mạch máu bị lòe
+N6-100,usable,
