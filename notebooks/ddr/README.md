@@ -43,8 +43,8 @@ Năm cặp DDR-29, DDR-57, DDR-63, DDR-68 và DDR-69 giữ quyết định RELAT
 
 ## Huấn luyện và truy vết
 
-[Notebook 03](baselines/03-ddr-19-methods-t4x2-v2.ipynb) dùng cấu hình đã khóa từ APTOS. Chạy đủ 19 phương pháp cho seed 42 trước khi chuyển sang 43, rồi 44. Tổng kế hoạch là 57 lượt trên split chính thức.
+[Notebook 03](baselines/03-ddr-19-methods-full-train.ipynb) dùng cấu hình đã khóa từ APTOS. Chạy đủ 19 phương pháp cho seed 42 trước khi chuyển sang 43, rồi 44. Đã hoàn thành [57/57 lượt trên split chính thức](baselines/FULL_TRAIN/README.md).
 
 - [CPU_TEST](baselines/CPU_TEST/cpu_tests.json) đạt với 19 hàm mất mát, 3 kiểu đầu ra và 3 tệp khóa.
 - [GPU_PREFLIGHT](baselines/GPU_PREFLIGHT/preflight.json) đạt trên hai Tesla T4. A8 và CORAL v2 chạy một epoch mỗi phương pháp mất 219,04 giây tuần tự và 117,04 giây song song, tăng tốc 1,8715 lần.
-- [Manifest preflight](baselines/GPU_PREFLIGHT/manifest.json) ghi [commit mã nguồn 477dea6](https://github.com/datachain-uit/CN-24520336-DungHD/commit/477dea6b32f78663fcd6f17117d926a07cf99383). Kết quả preflight chỉ phục vụ kiểm thử kỹ thuật. Đối chiếu manifest và kết quả từng phiên FULL_TRAIN trước khi báo cáo số lượt hoàn tất.
+- [Manifest preflight](baselines/GPU_PREFLIGHT/manifest.json) ghi [commit mã nguồn 477dea6](https://github.com/datachain-uit/CN-24520336-DungHD/commit/477dea6b32f78663fcd6f17117d926a07cf99383). Kết quả preflight chỉ phục vụ kiểm thử kỹ thuật. [Nhật ký P01–P04](baselines/FULL_TRAIN/session_log.csv) ghi số lượt mới, số lượt lũy kế và SHA-256 của từng manifest.

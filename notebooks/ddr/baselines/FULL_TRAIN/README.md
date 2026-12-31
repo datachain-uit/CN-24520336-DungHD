@@ -2,7 +2,7 @@
 
 Đã hoàn tất **57/57 lượt huấn luyện** gồm 19 phương pháp × 3 seed (42, 43, 44). Mỗi phương pháp được huấn luyện lại trên DDR với siêu tham số đã khóa từ APTOS. Không tuning lại trên DDR.
 
-[Notebook 03](../03-ddr-19-methods-t4x2-v2.ipynb) · [Nhật ký phiên](session_log.csv) · [Manifest cuối](ddr_19/manifest.json) · [Danh mục tệp và SHA-256](file_inventory.csv)
+[Notebook 03](../03-ddr-19-methods-full-train.ipynb) · [Nhật ký phiên](session_log.csv) · [Manifest cuối](ddr_19/manifest.json)
 
 ## N56 · Các phiên Kaggle
 
@@ -13,7 +13,9 @@
 | [P03](https://www.kaggle.com/code/bondyyyyy/03-ddr-19-methods-full-train-p03) | 31 | 17 | 48/57 | RESUME_REQUIRED | [Manifest](sessions/P03/manifest.json) · [Run mới](sessions/P03/new_runs.csv) · [Log](sessions/P03/kaggle.log) |
 | [P04](https://www.kaggle.com/code/xiayu05/03-ddr-19-methods-full-train-p04) | 48 | 9 | 57/57 | COMPLETED | [Manifest](sessions/P04/manifest.json) · [Run mới](sessions/P04/new_runs.csv) · [Log](sessions/P04/kaggle.log) |
 
-P02–P04 tiếp tục từ phiên liền trước. Số run mới được tính theo hiệu tập mã phương pháp–seed giữa hai phiên liên tiếp. Các bảng từng phiên đã bao gồm run kế thừa. Chỉ dùng bộ P04 để tổng hợp 57 run duy nhất. Các trường trống trong nhật ký là thông tin chưa trích xuất.
+P02–P04 tiếp tục từ phiên liền trước. Số run mới được tính theo hiệu tập mã phương pháp–seed giữa hai phiên liên tiếp. Các bảng từng phiên đã bao gồm run kế thừa. Chỉ dùng bộ P04 để tổng hợp 57 run duy nhất. P01 khởi chạy từ đầu nên để trống `resume_from`.
+
+Trong nhật ký, `started_at` và `finished_at` dùng giờ Việt Nam (UTC+7). Thời lượng worker (`runtime_seconds`) lấy từ hiệu `end − start` của bản ghi FULL_TRAIN cuối trong `history` của mỗi manifest. `kaggle_runtime_seconds` là thời lượng toàn notebook hiển thị trên Kaggle, làm tròn đến giây. Phiên bản Kaggle lần lượt là P01 v5, P02 v38, P03 v2 và P04 v3. `manifest_sha256` được tính trên nội dung byte của tệp tại `manifest_path` trong Git.
 
 ## Dữ liệu và giao thức
 
