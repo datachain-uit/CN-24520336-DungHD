@@ -1,0 +1,11 @@
+{
+  "seed": 20270102,
+  "algorithm": "NumPy PCG64 choice without replacement, sorted test IDs",
+  "source_commit": "4c2d9f44d95634f6a3ee19091912bc572374e749",
+  "test": 3759,
+  "excluded": 11,
+  "eligible": 3748,
+  "sample": 200,
+  "frame_sha256": "6c23d00006b6ec8039fd047ee7897f616701296be6d74e672f6076e4fc871c21",
+  "sample_sha256": "764ccd5c106826b137a2a8baf64d86f0c55acca7e0c5acf4ca85dc23101fa453"
+}
